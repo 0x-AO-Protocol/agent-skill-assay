@@ -1,0 +1,30 @@
+{
+  "params": {
+    "action": "render",
+    "document": {
+      "model_version": "1",
+      "meta": {
+        "title": "demo_bakery — Q2 2026 review",
+        "date": "2026-07-05",
+        "lang": "en"
+      },
+      "style": {
+        "preset": "report"
+      },
+      "sections": [
+        {
+          "blocks": []
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "error",
+    "error": {
+      "code": "EMPTY_DOCUMENT",
+      "detail": {
+        "reason": "no_content"
+      }
+    }
+  }
+}

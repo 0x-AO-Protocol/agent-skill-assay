@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "item": {
+    "id": "demo_reg_01",
+    "title": "Demo consumer notice rule",
+    "jurisdiction": "demo_state"
+  },
+  "changed": false,
+  "previous_hash": "0388a181ccf70a45ac54f1695f1fd973d33b92db28e5de4994a59dd78845e955",
+  "current_hash": "0051333639f06050dd6b89a9bf64205b22208027772c89f62e0c724e16b330ea",
+  "previous_normalized_hash": "ef1040b8aa7b63851aa5221fbbe1dd373c646dcc93b04e96b743757f013659f4",
+  "current_normalized_hash": "ef1040b8aa7b63851aa5221fbbe1dd373c646dcc93b04e96b743757f013659f4",
+  "hunks": [],
+  "counts": {
+    "paragraphs": 3,
+    "previous_paragraphs": 3,
+    "unchanged_paragraphs": 3,
+    "added": 0,
+    "removed": 0,
+    "replaced": 0
+  },
+  "report": {
+    "model_version": "1",
+    "meta": {
+      "title": "Regulation change report: Demo consumer notice rule",
+      "date": "2026-09-18",
+      "lang": "en"
+    },
+    "style": {
+      "preset": "report"
+    },
+    "sections": [
+      {
+        "heading": {
+          "level": 1,
+          "text": "Summary"
+        },
+        "blocks": [
+          {
+            "type": "paragraph",
+            "runs": [
+              {
+                "text": "Item: "
+              },
+              {
+                "text": "Demo consumer notice rule",
+                "bold": true
+              },
+              {
+                "text": " (demo_reg_01, demo_state)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "runs": [
+              {
+                "text": "Compared 2026-08-18 with 2026-09-18."
+              }
+            ]
+          },
+          {
+            "type": "kpi_tiles",
+            "tiles": [
+              {
+                "label": "Paragraphs",
+                "value": "3"
+              },
+              {
+                "label": "Added",
+                "value": "0"
+              },
+              {
+                "label": "Removed",
+                "value": "0"
+              },
+              {
+                "label": "Replaced",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "kind": "info",
+            "text": "No change in the normalized text."
+          }
+        ]
+      },
+      {
+        "heading": {
+          "level": 1,
+          "text": "Notes"
+        },
+        "blocks": [
+          {
+            "type": "note",
+            "text": "This report lists text changes between two saved snapshots. It does not interpret them or assess whether they apply."
+          }
+        ]
+      }
+    ]
+  },
+  "report_bytes": 860,
+  "report_sha256": "303c448a37cdf55d6fbeb5f7b0fb9f35ed0114ecf02a24db393f31b80bf165e0",
+  "checks": [],
+  "fired_any": false
+}

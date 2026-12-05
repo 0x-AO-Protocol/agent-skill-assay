@@ -1,0 +1,17 @@
+{
+  "action": "assess",
+  "client_reference": "ENG-2026-07",
+  "period": {"start": "2026-07-01", "end": "2026-07-31"},
+  "cutoff_date": "2026-08-14",
+  "expected_documents": ["rent_ledger", "payroll_journal", "policy_schedule", "bank_statement"],
+  "records": [
+    {"record_id": "r-01", "source": "financial", "document_type": "rent_ledger", "description": "Unit rent received for July", "amount": "2400.00", "currency": "AUD", "record_date": "2026-07-05"},
+    {"record_id": "r-02", "source": "payroll", "document_type": "payroll_journal", "description": "Gross pay run 7", "amount": "5150.50", "currency": "AUD", "record_date": "2026-07-28"},
+    {"record_id": "r-03", "source": "financial", "document_type": "policy_schedule", "description": "Contents policy premium", "amount": "310.00", "currency": "AUD", "record_date": "2026-07-02", "complete": true}
+  ],
+  "mapping_rules": [
+    {"rule_id": "rl-rent", "match": {"document_type": "rent_ledger"}, "category": "taxable_income"},
+    {"rule_id": "rl-pay", "match": {"source": "payroll", "document_type": "payroll_journal"}, "category": "payroll_wages"},
+    {"rule_id": "rl-prem", "match": {"document_type": "policy_schedule", "description_contains": "premium"}, "category": "premium_paid"}
+  ]
+}

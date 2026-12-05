@@ -1,0 +1,56 @@
+{
+  "params": {
+    "action": "render",
+    "diagram": {
+      "spec_version": "1",
+      "kind": "flywheel",
+      "title": "demo_bakery — network effects",
+      "nodes": [
+        {
+          "id": "regulars",
+          "label": "More regulars"
+        },
+        {
+          "id": "wordofmouth",
+          "label": "Word of mouth"
+        }
+      ],
+      "edges": [
+        {
+          "from": "regulars",
+          "to": "wordofmouth"
+        },
+        {
+          "from": "wordofmouth",
+          "to": "newvisits"
+        },
+        {
+          "from": "newvisits",
+          "to": "volume"
+        },
+        {
+          "from": "volume",
+          "to": "quality"
+        },
+        {
+          "from": "quality",
+          "to": "regulars"
+        }
+      ],
+      "slots": {
+        "center_label": "demo_bakery flywheel"
+      }
+    }
+  },
+  "expected": {
+    "status": "error",
+    "error": {
+      "code": "TOO_FEW_NODES",
+      "detail": {
+        "kind": "flywheel",
+        "min": 3,
+        "got": 2
+      }
+    }
+  }
+}

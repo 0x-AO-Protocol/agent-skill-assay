@@ -1,17 +1,36 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "agent-skill-assay:monitoring/business_diagnostic:observations:1",
-  "description": "Dated indicator observations for action evaluate. Runtime also requires: indicator is a declared id, at most one observation per indicator (the host de-duplicates), marks.marked_on < on <= framework.resolution_date.",
+  "description": "Dated observations, optional for both actions (calibrate checks them and does not use them): yes/no observations of indicators, and numeric observations of metrics (the shape finance/period_close emits). Runtime also requires: indicator is a declared id without a rule, at most one yes/no observation per indicator, metric is declared by an indicator rule or a target, at most one numeric observation per metric and date (the host de-duplicates), marks.marked_on < date <= framework.resolution_date.",
   "type": "array",
   "items": {
-    "type": "object",
-    "required": ["indicator", "observed", "on"],
-    "additionalProperties": false,
-    "properties": {
-      "indicator": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
-      "observed": {"enum": ["yes", "no"]},
-      "on": {"type": "string", "format": "date"},
-      "source": {"type": "string"}
-    }
+    "oneOf": [
+      {
+        "type": "object",
+        "required": ["indicator", "observed", "on"],
+        "additionalProperties": false,
+        "properties": {
+          "indicator": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+          "observed": {"enum": ["yes", "no"]},
+          "on": {"type": "string", "format": "date"},
+          "source": {"type": "string"}
+        }
+      },
+      {
+        "type": "object",
+        "required": ["metric", "value", "as_of"],
+        "additionalProperties": false,
+        "properties": {
+          "metric": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+          "value": {
+            "description": "A decimal string, or null for a value that is not available; a null latest value leaves the metric unobserved.",
+            "type": ["string", "null"],
+            "pattern": "^-?(0|[1-9][0-9]{0,17})(\\.[0-9]{1,8})?$"
+          },
+          "as_of": {"type": "string", "format": "date"},
+          "source": {"type": "string"}
+        }
+      }
+    ]
   }
 }

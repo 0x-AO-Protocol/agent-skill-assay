@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "agent-skill-assay:monitoring/business_diagnostic:output:1",
-  "description": "Shape returned by execute(). A completed run for evaluate or calibrate, or an error envelope for a contract violation. Documentation only; runtime uses explicit stdlib checks.",
+  "description": "Shape returned by execute() for a completed run of evaluate or calibrate, or for the error envelope of a contract violation. Documentation only; runtime uses explicit stdlib checks.",
   "oneOf": [
     {
       "type": "object",
@@ -36,7 +36,7 @@
             "days_to_resolution": {"type": "integer"},
             "brier": {"type": ["number", "null"]},
             "brier_trend": {
-              "description": "calibrate only: Brier per mark set in marks_history, ascending by marked_on; null when no marks_history was supplied.",
+              "description": "calibrate only: one Brier score per mark set in marks_history, ascending by marked_on (an empty array for an empty marks_history); null when marks_history is omitted or null.",
               "type": ["array", "null"],
               "items": {
                 "type": "object",
@@ -64,6 +64,56 @@
               "detail": {"type": "object"}
             }
           }
+        },
+        "derived_indicators": {
+          "description": "evaluate only, present when the framework declares a rule or a target: one entry per indicator with a rule, in declaration order. value and as_of are those of the metric's latest numeric observation (null when it has none); observed is null when that value is null or there is no observation.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["indicator", "metric", "value", "as_of", "observed"],
+            "additionalProperties": false,
+            "properties": {
+              "indicator": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+              "metric": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+              "value": {"type": ["string", "null"]},
+              "as_of": {"type": ["string", "null"], "format": "date"},
+              "observed": {"enum": ["yes", "no", null]}
+            }
+          }
+        },
+        "projections": {
+          "description": "evaluate only, present when the framework declares a rule or a target: one entry per target, in declaration order. status is the first that applies of not_observed, resolution_date_passed and computed. latest is null without a numeric observation of the metric, and its value is null when that observation's value is null. gap is null under not_observed. days_left, required_per_day, observed_per_day and on_pace are null unless status is computed; observed_per_day and on_pace are also null without an earlier non-null observation.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["metric", "target", "latest", "gap", "status", "days_left", "required_per_day", "observed_per_day", "on_pace"],
+            "additionalProperties": false,
+            "properties": {
+              "metric": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+              "target": {"type": "string"},
+              "label": {"type": "string"},
+              "latest": {
+                "oneOf": [
+                  {"type": "null"},
+                  {
+                    "type": "object",
+                    "required": ["value", "as_of"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "value": {"type": ["string", "null"]},
+                      "as_of": {"type": "string", "format": "date"}
+                    }
+                  }
+                ]
+              },
+              "gap": {"type": ["string", "null"]},
+              "status": {"enum": ["computed", "not_observed", "resolution_date_passed"]},
+              "days_left": {"type": ["integer", "null"]},
+              "required_per_day": {"type": ["string", "null"]},
+              "observed_per_day": {"type": ["string", "null"]},
+              "on_pace": {"type": ["boolean", "null"]}
+            }
+          }
         }
       }
     },
@@ -79,7 +129,7 @@
           "additionalProperties": false,
           "properties": {
             "code": {
-              "enum": ["INVALID_REQUEST", "UNKNOWN_ACTION", "INVALID_AS_OF", "INVALID_FRAMEWORK_SCHEMA", "INVALID_MARKS_SCHEMA", "INVALID_OBSERVATIONS_SCHEMA", "INVALID_OUTCOME_SCHEMA", "UNKNOWN_SCENARIO_ID", "UNKNOWN_INDICATOR_ID", "DUPLICATE_OBSERVATION", "MARK_OUT_OF_RANGE", "MARKS_NOT_NORMALIZED", "OBSERVATION_PREDATES_MARKS", "OBSERVATION_AFTER_RESOLUTION"]
+              "enum": ["INVALID_REQUEST", "UNKNOWN_ACTION", "INVALID_AS_OF", "INVALID_FRAMEWORK_SCHEMA", "INVALID_MARKS_SCHEMA", "INVALID_OBSERVATIONS_SCHEMA", "INVALID_OUTCOME_SCHEMA", "UNKNOWN_SCENARIO_ID", "UNKNOWN_INDICATOR_ID", "DUPLICATE_OBSERVATION", "MARK_OUT_OF_RANGE", "MARKS_NOT_NORMALIZED", "OBSERVATION_PREDATES_MARKS", "OBSERVATION_AFTER_RESOLUTION", "UNKNOWN_METRIC"]
             },
             "detail": {"type": "string"}
           }

@@ -1,14 +1,15 @@
 # SPDX-License-Identifier: MIT
 """The checks of the standard profile, run on every bundle outside the legacy set.
 
-The seven bundles shipped by v0.1.3 form a frozen legacy set: they stay
-unchanged and outside the profile. Every other bundle under skills/, whatever
-its origin, must pass the profile rules (standard files, manifest, maturity
-label, static guard, dynamic guard), and no Detailed Work Activity may be
-served by two bundles of origin ao_standard.
+The legacy set holds the bundles shipped by v0.1.3 that are still outside the
+profile: it never grows, and a bundle leaves it only through a recorded upgrade
+that brings the bundle under the profile. Every other bundle under skills/,
+whatever its origin, must pass the profile rules (standard files, manifest,
+maturity label, static guard, dynamic guard), and no Detailed Work Activity may
+be served by two bundles of origin ao_standard.
 
-Today no bundle is outside the legacy set, so the rules are exercised on the
-synthetic repository under tests/fixtures/standard_profile.
+The rules are also exercised on the synthetic repository under
+tests/fixtures/standard_profile.
 """
 
 from __future__ import annotations
@@ -47,6 +48,8 @@ SHIPPED_BY_V0_1_3 = frozenset(
         "dev_tools/upgrade_gate",
     }
 )
+# The bundles that left the legacy set through a recorded upgrade.
+UPGRADED_BUNDLES = frozenset({"monitoring/business_diagnostic"})
 
 
 @pytest.fixture(scope="module")
@@ -208,9 +211,17 @@ def bundles_outside_the_legacy_set(guard, repo_root: Path) -> list[str]:
 # --------------------------------------------------------------------------
 
 
-def test_legacy_bundles_are_exactly_the_seven_shipped_bundles(guard):
+def test_legacy_bundles_are_the_shipped_bundles_less_the_upgraded_ones(guard):
     assert isinstance(guard.LEGACY_BUNDLES, frozenset)
-    assert guard.LEGACY_BUNDLES == SHIPPED_BY_V0_1_3
+    assert UPGRADED_BUNDLES <= SHIPPED_BY_V0_1_3
+    assert guard.LEGACY_BUNDLES == SHIPPED_BY_V0_1_3 - UPGRADED_BUNDLES
+
+
+def test_upgraded_bundles_run_their_tests_with_sockets_disabled(guard):
+    for bundle_id in UPGRADED_BUNDLES:
+        test_file = ROOT / "skills" / bundle_id / "test_skill.py"
+        assert test_file.is_file(), bundle_id
+        assert guard.is_standard_bundle_test(test_file), bundle_id
 
 
 def test_every_legacy_bundle_is_in_the_tree(guard):

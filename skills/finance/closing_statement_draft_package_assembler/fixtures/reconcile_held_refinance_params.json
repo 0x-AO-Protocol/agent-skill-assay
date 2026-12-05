@@ -1,0 +1,19 @@
+{
+  "action": "reconcile",
+  "order": {
+    "order_reference": "RF-2210", "transaction_type": "refinance", "currency": "CAD", "closing_date": "2027-01-15",
+    "amounts": {"consideration": "0", "loan_principal": "250000.00"},
+    "expected_totals": {"buyer_due": "1800.00", "seller_due": "0"}
+  },
+  "title_findings": [
+    {"finding_code": "LN-1", "verified": true, "summary": "Existing mortgage to be released at funding.", "is_exception": true, "target_section": "requirements"}
+  ],
+  "fee_inputs": [
+    {"fee_code": "lender_fee", "label": "Lender fee", "amount": "1200.00", "charged_to": "buyer"},
+    {"fee_code": "appraisal", "label": "Appraisal", "amount": "450.00", "charged_to": "buyer"},
+    {"fee_code": "title_insurance", "label": "Title insurance", "amount": "210.00", "charged_to": "buyer"}
+  ],
+  "templates": ["closing_statement", "lender_disclosure_draft"],
+  "boilerplate": {"disclaimer": "This draft is prepared for review and is not a final or executed document.", "limitation": "Figures are taken from the order and fee inputs supplied and are not independently verified."},
+  "review_queue": "refi_queue"
+}

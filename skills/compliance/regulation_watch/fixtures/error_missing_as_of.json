@@ -1,0 +1,28 @@
+{
+  "params": {
+    "action": "calendar",
+    "watchlist": [
+      {
+        "id": "demo_reg_01",
+        "title": "Demo consumer notice rule",
+        "jurisdiction": "demo_state",
+        "effective_dates": [
+          {
+            "date": "2026-11-01",
+            "label": "14-day notice period applies"
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "error",
+    "error": {
+      "code": "MISSING_AS_OF",
+      "detail": {
+        "reason": "missing",
+        "path": "as_of"
+      }
+    }
+  }
+}

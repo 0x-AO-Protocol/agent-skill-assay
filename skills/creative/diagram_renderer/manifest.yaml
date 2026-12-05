@@ -1,0 +1,92 @@
+name: creative/diagram_renderer
+version: 0.1.0
+description: >
+  Renders a typed diagram specification to SVG text, for the figures of
+  recurring reports. Four kinds: flywheel, process_flow, causal_loop and
+  stakeholder_map. validate runs every check and returns the canvas size, the
+  counts and the findings; render also returns the SVG text with its SHA-256
+  and its length in bytes. Each kind is laid out by fixed rules; coordinates
+  are computed in decimal arithmetic and written with two decimals, labels
+  wrap by a fixed character-unit rule, and fonts are named, never embedded.
+  The skill writes no file: the caller saves the SVG text or passes it on,
+  for example as the svg of a figure of office/docx_renderer. A request that
+  breaks the contract returns a code from a closed registry. Deterministic,
+  with no model call: the same request returns the same output.
+short_description: "Render a typed diagram spec to SVG text. Use when a report needs a flywheel, process flow, causal loop or stakeholder map."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+origin: ao_defined
+provenance:
+  anchor: repository
+  content_sha256: "f4a77c4fffa4ee4bec367c6b82a534da18dcb7d523787f18f60691497985ddc3"
+  authored_on: "2026-11-18"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+category: creative
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: [validate, render]
+      description: "validate runs every check and returns the findings; render also returns the SVG text."
+    diagram:
+      type: object
+      description: "The diagram specification, version 1: spec_version, kind, nodes, the optional title and size, and edges and slots under the kind's rules (see the instructions)."
+  required: [action]
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: >
+      "ok" for a completed request. "error" for an error envelope: a code from
+      the closed registry when the request breaks the contract, or
+      INTERNAL_ERROR, whose detail holds reason and exception only, when an
+      unexpected fault occurs.
+  svg:
+    type: string
+    description: "render result: the SVG text, from the XML declaration to a final line feed."
+  media_type:
+    type: string
+    description: "render result: image/svg+xml."
+  sha256:
+    type: string
+    description: "render result: the SHA-256 of the SVG text encoded as UTF-8, as 64 lowercase hex digits."
+  bytes:
+    type: integer
+    description: "render result: the length in bytes of the SVG text encoded as UTF-8."
+  width:
+    type: integer
+    description: "The canvas width in pixels: size.width, or 960 when size is not given."
+  height:
+    type: integer
+    description: "The canvas height in pixels: size.height, or 640 when size is not given."
+  counts:
+    type: object
+    description: "The number of nodes and the number of edges given in the request."
+  checks:
+    type: array
+    description: >
+      One finding per code that fired, in registry order (LABEL_TRUNCATED,
+      EMPTY_GROUP, LOOP_NOT_CLOSED, LABEL_WRAPPED, UNLABELED_EDGE), each with
+      code, severity, count and refs; refs are sorted and count is their
+      number.
+  fired_any:
+    type: boolean
+    description: "true when any warning fired: LABEL_TRUNCATED, EMPTY_GROUP or LOOP_NOT_CLOSED."
+constitution: |
+  1. Reads only the request: the diagram specification it is given. It fetches nothing and reads no file.
+  2. Writes no file: the SVG text leaves the skill only in the output, and the caller saves it or passes it on.
+  3. Makes no model call and uses no network, clock or environment; the same request returns the same output.
+  4. Fails closed: a request that breaks the contract returns a code from a closed registry, an unexpected fault returns INTERNAL_ERROR, and nothing is raised to the host.
+presentation:
+  icon: diagram
+  color: "#0f766e"

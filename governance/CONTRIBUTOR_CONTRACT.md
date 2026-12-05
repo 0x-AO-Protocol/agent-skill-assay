@@ -1,6 +1,6 @@
 # Contributor Contract
 
-Version: `norms-1.1.0`
+Version: `norms-1.1.1`
 
 Contributors agree to:
 
@@ -34,7 +34,7 @@ Every skill bundle outside the frozen legacy set must meet the standard
 profile: it must be deterministic and make no model call; its runtime modules
 must not use a network, a process, randomness, a clock, the environment or
 file access; and it must carry the manifest fields, catalog page and tests
-that the profile lists in `CONTRIBUTING.md`. The legacy set is the seven
+that the profile lists in `CONTRIBUTING.md`. The legacy set started as the seven
 bundles shipped by v0.1.3. It never grows, and a bundle leaves it only through
 a recorded upgrade, after which the bundle meets the profile. The CI checks
 for the profile are pre-merge checks for common mistakes; they are not proof,

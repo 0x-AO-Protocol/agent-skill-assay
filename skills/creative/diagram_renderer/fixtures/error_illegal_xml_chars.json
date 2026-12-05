@@ -1,0 +1,67 @@
+{
+  "params": {
+    "action": "render",
+    "diagram": {
+      "spec_version": "1",
+      "kind": "flywheel",
+      "title": "demo_bakery — network effects",
+      "nodes": [
+        {
+          "id": "regulars",
+          "label": "More regulars"
+        },
+        {
+          "id": "wordofmouth",
+          "label": "Word of\u0001mouth"
+        },
+        {
+          "id": "newvisits",
+          "label": "New visits"
+        },
+        {
+          "id": "volume",
+          "label": "Purchasing volume, lower unit cost"
+        },
+        {
+          "id": "quality",
+          "label": "Better price and quality"
+        }
+      ],
+      "edges": [
+        {
+          "from": "regulars",
+          "to": "wordofmouth"
+        },
+        {
+          "from": "wordofmouth",
+          "to": "newvisits"
+        },
+        {
+          "from": "newvisits",
+          "to": "volume"
+        },
+        {
+          "from": "volume",
+          "to": "quality"
+        },
+        {
+          "from": "quality",
+          "to": "regulars"
+        }
+      ],
+      "slots": {
+        "center_label": "demo_bakery flywheel"
+      }
+    }
+  },
+  "expected": {
+    "status": "error",
+    "error": {
+      "code": "ILLEGAL_XML_CHARS",
+      "detail": {
+        "reason": "illegal_character",
+        "path": "diagram.nodes[1].label"
+      }
+    }
+  }
+}

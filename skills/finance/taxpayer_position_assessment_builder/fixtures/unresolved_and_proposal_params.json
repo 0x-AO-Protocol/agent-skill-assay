@@ -1,0 +1,20 @@
+{
+  "action": "assess",
+  "client_reference": "CL-3003",
+  "period": {"start": "2026-03-01", "end": "2026-03-31"},
+  "cutoff_date": "2026-04-10",
+  "expected_documents": ["grant_letter", "coverage_certificate", "sales_invoice"],
+  "records": [
+    {"record_id": "b-1", "source": "financial", "document_type": "grant_letter", "description": "Relief grant received", "amount": "1500.00", "currency": "GBP", "record_date": "2026-03-18"},
+    {"record_id": "b-2", "source": "financial", "document_type": "coverage_certificate", "description": "Health plan cover confirmation", "amount": "0.00", "currency": "GBP", "record_date": "2026-03-01"},
+    {"record_id": "b-3", "source": "financial", "document_type": "sales_invoice", "description": "Consulting fees billed", "amount": "900.00", "currency": "USD", "record_date": "2026-03-20"},
+    {"record_id": "b-4", "source": "financial", "document_type": "bank_statement", "description": "Statement pages 1 to 2 of 4", "amount": "0.00", "currency": "GBP", "record_date": "2026-03-31", "complete": false},
+    {"record_id": "b-5", "source": "financial", "document_type": "sales_invoice", "description": "Fees billed, partly refunded", "amount": "300.00", "currency": "USD", "record_date": "2026-03-25"}
+  ],
+  "mapping_rules": [
+    {"rule_id": "rs-1", "match": {"document_type": "sales_invoice"}, "category": "taxable_income"},
+    {"rule_id": "rs-2", "match": {"document_type": "coverage_certificate"}, "category": "coverage"},
+    {"rule_id": "rs-3", "match": {"description_contains": "refund"}, "category": "non_taxable"}
+  ],
+  "proposals": [{"record_id": "b-1", "category": "non_taxable"}]
+}

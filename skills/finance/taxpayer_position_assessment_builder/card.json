@@ -1,0 +1,53 @@
+{
+    "name": "Taxpayer Position Assessment Builder",
+    "description": "Prepare a client's period overview for a practitioner's review: rule-based categories, judgment items, document gaps and per-currency totals. Computes no tax.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "clipboard",
+    "color": "#0f766e",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {
+                "key": "status",
+                "label": "Status"
+            },
+            {
+                "key": "review_state",
+                "label": "Review state"
+            },
+            {
+                "key": "client_reference",
+                "label": "Client"
+            },
+            {
+                "key": "cutoff_date",
+                "label": "Cutoff date"
+            },
+            {
+                "key": "counts.records",
+                "label": "Records"
+            },
+            {
+                "key": "counts.resolved_by_rule",
+                "label": "Resolved by rule"
+            },
+            {
+                "key": "counts.judgment_items",
+                "label": "For a decision"
+            },
+            {
+                "key": "counts.missing",
+                "label": "Missing documents"
+            },
+            {
+                "key": "counts.incomplete",
+                "label": "Partial records"
+            }
+        ]
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "name": "Regulation Watch",
+    "description": "Watch regulation pages for text changes and build a calendar of effective dates. Use for the repeated check of the rules that apply to you.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "calendar",
+    "color": "#7c2d12",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {"key": "status", "label": "Status"},
+            {"key": "changed", "label": "Changed"},
+            {"key": "counts.added", "label": "Added"},
+            {"key": "counts.removed", "label": "Removed"},
+            {"key": "counts.replaced", "label": "Replaced"},
+            {"key": "fired_any", "label": "Needs attention"}
+        ]
+    }
+}

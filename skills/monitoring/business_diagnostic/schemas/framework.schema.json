@@ -1,16 +1,24 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "agent-skill-assay:monitoring/business_diagnostic:framework:1",
-  "description": "Operator-owned scenario framework. Scenario and indicator ids are closed sets declared here; duplicate ids are rejected at runtime (not expressible in JSON Schema).",
+  "description": "Operator-owned scenario framework. Scenario and indicator ids are closed sets declared here; duplicate ids, a range whose low is above its high, and two targets for one metric are rejected at runtime (not expressible in JSON Schema).",
   "type": "object",
   "required": ["schema_version", "framework_id", "resolution_date", "exhaustive", "scenarios", "indicators"],
   "additionalProperties": false,
+  "$defs": {
+    "decimal": {
+      "description": "A decimal string: an optional minus sign, up to 18 integer digits without a leading zero, and up to 8 fraction digits. A JSON number, an exponent or a non-ASCII digit is rejected.",
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]{0,17})(\\.[0-9]{1,8})?$"
+    },
+    "metric": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"}
+  },
   "properties": {
     "schema_version": {"const": 1},
     "framework_id": {"type": "string"},
     "resolution_date": {"type": "string", "format": "date"},
     "exhaustive": {
-      "description": "true: model-implied probabilities are renormalized to sum to 1; false: each scenario updates independently.",
+      "description": "true: model-implied probabilities are renormalized to sum to 1 before rounding; false: each scenario updates independently.",
       "type": "boolean"
     },
     "scenarios": {
@@ -32,15 +40,52 @@
         "type": "object",
         "required": ["id", "label", "strengthens"],
         "additionalProperties": false,
+        "dependentRequired": {"metric": ["rule"], "rule": ["metric"]},
         "properties": {
           "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
           "label": {"type": "string"},
           "strengthens": {
-            "description": "Per-scenario logit weight applied when the indicator is observed (+w for yes, -w for no). Every key must be a declared scenario id; undeclared scenarios contribute 0.",
+            "description": "Per-scenario logit weight applied when the indicator is observed (+w for yes, -w for no). Every key must be a declared scenario id; a declared scenario that is not a key gets 0 from this indicator.",
             "type": "object",
             "patternProperties": {"^[A-Z][A-Z0-9_]*$": {"type": "number"}},
             "additionalProperties": false
+          },
+          "metric": {
+            "description": "Optional, together with rule: the metric that the rule reads.",
+            "$ref": "#/$defs/metric"
+          },
+          "rule": {
+            "description": "Optional, together with metric: the latest value is compared exactly with the threshold (>= or <=) or with the closed range low to high (between). True gives yes, false gives no; a null latest value, or no observation, leaves the indicator unobserved.",
+            "oneOf": [
+              {
+                "type": "object",
+                "required": ["op", "threshold"],
+                "additionalProperties": false,
+                "properties": {"op": {"enum": [">=", "<="]}, "threshold": {"$ref": "#/$defs/decimal"}}
+              },
+              {
+                "type": "object",
+                "required": ["op", "low", "high"],
+                "additionalProperties": false,
+                "properties": {"op": {"const": "between"}, "low": {"$ref": "#/$defs/decimal"}, "high": {"$ref": "#/$defs/decimal"}}
+              }
+            ]
           }
+        }
+      }
+    },
+    "targets": {
+      "description": "Optional: at most one target value per metric. For each target evaluate reports a status, the gap (null under not_observed) and the required pace to reach the target by the resolution date (null unless the status is computed).",
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["metric", "value"],
+        "additionalProperties": false,
+        "properties": {
+          "metric": {"$ref": "#/$defs/metric"},
+          "value": {"$ref": "#/$defs/decimal"},
+          "label": {"type": "string", "minLength": 1, "maxLength": 120}
         }
       }
     }

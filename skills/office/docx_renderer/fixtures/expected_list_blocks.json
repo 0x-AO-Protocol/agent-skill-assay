@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "model_version": "1",
+  "presets": [
+    "report"
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "required": [
+        "runs"
+      ],
+      "optional": []
+    },
+    {
+      "type": "list",
+      "required": [
+        "items"
+      ],
+      "optional": [
+        "style"
+      ]
+    },
+    {
+      "type": "table",
+      "required": [
+        "columns",
+        "rows"
+      ],
+      "optional": [
+        "caption"
+      ]
+    },
+    {
+      "type": "kpi_tiles",
+      "required": [
+        "tiles"
+      ],
+      "optional": []
+    },
+    {
+      "type": "figure",
+      "required": [
+        "svg | png_base64"
+      ],
+      "optional": [
+        "caption",
+        "width_pct",
+        "alt"
+      ]
+    },
+    {
+      "type": "callout",
+      "required": [
+        "kind",
+        "text"
+      ],
+      "optional": []
+    },
+    {
+      "type": "page_break",
+      "required": [],
+      "optional": []
+    },
+    {
+      "type": "note",
+      "required": [
+        "text"
+      ],
+      "optional": []
+    }
+  ]
+}

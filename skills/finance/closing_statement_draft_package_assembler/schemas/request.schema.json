@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Closing statement draft package request",
+  "description": "The request of the reconcile and assemble actions. The skill checks every rule below itself and answers a request that breaks one with a structured error.",
+  "type": "object",
+  "required": ["action", "order", "title_findings", "fee_inputs", "templates", "boilerplate", "review_queue"],
+  "additionalProperties": false,
+  "properties": {
+    "action": {"enum": ["reconcile", "assemble"]},
+    "order": {
+      "type": "object",
+      "required": ["order_reference", "transaction_type", "currency", "amounts", "expected_totals"],
+      "additionalProperties": false,
+      "properties": {
+        "order_reference": {"type": "string", "pattern": "^[A-Z0-9-]{3,32}$"},
+        "transaction_type": {"enum": ["purchase", "refinance", "transfer"]},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "closing_date": {"description": "YYYY-MM-DD naming a real calendar date.", "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "amounts": {
+          "type": "object",
+          "required": ["consideration"],
+          "additionalProperties": false,
+          "properties": {
+            "consideration": {"$ref": "#/$defs/amount"},
+            "deposits_held": {"$ref": "#/$defs/amount"},
+            "loan_principal": {"$ref": "#/$defs/amount"}
+          }
+        },
+        "expected_totals": {
+          "type": "object",
+          "required": ["buyer_due", "seller_due"],
+          "additionalProperties": false,
+          "properties": {
+            "buyer_due": {"$ref": "#/$defs/signed_amount"},
+            "seller_due": {"$ref": "#/$defs/signed_amount"}
+          }
+        }
+      }
+    },
+    "title_findings": {
+      "description": "Title results; an exception must be verified, and any other result may be unverified.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["finding_code", "verified", "summary", "is_exception", "target_section"],
+        "additionalProperties": false,
+        "properties": {
+          "finding_code": {"type": "string", "pattern": "^[A-Z0-9-]{2,24}$"},
+          "verified": {"type": "boolean"},
+          "summary": {"description": "One line, not spaces only, with no control character (U+0000 to U+001F and U+007F to U+009F, so no line feed) and no unpaired surrogate (U+D800 to U+DFFF); U+2028 and U+2029 are accepted as content. Copied verbatim into each document that shows this result.", "type": "string", "minLength": 1, "maxLength": 500},
+          "is_exception": {"type": "boolean"},
+          "target_section": {"enum": ["exceptions", "requirements", "notes"]}
+        }
+      }
+    },
+    "fee_inputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["fee_code", "label", "amount", "charged_to"],
+        "additionalProperties": false,
+        "properties": {
+          "fee_code": {"type": "string", "pattern": "^[a-z0-9_]{2,32}$"},
+          "label": {"description": "One line, not spaces only, with no control character (U+0000 to U+001F and U+007F to U+009F, so no line feed) and no unpaired surrogate (U+D800 to U+DFFF); U+2028 and U+2029 are accepted as content. Copied verbatim into each document that lists this fee.", "type": "string", "minLength": 1, "maxLength": 120},
+          "amount": {"$ref": "#/$defs/amount"},
+          "charged_to": {"description": "Only buyer in a refinance.", "enum": ["buyer", "seller", "split"]}
+        }
+      }
+    },
+    "templates": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {"enum": ["closing_statement", "settlement_summary", "transfer_instrument_draft", "lender_disclosure_draft"]}
+    },
+    "boilerplate": {
+      "description": "Two passages copied verbatim into every document.",
+      "type": "object",
+      "required": ["disclaimer", "limitation"],
+      "additionalProperties": false,
+      "properties": {
+        "disclaimer": {"$ref": "#/$defs/passage"},
+        "limitation": {"$ref": "#/$defs/passage"}
+      }
+    },
+    "review_queue": {"type": "string", "pattern": "^[a-z0-9_]{3,40}$"},
+    "parties": {
+      "description": "Optional names; in a refinance buyer names the borrower.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "buyer": {"$ref": "#/$defs/name"},
+        "seller": {"$ref": "#/$defs/name"},
+        "lender": {"$ref": "#/$defs/name"}
+      }
+    },
+    "property_description": {"type": "string", "minLength": 1, "maxLength": 500},
+    "retention_days": {"description": "A JSON integer from 1 to 3,650, written without a fraction or an exponent; echoed in the routing record only.", "type": "integer", "minimum": 1, "maximum": 3650}
+  },
+  "$defs": {
+    "amount": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,14})(\\.[0-9]{1,2})?$"},
+    "signed_amount": {"type": "string", "pattern": "^-?(0|[1-9][0-9]{0,14})(\\.[0-9]{1,2})?$"},
+    "name": {"description": "One line of 1 to 120 characters, not spaces only, with no control character (U+0000 to U+001F and U+007F to U+009F, so no line feed) and no unpaired surrogate (U+D800 to U+DFFF); U+2028 and U+2029 are accepted as content.", "type": "string", "minLength": 1, "maxLength": 120},
+    "passage": {"description": "1 to 2,000 characters and not blank (something remains after removing spaces and line feeds from both ends). Line feeds are allowed; any other control character (U+0000 to U+001F and U+007F to U+009F) is not, nor is an unpaired surrogate (U+D800 to U+DFFF); U+2028 and U+2029 are accepted as content.", "type": "string", "minLength": 1, "maxLength": 2000}
+  }
+}

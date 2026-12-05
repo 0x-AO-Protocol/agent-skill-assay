@@ -1,0 +1,22 @@
+{
+  "action": "render",
+  "document": {
+    "model_version": "1",
+    "meta": {
+      "title": "demo_bakery chart",
+      "date": "2026-07-05"
+    },
+    "sections": [
+      {
+        "blocks": [
+          {
+            "type": "figure",
+            "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAAAAADRSSBWAAAAC0lEQVR42mNwOAAAAUMBAZa1AJsAAAAASUVORK5CYII=",
+            "caption": "Two grey pixels",
+            "alt": "A dark and a light grey pixel"
+          }
+        ]
+      }
+    ]
+  }
+}

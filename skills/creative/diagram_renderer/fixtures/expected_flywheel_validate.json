@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "width": 960,
+  "height": 640,
+  "counts": {
+    "nodes": 5,
+    "edges": 5
+  },
+  "checks": [
+    {
+      "code": "LABEL_WRAPPED",
+      "severity": "info",
+      "count": 1,
+      "refs": [
+        "volume"
+      ]
+    }
+  ],
+  "fired_any": false
+}

@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"640\" viewBox=\"0 0 960 640\" role=\"img\" font-family=\"Helvetica, Arial, Liberation Sans, sans-serif\">\n<title>process_flow</title>\n<defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#334155\"/></marker></defs>\n<rect x=\"0\" y=\"0\" width=\"960\" height=\"640\" fill=\"#ffffff\"/>\n<g id=\"rings\"></g>\n<g id=\"edges\">\n<g><path d=\"M 460.00 320.00 L 500.00 320.00\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/></g>\n<g><path d=\"M 228.00 320.00 L 268.00 320.00\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><text font-size=\"12\" fill=\"#0f172a\" text-anchor=\"middle\"><tspan x=\"248.00\" y=\"310.00\">same day</tspan></text></g>\n<g><path d=\"M 692.00 320.00 L 732.00 320.00\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/></g>\n</g>\n<g id=\"nodes\">\n<g id=\"node-bake\"><rect x=\"272.00\" y=\"288.00\" width=\"184.00\" height=\"64.00\" rx=\"8\" ry=\"8\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.5\"/><text font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><tspan x=\"364.00\" y=\"324.90\">Bake</tspan></text></g>\n<g id=\"node-intake\"><rect x=\"40.00\" y=\"288.00\" width=\"184.00\" height=\"64.00\" rx=\"8\" ry=\"8\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.5\"/><text font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><tspan x=\"132.00\" y=\"324.90\">Order received</tspan></text></g>\n<g id=\"node-pack\"><rect x=\"504.00\" y=\"288.00\" width=\"184.00\" height=\"64.00\" rx=\"8\" ry=\"8\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.5\"/><text font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><tspan x=\"596.00\" y=\"324.90\">Pack</tspan></text></g>\n<g id=\"node-ship\"><rect x=\"736.00\" y=\"288.00\" width=\"184.00\" height=\"64.00\" rx=\"8\" ry=\"8\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.5\"/><text font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><tspan x=\"828.00\" y=\"324.90\">Ship</tspan></text></g>\n</g>\n<g id=\"center\"></g>\n<g id=\"loops\"></g>\n</svg>\n",
+  "media_type": "image/svg+xml",
+  "sha256": "4f40f2cf8430da861fb005682586aa74fb8ad99612b1d2d2cb3e5d696229e838",
+  "bytes": 2060,
+  "width": 960,
+  "height": 640,
+  "counts": {
+    "nodes": 4,
+    "edges": 2
+  },
+  "checks": [
+    {
+      "code": "UNLABELED_EDGE",
+      "severity": "info",
+      "count": 1,
+      "refs": [
+        "bake->pack"
+      ]
+    }
+  ],
+  "fired_any": false
+}

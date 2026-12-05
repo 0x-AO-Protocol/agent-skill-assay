@@ -47,14 +47,13 @@ FIRST_RELEASE_BUNDLES = frozenset(
         "monitoring/business_diagnostic",
     }
 )
-# The catalog-index descriptions of the seven bundles shipped by v0.1.3 (the legacy
-# set of scripts/determinism_guard.py), frozen verbatim. Every other bundle's
+# The catalog-index descriptions of the bundles of the legacy set
+# (scripts/determinism_guard.py), frozen verbatim. Every other bundle's
 # description is the first sentence of its manifest short_description.
 LEGACY_DESCRIPTIONS = {
     "security/prompt_injection_firewall": (
         "Detects prompt-injection patterns before model execution."
     ),
-    "monitoring/business_diagnostic": "Computes deterministic diagnostic ledger outputs.",
     "monitoring/kpi_gate": "Evaluates a metrics snapshot against a declared policy.",
     "wellness/mental_coach": "Provides grounded, non-clinical wellness support.",
     "office/outreach_manager": (

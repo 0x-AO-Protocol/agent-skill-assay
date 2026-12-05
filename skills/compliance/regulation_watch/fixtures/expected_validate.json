@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "checks": [
+    {
+      "code": "EFFECTIVE_DATE_PASSED",
+      "severity": "warning",
+      "count": 1,
+      "refs": [
+        "demo_reg_01"
+      ]
+    },
+    {
+      "code": "NO_EFFECTIVE_DATES",
+      "severity": "info",
+      "count": 1,
+      "refs": [
+        "demo_reg_02"
+      ]
+    }
+  ],
+  "counts": {
+    "items": 2,
+    "effective_dates": 1,
+    "previous_paragraphs": null,
+    "paragraphs": null
+  },
+  "fired_any": true
+}

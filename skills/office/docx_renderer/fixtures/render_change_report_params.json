@@ -1,0 +1,124 @@
+{
+  "action": "render",
+  "document": {
+    "model_version": "1",
+    "meta": {
+      "title": "Regulation change report: Demo consumer notice rule",
+      "date": "2026-09-18",
+      "lang": "en"
+    },
+    "style": {
+      "preset": "report"
+    },
+    "sections": [
+      {
+        "heading": {
+          "level": 1,
+          "text": "Summary"
+        },
+        "blocks": [
+          {
+            "type": "paragraph",
+            "runs": [
+              {
+                "text": "Item: "
+              },
+              {
+                "text": "Demo consumer notice rule",
+                "bold": true
+              },
+              {
+                "text": " (demo_reg_01, demo_state)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "runs": [
+              {
+                "text": "Compared 2026-08-18 with 2026-09-18."
+              }
+            ]
+          },
+          {
+            "type": "kpi_tiles",
+            "tiles": [
+              {
+                "label": "Paragraphs",
+                "value": "4"
+              },
+              {
+                "label": "Added",
+                "value": "1"
+              },
+              {
+                "label": "Removed",
+                "value": "0"
+              },
+              {
+                "label": "Replaced",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "level": 1,
+          "text": "Changes"
+        },
+        "blocks": [
+          {
+            "type": "table",
+            "columns": [
+              {
+                "header": "Before (paragraph 2)"
+              },
+              {
+                "header": "After (paragraph 2)"
+              }
+            ],
+            "rows": [
+              [
+                "Notices must be delivered within 30 days.",
+                "Notices must be delivered within 14 days."
+              ]
+            ],
+            "caption": "Change 1 of 2: replaced"
+          },
+          {
+            "type": "table",
+            "columns": [
+              {
+                "header": "Before (none)"
+              },
+              {
+                "header": "After (paragraph 4)"
+              }
+            ],
+            "rows": [
+              [
+                "",
+                "Electronic notices are allowed."
+              ]
+            ],
+            "caption": "Change 2 of 2: added"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "level": 1,
+          "text": "Notes"
+        },
+        "blocks": [
+          {
+            "type": "note",
+            "text": "This report lists text changes between two saved snapshots. It does not interpret them or assess whether they apply."
+          }
+        ]
+      }
+    ]
+  }
+}

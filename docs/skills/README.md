@@ -9,7 +9,14 @@ The tables below are generated from the bundle manifests by `python scripts/regi
 
 | Skill | ID | Version | Issuer | Description |
 | :--- | :--- | :--- | :--- | :--- |
+| [Regulation Watch](regulation_watch.md) | `compliance/regulation_watch` | `0.1.0` | AO | Watch regulation pages for text changes and build a calendar of effective dates. |
 | [Scoped Risk Literature Scan](scoped_risk_literature_scan.md) | `compliance/scoped_risk_literature_scan` | `0.1.0` | AO | Screen a reported collection of publications by window, scope and cap, then check the caller's annotations before review. |
+
+## Creative
+
+| Skill | ID | Version | Issuer | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| [Diagram Renderer](diagram_renderer.md) | `creative/diagram_renderer` | `0.1.0` | AO | Render a typed diagram spec to SVG text. |
 
 ## Dev Tools
 
@@ -22,19 +29,22 @@ The tables below are generated from the bundle manifests by `python scripts/regi
 | Skill | ID | Version | Issuer | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | [Approved Financial Model Runner](approved_financial_model_runner.md) | `finance/approved_financial_model_runner` | `0.1.0` | AO | Run a registered financial model version on prepared tables and return rounded decimal figures with an archive record for audit. |
+| [Closing Statement Draft Package Assembler](closing_statement_draft_package_assembler.md) | `finance/closing_statement_draft_package_assembler` | `0.1.0` | AO | Reconcile a closing order's totals and assemble unsigned draft closing documents from fixed templates, with the source of each rendered amount marked. |
 | [Period Close](period_close.md) | `finance/period_close` | `0.1.0` | AO | Closes a period from a journal into statements, checks and gap notes. |
+| [Taxpayer Position Assessment Builder](taxpayer_position_assessment_builder.md) | `finance/taxpayer_position_assessment_builder` | `0.1.0` | AO | Prepare a client's period overview for a practitioner's review: rule-based categories, judgment items, document gaps and per-currency totals. |
 
 ## Monitoring
 
 | Skill | ID | Version | Issuer | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| [Business Diagnostic](business_diagnostic.md) | `monitoring/business_diagnostic` | `0.1.0` | AO | Computes deterministic diagnostic ledger outputs. |
+| [Business Diagnostic](business_diagnostic.md) | `monitoring/business_diagnostic` | `0.2.0` | AO | Scenario ledger: odds vs operator marks, numeric indicators, target pace; Brier. |
 | [KPI Gate](kpi_gate.md) | `monitoring/kpi_gate` | `0.1.0` | AO | Evaluates a metrics snapshot against a declared policy. |
 
 ## Office
 
 | Skill | ID | Version | Issuer | Description |
 | :--- | :--- | :--- | :--- | :--- |
+| [Docx Renderer](docx_renderer.md) | `office/docx_renderer` | `0.1.0` | AO | Render a JSON document model to a Word file, returned as base64 text. |
 | [Outreach Manager](outreach_manager.md) | `office/outreach_manager` | `0.1.0` | AO | Plans partitioned platform searches and scores exported lead rows. |
 | [Underwriting Condition Reply Tracker](underwriting_condition_reply_tracker.md) | `office/underwriting_condition_reply_tracker` | `0.1.0` | AO | Track underwriting conditions against the closing date and check reply drafts against the verified file, held for operator review. |
 

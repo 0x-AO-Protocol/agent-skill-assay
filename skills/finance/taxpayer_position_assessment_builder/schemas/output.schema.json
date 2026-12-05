@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Taxpayer position assessment result",
+  "description": "A completed overview awaiting review, or an error envelope. The two never mix.",
+  "oneOf": [{"$ref": "#/$defs/completed"}, {"$ref": "#/$defs/error"}],
+  "$defs": {
+    "money": {"description": "A decimal string with exactly two decimals.", "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "category": {
+      "enum": ["taxable_income", "deductible_expense", "payroll_wages", "payroll_withholding", "premium_paid", "coverage", "non_taxable", "unclassified"]
+    },
+    "completed": {
+      "type": "object",
+      "required": ["status", "review_state", "client_reference", "period", "cutoff_date", "classified_items", "missing_documents", "judgment_items", "category_totals", "counts"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "completed"},
+        "review_state": {"const": "pending_review"},
+        "client_reference": {"type": "string"},
+        "period": {
+          "type": "object",
+          "required": ["start", "end"],
+          "additionalProperties": false,
+          "properties": {"start": {"$ref": "#/$defs/date"}, "end": {"$ref": "#/$defs/date"}}
+        },
+        "cutoff_date": {"$ref": "#/$defs/date"},
+        "classified_items": {
+          "description": "One item per record, in record order.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["record_id", "source", "document_type", "category", "amount", "currency", "basis", "rule_ids", "requires_judgment", "complete"],
+            "additionalProperties": false,
+            "properties": {
+              "record_id": {"type": "string"},
+              "source": {"enum": ["financial", "payroll"]},
+              "document_type": {"type": "string"},
+              "category": {"$ref": "#/$defs/category"},
+              "amount": {"description": "The amount as given.", "type": "string"},
+              "currency": {"type": "string"},
+              "basis": {"enum": ["rule", "proposal", "none"]},
+              "rule_ids": {"description": "The matching rules, in rule order.", "type": "array", "items": {"type": "string"}},
+              "requires_judgment": {"type": "boolean"},
+              "complete": {"type": "boolean"}
+            }
+          }
+        },
+        "missing_documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["document_type", "gap_status", "record_id", "expected", "deliver_by"],
+            "additionalProperties": false,
+            "properties": {
+              "document_type": {"type": "string"},
+              "gap_status": {"enum": ["missing", "incomplete"]},
+              "record_id": {"type": ["string", "null"]},
+              "expected": {"type": "boolean"},
+              "deliver_by": {"$ref": "#/$defs/date"}
+            }
+          }
+        },
+        "judgment_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["record_id", "reason_code", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "record_id": {"type": "string"},
+              "reason_code": {"enum": ["RULE_REQUIRES_JUDGMENT", "CONFLICTING_RULES", "NO_MATCHING_RULE", "CALLER_PROPOSAL_UNCONFIRMED"]},
+              "reason": {"type": "string"}
+            }
+          }
+        },
+        "category_totals": {
+          "description": "One object per currency, sorted by currency code; amounts in different currencies are never added.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["currency", "taxable_income", "deductible_expense", "payroll_wages", "payroll_withholding", "premium_paid", "coverage", "non_taxable", "unclassified"],
+            "additionalProperties": false,
+            "properties": {
+              "currency": {"type": "string"},
+              "taxable_income": {"$ref": "#/$defs/money"},
+              "deductible_expense": {"$ref": "#/$defs/money"},
+              "payroll_wages": {"$ref": "#/$defs/money"},
+              "payroll_withholding": {"$ref": "#/$defs/money"},
+              "premium_paid": {"$ref": "#/$defs/money"},
+              "coverage": {"$ref": "#/$defs/money"},
+              "non_taxable": {"$ref": "#/$defs/money"},
+              "unclassified": {"$ref": "#/$defs/money"}
+            }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "required": ["records", "resolved_by_rule", "proposed", "unresolved", "judgment_items", "missing", "incomplete"],
+          "additionalProperties": false,
+          "properties": {
+            "records": {"type": "integer", "minimum": 1},
+            "resolved_by_rule": {"type": "integer", "minimum": 0},
+            "proposed": {"type": "integer", "minimum": 0},
+            "unresolved": {"type": "integer", "minimum": 0},
+            "judgment_items": {"type": "integer", "minimum": 0},
+            "missing": {"type": "integer", "minimum": 0},
+            "incomplete": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["status", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "error"},
+        "error": {
+          "type": "object",
+          "required": ["code", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_REQUEST", "INVALID_PERIOD", "INVALID_DATE", "CUTOFF_BEFORE_PERIOD_END", "EMPTY_EXPECTED_DOCUMENTS",
+                "DUPLICATE_EXPECTED_DOCUMENT", "INVALID_RULE", "DUPLICATE_RULE_ID", "INVALID_AMOUNT", "RECORD_OUT_OF_PERIOD",
+                "DUPLICATE_RECORD_ID", "UNKNOWN_RECORD_ID", "DUPLICATE_PROPOSAL", "PROPOSAL_FOR_RESOLVED_RECORD", "INTERNAL_ERROR"
+              ]
+            },
+            "detail": {
+              "description": "Fixed reason token, with a JSON path or a limit where applicable. For INTERNAL_ERROR, detail gives the reason and the exception class name. The detail never repeats request text.",
+              "type": "object",
+              "required": ["reason"],
+              "additionalProperties": false,
+              "properties": {
+                "reason": {"type": "string", "pattern": "^[a-z_]+$"},
+                "path": {"type": "string"},
+                "limit": {"type": "integer"},
+                "exception": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

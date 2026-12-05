@@ -1,0 +1,54 @@
+{
+  "action": "render",
+  "diagram": {
+    "spec_version": "1",
+    "kind": "causal_loop",
+    "nodes": [
+      {
+        "id": "a",
+        "label": "Sales"
+      },
+      {
+        "id": "b",
+        "label": "Cash"
+      },
+      {
+        "id": "c",
+        "label": "Marketing"
+      }
+    ],
+    "edges": [
+      {
+        "from": "a",
+        "to": "b",
+        "sign": "+",
+        "label": "more cash"
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "sign": "+",
+        "label": "more budget"
+      },
+      {
+        "from": "c",
+        "to": "a",
+        "sign": "+",
+        "label": "more leads"
+      }
+    ],
+    "slots": {
+      "loops": [
+        {
+          "id": "R1",
+          "polarity": "R",
+          "node_ids": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      ]
+    }
+  }
+}
