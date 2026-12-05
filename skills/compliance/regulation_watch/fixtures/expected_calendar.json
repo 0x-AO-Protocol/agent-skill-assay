@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//AO//compliance regulation_watch//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:a6ffefd917da128e7bd81dd5ef316214@regulation-watch\r\nDTSTAMP:20260918T000000Z\r\nDTSTART;VALUE=DATE:20261101\r\nDTEND;VALUE=DATE:20261102\r\nSUMMARY:Demo consumer notice rule: 14-day notice period applies\r\nDESCRIPTION:Item demo_reg_01\\, jurisdiction demo_state. Effective date as e\r\n ntered by the operator.\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+  "media_type": "text/calendar",
+  "bytes": 479,
+  "sha256": "801fd63a3dcc720d312208e832c2e6be87e527fcb66a4b8fe686010c00ac9625",
+  "upcoming": [
+    {
+      "id": "demo_reg_01",
+      "date": "2026-11-01",
+      "days_until": 44,
+      "label": "14-day notice period applies"
+    }
+  ],
+  "past_due": [],
+  "counts": {
+    "items": 1,
+    "effective_dates": 1,
+    "upcoming": 1,
+    "past_due": 0
+  },
+  "checks": [],
+  "fired_any": true
+}

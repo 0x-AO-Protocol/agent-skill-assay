@@ -1,0 +1,164 @@
+name: finance/closing_statement_draft_package_assembler
+version: 0.1.0
+description: >-
+  Reconciles a closing order and assembles its draft documents for review.
+  From an order, title results, fee entries and two boilerplate passages, the
+  skill computes the buyer and seller charges and the buyer-due and
+  seller-due totals by fixed formulas per transaction type (purchase,
+  refinance, transfer) and compares them with the order's expected
+  totals. A split fee gives the seller half rounded down to the cent and the
+  buyer the rest. When a total differs, the package is held and each
+  discrepancy is reported; no figure is changed. assemble renders the
+  requested documents from four fixed templates (closing statement,
+  settlement summary, transfer instrument, lender disclosure): each amount
+  line of the templates names its source (an order amount or a fee line
+  carries its tag, a charge total carries [computed], and a due line marks
+  the computed due with the word computed and carries the expected total's
+  tag; a number inside text copied from the request carries no tag), both
+  passages are copied verbatim, verified title results are placed in their
+  sections in each requested document that carries the section (a verified
+  exception that no requested document carries is listed as a missing item),
+  and every slot that a requested document needs and the request does not
+  fill reads [MISSING: ...] and is listed (a lender disclosure needs a loan
+  principal above 0; in the amounts section, an absent deposit or loan amount
+  reads none and is not listed). The signature lines of the fixed
+  template text read [NOT SIGNED]. The skill signs, routes, stores and
+  deletes nothing; it returns the unsigned package and a routing record
+  (queue, status, retention days) for the caller to act on. Amounts are
+  decimal strings computed in one private decimal context, and an invalid
+  request returns a code from a closed registry. This bundle meets the
+  registry's standard profile: execute() makes no model call and uses no
+  network, clock, environment or file access, and identical input returns
+  identical output.
+short_description: "Reconcile a closing order's totals and assemble unsigned draft closing documents from fixed templates, with the source of each rendered amount marked. Holds the package on a mismatch."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: "603d121dc972b4d12201a57d49c2ee68a987384f54b721a2ff154e50a5d28493"
+  authored_on: "2026-11-02"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids:
+    - 4.A.3.b.6.m.2
+category: finance
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: [reconcile, assemble]
+      description: >-
+        reconcile returns the status, the package status and the
+        reconciliation only; assemble also renders the requested documents.
+    order:
+      type: object
+      description: >-
+        Required. order_reference, transaction_type (purchase, refinance or
+        transfer), currency, an optional closing_date, amounts
+        (consideration, optional deposits_held and loan_principal as
+        decimal strings) and expected_totals (buyer_due and seller_due as
+        signed decimal strings).
+    title_findings:
+      type: array
+      description: >-
+        Required. 1 to 200 title results with finding_code, verified,
+        summary, is_exception and target_section (exceptions, requirements
+        or notes). An exception must be verified.
+    fee_inputs:
+      type: array
+      description: >-
+        Required. 1 to 200 fees with fee_code, label, amount and charged_to
+        (buyer, seller or split; only buyer in a refinance).
+    templates:
+      type: array
+      description: >-
+        Required. 1 to 4 distinct template ids: closing_statement,
+        settlement_summary, transfer_instrument_draft,
+        lender_disclosure_draft.
+    boilerplate:
+      type: object
+      description: >-
+        Required. disclaimer and limitation passages, each 1 to 2,000
+        characters and not blank (something remains after removing spaces and
+        line feeds from both ends). Line feeds are allowed; any other control
+        character (U+0000 to U+001F and U+007F to U+009F) is not, nor is an
+        unpaired surrogate (U+D800 to U+DFFF); U+2028 and U+2029 are accepted
+        as content. Copied verbatim into every document.
+    review_queue:
+      type: string
+      description: >-
+        Required. The review queue named in the routing record.
+    parties:
+      type: object
+      description: >-
+        Optional. buyer, seller and lender names; in a refinance buyer
+        names the borrower.
+    property_description:
+      type: string
+      description: >-
+        Optional. One line of 1 to 500 characters, not spaces only, with no
+        control character (U+0000 to U+001F and U+007F to U+009F, so no line
+        feed) and no unpaired surrogate (U+D800 to U+DFFF); U+2028 and U+2029
+        are accepted as content.
+    retention_days:
+      type: integer
+      description: >-
+        Optional. A JSON integer from 1 to 3,650, written without a fraction or
+        an exponent; echoed in the routing record only.
+  required:
+    - action
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: completed for a result, or error for a contract violation or an unexpected internal fault (INTERNAL_ERROR).
+  package_status:
+    type: string
+    description: ready_for_review when both computed totals equal the expected totals; held otherwise.
+  documents:
+    type: array
+    description: >-
+      assemble only. One document per requested template, in request order,
+      with template_id, title, body, section_count, boilerplate_attached and
+      the missing slots in order of appearance.
+  reconciliation:
+    type: object
+    description: >-
+      balanced, the computed and expected buyer-due and seller-due totals,
+      buyer_charges, seller_charges and one discrepancy per unequal total.
+  missing_items:
+    type: array
+    description: >-
+      assemble only. Items from a closed list of codes, each with a reference
+      and a fixed text.
+  exception_placements:
+    type: array
+    description: >-
+      assemble only. One entry per verified exception, with its section and
+      the requested documents that carry that section.
+  review_routing:
+    type: object
+    description: >-
+      assemble only. queue, package_status, signature_status (always
+      unsigned), package_ref and retention_days for the caller to act on.
+constitution: |
+  1. Reads only the request: the order, title results, fees and boilerplate the caller sends.
+  2. Changes no figure: a package whose totals differ from the expected totals is held, and each discrepancy is reported.
+  3. Marks every slot that a requested document needs and the request does not fill as [MISSING: ...] and lists it, never substituting a value; in the amounts section, an absent deposit or loan amount reads none.
+  4. Signs, routes, stores and deletes nothing; makes no model call and uses no network, clock, file or environment.
+  5. Returns an error with a code from a closed list for any invalid request, and never raises.
+presentation:
+  icon: file-text
+  color: "#7c3aed"

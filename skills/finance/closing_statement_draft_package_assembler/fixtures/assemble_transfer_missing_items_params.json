@@ -1,0 +1,21 @@
+{
+  "action": "assemble",
+  "order": {
+    "order_reference": "TR-0042", "transaction_type": "transfer", "currency": "EUR",
+    "amounts": {"consideration": "98000.00"},
+    "expected_totals": {"buyer_due": "98180.00", "seller_due": "97750.00"}
+  },
+  "title_findings": [
+    {"finding_code": "CV-7", "verified": true, "summary": "Recorded building-line covenant.", "is_exception": true, "target_section": "exceptions"},
+    {"finding_code": "SV-8", "verified": false, "summary": "Boundary survey pending.", "is_exception": false, "target_section": "notes"}
+  ],
+  "fee_inputs": [
+    {"fee_code": "notary", "label": "Notary", "amount": "180.00", "charged_to": "buyer"},
+    {"fee_code": "transfer_fee", "label": "Transfer fee", "amount": "250.00", "charged_to": "seller"}
+  ],
+  "templates": ["transfer_instrument_draft"],
+  "boilerplate": {"disclaimer": "This draft is prepared for review and is not a final or executed document.", "limitation": "Figures are taken from the order and fee inputs supplied and are not independently verified."},
+  "review_queue": "transfer_review",
+  "parties": {"seller": "Grantor Example GmbH"},
+  "retention_days": 2555
+}

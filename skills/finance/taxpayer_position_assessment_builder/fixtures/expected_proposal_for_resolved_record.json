@@ -1,0 +1,7 @@
+{
+  "status": "error",
+  "error": {
+    "code": "PROPOSAL_FOR_RESOLVED_RECORD",
+    "detail": {"reason": "resolved_by_rules", "path": "proposals[0].record_id"}
+  }
+}

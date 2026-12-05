@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "review_state": "pending_review",
+  "client_reference": "CL-3003",
+  "period": {"start": "2026-03-01", "end": "2026-03-31"},
+  "cutoff_date": "2026-04-10",
+  "classified_items": [
+    {"record_id": "b-1", "source": "financial", "document_type": "grant_letter", "category": "non_taxable", "amount": "1500.00", "currency": "GBP", "basis": "proposal", "rule_ids": [], "requires_judgment": true, "complete": true},
+    {"record_id": "b-2", "source": "financial", "document_type": "coverage_certificate", "category": "coverage", "amount": "0.00", "currency": "GBP", "basis": "rule", "rule_ids": ["rs-2"], "requires_judgment": false, "complete": true},
+    {"record_id": "b-3", "source": "financial", "document_type": "sales_invoice", "category": "taxable_income", "amount": "900.00", "currency": "USD", "basis": "rule", "rule_ids": ["rs-1"], "requires_judgment": false, "complete": true},
+    {"record_id": "b-4", "source": "financial", "document_type": "bank_statement", "category": "unclassified", "amount": "0.00", "currency": "GBP", "basis": "none", "rule_ids": [], "requires_judgment": true, "complete": false},
+    {"record_id": "b-5", "source": "financial", "document_type": "sales_invoice", "category": "unclassified", "amount": "300.00", "currency": "USD", "basis": "none", "rule_ids": ["rs-1", "rs-3"], "requires_judgment": true, "complete": true}
+  ],
+  "missing_documents": [
+    {"document_type": "bank_statement", "gap_status": "incomplete", "record_id": "b-4", "expected": false, "deliver_by": "2026-04-10"}
+  ],
+  "judgment_items": [
+    {"record_id": "b-1", "reason_code": "CALLER_PROPOSAL_UNCONFIRMED", "reason": "The category was proposed by the caller for a record no rule resolved; confirm or change it."},
+    {"record_id": "b-4", "reason_code": "NO_MATCHING_RULE", "reason": "No mapping rule matches this record; the record is left unclassified."},
+    {"record_id": "b-5", "reason_code": "CONFLICTING_RULES", "reason": "Matching rules assign different categories; the record is left unclassified."}
+  ],
+  "category_totals": [
+    {"currency": "GBP", "taxable_income": "0.00", "deductible_expense": "0.00", "payroll_wages": "0.00", "payroll_withholding": "0.00", "premium_paid": "0.00", "coverage": "0.00", "non_taxable": "1500.00", "unclassified": "0.00"},
+    {"currency": "USD", "taxable_income": "900.00", "deductible_expense": "0.00", "payroll_wages": "0.00", "payroll_withholding": "0.00", "premium_paid": "0.00", "coverage": "0.00", "non_taxable": "0.00", "unclassified": "300.00"}
+  ],
+  "counts": {"records": 5, "resolved_by_rule": 2, "proposed": 1, "unresolved": 2, "judgment_items": 3, "missing": 0, "incomplete": 1}
+}

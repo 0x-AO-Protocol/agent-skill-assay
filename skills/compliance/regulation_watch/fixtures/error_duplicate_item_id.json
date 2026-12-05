@@ -1,0 +1,35 @@
+{
+  "params": {
+    "action": "validate",
+    "as_of": "2026-09-18",
+    "watchlist": [
+      {
+        "id": "demo_reg_01",
+        "title": "Demo consumer notice rule",
+        "jurisdiction": "demo_state",
+        "effective_dates": [
+          {
+            "date": "2026-09-01",
+            "label": "Retention period extended"
+          }
+        ]
+      },
+      {
+        "id": "demo_reg_01",
+        "title": "Demo record rule",
+        "jurisdiction": "demo_state",
+        "effective_dates": []
+      }
+    ]
+  },
+  "expected": {
+    "status": "error",
+    "error": {
+      "code": "DUPLICATE_ITEM_ID",
+      "detail": {
+        "reason": "duplicate_id",
+        "path": "watchlist[1].id"
+      }
+    }
+  }
+}

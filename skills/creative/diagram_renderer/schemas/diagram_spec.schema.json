@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "creative/diagram_renderer diagram specification, version 1",
+  "description": "Field names, JSON types, enumerations, string lengths, the node id and loop id patterns, and the size bounds of a diagram specification. A diagram that this schema accepts can still be rejected by the skill, which checks further rules.",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "kind",
+    "nodes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": {
+      "const": "1"
+    },
+    "kind": {
+      "enum": [
+        "flywheel",
+        "process_flow",
+        "causal_loop",
+        "stakeholder_map"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "size": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 480,
+          "maximum": 2400
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 320,
+          "maximum": 1800
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "group": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "sign": {
+            "enum": [
+              "+",
+              "-"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        }
+      }
+    },
+    "slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "center_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "rings": {
+          "enum": [
+            2,
+            3
+          ]
+        },
+        "ring_labels": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "loops": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "polarity",
+              "node_ids"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9]{1,8}$"
+              },
+              "polarity": {
+                "enum": [
+                  "R",
+                  "B"
+                ]
+              },
+              "node_ids": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 8,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

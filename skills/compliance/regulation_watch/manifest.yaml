@@ -1,0 +1,153 @@
+name: compliance/regulation_watch
+version: 0.1.0
+description: >
+  Watches regulation pages for text changes and turns operator-entered
+  effective dates into a calendar. validate checks a watchlist, an item and up
+  to two snapshots and returns findings. diff takes the text of two snapshots
+  of one regulation (text/html or text/plain, as the host saved them),
+  normalises each to paragraphs by fixed rules, matches the paragraphs by
+  exact equality with the shortest edit script of up to 1,000 paragraph
+  insertions and deletions (beyond that, everything between the common first
+  and last paragraphs is one hunk), and returns the hunks, the
+  counts, SHA-256 hashes of the raw and the normalised texts, and a change
+  report that office/docx_renderer accepts as its document. calendar returns
+  the iCalendar text of one all-day event per effective date, and the dates
+  ordered by days from as_of. The skill reads no file and writes none, and it
+  makes no legal interpretation. A request that breaks the contract returns a
+  code from a closed registry. Deterministic, with no model call; character
+  references in HTML are decoded with the HTML5 table of the Python version
+  that runs the skill, so that step is not claimed to give the same result on
+  every Python version.
+short_description: "Watch regulation pages for text changes and build a calendar of effective dates. Use for the repeated check of the rules that apply to you."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+origin: ao_defined
+provenance:
+  anchor: repository
+  content_sha256: "2201204f06cce3ddfbf38c87b3007bf8af57142ad94c49fcf3d16b68a10a4f2a"
+  authored_on: "2026-11-18"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+category: compliance
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: [validate, diff, calendar]
+      description: "validate returns findings; diff compares two snapshots; calendar builds the iCalendar text."
+    as_of:
+      type: string
+      description: "The reference date, YYYY-MM-DD, given by the caller."
+    watchlist:
+      type: array
+      description: "validate and calendar: the watched items with their effective dates."
+    item:
+      type: object
+      description: "validate and diff: one item without effective dates."
+    previous_snapshot:
+      type: object
+      description: "validate and diff: the earlier snapshot."
+    current_snapshot:
+      type: object
+      description: "validate and diff: the later snapshot."
+    dtstamp:
+      type: string
+      description: "calendar: the DTSTAMP, YYYY-MM-DDTHH:MM:SSZ; default as_of at midnight."
+  required: [action]
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: >
+      "ok" for a completed request. "error" for an error envelope: a code from
+      the closed registry when the request breaks the contract, or
+      INTERNAL_ERROR, whose detail holds reason and exception only, when an
+      unexpected fault occurs.
+  checks:
+    type: array
+    description: >
+      One finding per code that fired, in registry order
+      (SNAPSHOT_EMPTY_AFTER_NORMALIZATION, EFFECTIVE_DATE_PASSED,
+      DIFF_COARSENED, NO_EFFECTIVE_DATES, LARGE_DIFF, DUPLICATE_ITEM_TITLE),
+      each with code, severity, count and sorted refs.
+  counts:
+    type: object
+    description: >
+      validate: items and effective_dates (of the watchlist),
+      previous_paragraphs and paragraphs, each null when its input was not
+      given. diff: paragraphs (current),
+      previous_paragraphs, unchanged_paragraphs (the paragraphs outside every
+      hunk; beyond 1,000 paragraph insertions and deletions, the common first
+      and last paragraphs only), and the hunks by kind (added, removed,
+      replaced). calendar: items, effective_dates, upcoming, past_due.
+  fired_any:
+    type: boolean
+    description: >
+      validate: any warning fired. diff: changed is true or any warning fired.
+      calendar: upcoming is not empty or any warning fired.
+  item:
+    type: object
+    description: "diff result: the request's item, as given."
+  changed:
+    type: boolean
+    description: "diff result: true when the two normalised paragraph sequences differ."
+  previous_hash:
+    type: string
+    description: "diff result: the SHA-256 of the previous snapshot text as given, in UTF-8."
+  current_hash:
+    type: string
+    description: "diff result: the SHA-256 of the current snapshot text as given, in UTF-8."
+  previous_normalized_hash:
+    type: string
+    description: "diff result: the SHA-256 of the previous paragraphs joined by two line feeds, in UTF-8."
+  current_normalized_hash:
+    type: string
+    description: "diff result: the SHA-256 of the current paragraphs joined by two line feeds, in UTF-8."
+  hunks:
+    type: array
+    description: "diff result: the hunks in edit-script order, each with number, kind, the paragraph ranges in both snapshots, before and after."
+  report:
+    type: object
+    description: "diff result: the change report, a document of the office/docx_renderer document model."
+  report_bytes:
+    type: integer
+    description: "diff result: the length in bytes of the report's canonical JSON form in UTF-8."
+  report_sha256:
+    type: string
+    description: "diff result: the SHA-256 of the report's canonical JSON form in UTF-8."
+  ics:
+    type: string
+    description: "calendar result: the iCalendar text, with CR LF line ends."
+  media_type:
+    type: string
+    description: "calendar result: text/calendar."
+  bytes:
+    type: integer
+    description: "calendar result: the length in bytes of the iCalendar text in UTF-8."
+  sha256:
+    type: string
+    description: "calendar result: the SHA-256 of the iCalendar text in UTF-8."
+  upcoming:
+    type: array
+    description: "calendar result: the effective dates on or after as_of, with id, date, days_until and label, ordered by date, then id, then label."
+  past_due:
+    type: array
+    description: "calendar result: the effective dates before as_of, in the same form and order."
+constitution: |
+  1. Reads only the request: snapshots arrive as text. It fetches nothing and reads no file.
+  2. Writes no file and keeps nothing: the report and the iCalendar text leave the skill only in the output.
+  3. Reports the changed paragraphs as hunks (above 1,000 paragraph insertions and deletions, one hunk that can also hold unchanged paragraphs) and the dates the operator entered; it never states whether a rule applies or what it requires.
+  4. Makes no model call and uses no network, clock or environment; as_of and dtstamp come from the request.
+  5. Fails closed: a request that breaks the contract returns a code from a closed registry, an unexpected fault returns INTERNAL_ERROR, and nothing is raised to the host.
+presentation:
+  icon: calendar
+  color: "#7c2d12"

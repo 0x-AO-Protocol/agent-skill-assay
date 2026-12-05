@@ -1,0 +1,36 @@
+{
+  "action": "render",
+  "diagram": {
+    "spec_version": "1",
+    "kind": "process_flow",
+    "nodes": [
+      {
+        "id": "intake",
+        "label": "Order received"
+      },
+      {
+        "id": "bake",
+        "label": "Bake"
+      },
+      {
+        "id": "pack",
+        "label": "Pack"
+      },
+      {
+        "id": "ship",
+        "label": "Ship"
+      }
+    ],
+    "edges": [
+      {
+        "from": "intake",
+        "to": "bake",
+        "label": "same day"
+      },
+      {
+        "from": "bake",
+        "to": "pack"
+      }
+    ]
+  }
+}

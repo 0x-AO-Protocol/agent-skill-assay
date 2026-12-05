@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "office/docx_renderer output",
+  "description": "One of four shapes: a render result, a validate result, a list_blocks result, or an error envelope.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "media_type",
+        "encoding",
+        "docx_base64",
+        "bytes",
+        "sha256",
+        "counts",
+        "checks",
+        "fired_any"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "counts": {
+          "type": "object",
+          "required": [
+            "sections",
+            "blocks",
+            "tables",
+            "figures"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sections": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "blocks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "tables": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "figures": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "severity",
+              "count",
+              "refs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "EMPTY_SECTION",
+                  "LONG_TABLE",
+                  "KPI_TILES_TRUNCATED",
+                  "FIGURE_NO_CAPTION",
+                  "DUPLICATE_HEADING",
+                  "SVG_FALLBACK_PLACEHOLDER"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "warning",
+                  "info"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "refs": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^s[0-9]+(\\.b[0-9]+)?$"
+                }
+              }
+            }
+          }
+        },
+        "fired_any": {
+          "type": "boolean"
+        },
+        "media_type": {
+          "const": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        },
+        "encoding": {
+          "const": "base64"
+        },
+        "docx_base64": {
+          "type": "string",
+          "pattern": "^UEsDBBQAAAAAAAAAIQ"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "counts",
+        "checks",
+        "fired_any"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "counts": {
+          "type": "object",
+          "required": [
+            "sections",
+            "blocks",
+            "tables",
+            "figures"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sections": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "blocks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "tables": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "figures": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "severity",
+              "count",
+              "refs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "EMPTY_SECTION",
+                  "LONG_TABLE",
+                  "KPI_TILES_TRUNCATED",
+                  "FIGURE_NO_CAPTION",
+                  "DUPLICATE_HEADING",
+                  "SVG_FALLBACK_PLACEHOLDER"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "warning",
+                  "info"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "refs": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^s[0-9]+(\\.b[0-9]+)?$"
+                }
+              }
+            }
+          }
+        },
+        "fired_any": {
+          "type": "boolean"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "model_version",
+        "presets",
+        "blocks"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "model_version": {
+          "const": "1"
+        },
+        "presets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "required",
+              "optional"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "optional": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "status",
+        "error"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "code",
+            "detail"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_REQUEST",
+                "UNSUPPORTED_MODEL_VERSION",
+                "EMPTY_DOCUMENT",
+                "UNKNOWN_BLOCK_TYPE",
+                "HEADING_LEVEL_OUT_OF_RANGE",
+                "TABLE_ROW_WIDTH_MISMATCH",
+                "FIGURE_MISSING_DATA",
+                "FIGURE_TOO_LARGE",
+                "INVALID_SVG",
+                "INVALID_PNG",
+                "ILLEGAL_XML_CHARS",
+                "DOCUMENT_TOO_LARGE",
+                "INTERNAL_ERROR"
+              ]
+            },
+            "detail": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

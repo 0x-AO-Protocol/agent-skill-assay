@@ -6,6 +6,22 @@ The project uses Semantic Versioning. The public fork release line starts at v0.
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-09
+
+### Added
+
+- `compliance/regulation_watch`: `diff` takes the text of two saved snapshots of one regulation, normalises each to paragraphs by fixed rules, matches the paragraphs by exact equality and returns the hunks, the counts, the SHA-256 of the raw and the normalised texts, and a change report that `office/docx_renderer` accepts as its document; `calendar` returns the iCalendar text of one all-day event per operator-entered effective date and the dates ordered by days from `as_of`; `validate` checks a watchlist, an item and up to two snapshots and returns findings. It makes no legal interpretation, makes no model call and uses no network, clock, file or environment access.
+- `creative/diagram_renderer`: lays out a typed diagram specification of one of four kinds (`flywheel`, `process_flow`, `causal_loop`, `stakeholder_map`) by fixed rules; `validate` runs every check and returns the canvas size, the counts and the findings, and `render` also returns the SVG text with its SHA-256 and its length in bytes. It makes no model call and uses no network, clock, file or environment access.
+- `finance/closing_statement_draft_package_assembler`: for one closing order, computes the buyer and seller charges and dues by fixed formulas per transaction type and compares them with the order's expected totals. It holds a package whose totals differ and changes no figure. `assemble` renders the requested documents from four fixed templates (closing statement, settlement summary, transfer instrument, lender disclosure) using only the request and returns the unsigned drafts, the missing items and a routing record for the caller to act on. It signs, routes, stores and deletes nothing, makes no model call and uses no network, clock, file or environment access.
+- `finance/taxpayer_position_assessment_builder`: for one client and one period, places a record in one of seven categories when the practitioner's matching mapping rules agree on it, leaves a record that no rule resolves or that rules place in different categories unclassified unless a caller proposal gives it a category, lists the records that need a professional decision with a fixed reason, lists expected documents with no record and partial records, and sums amounts per category and per currency with no conversion; the overview is returned as pending review. It computes no tax, liability, premium or coverage amount, makes no model call and uses no network, clock, file or environment access.
+- `office/docx_renderer`: renders a JSON document model (the `report` preset, sections with optional headings and blocks of eight types, with figures given as SVG text within a fixed subset or as a PNG in base64) to a Word (.docx) package that its own code writes; `render` returns the package bytes as base64 text with their count and SHA-256, `validate` runs every check except the size of the assembled package and returns the counts and the findings, and `list_blocks` returns the block catalogue. It makes no model call and uses no network, clock, file or environment access.
+
+### Changed
+
+- `monitoring/business_diagnostic` 0.2.0: an indicator may be decided by a declared decimal rule on a metric, from numeric observations in the shape that `finance/period_close` returns in `observations[]`, and the framework may declare targets; `evaluate` then also returns the derived indicators and, per target, a status and, where that status gives them, the gap and the required pace to reach the target by the resolution date. The new output keys appear only when the framework declares a rule or a target. The bundle leaves the legacy set of `scripts/determinism_guard.py`, which started as the seven bundles shipped by v0.1.3, and now meets the standard profile; its catalog index row takes the first sentence of its `short_description`.
+- `CONTRIBUTING.md` describes the legacy set as the bundles that `scripts/determinism_guard.py` lists, and the contributor contract (`norms-1.1.1`, N-6) says that the set started as the seven bundles shipped by v0.1.3; a bundle leaves it only through a recorded upgrade.
+- The catalog page of `finance/period_close` describes how `monitoring/business_diagnostic` 0.2.0 takes its `observations[]`, states the exact grammar of journal amounts, `recurrence_min_periods` and `deviation_threshold`, and says when a figure is `null`.
+
 ## [0.1.5] - 2026-11-25
 
 ### Added

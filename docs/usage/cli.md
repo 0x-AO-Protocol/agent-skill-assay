@@ -166,7 +166,7 @@ Print a table of all locally available skills.
 Sample output:
 
     ID                           VERSION  CATEGORY    ISSUER      DESCRIPTION                                       REQUIREMENTS
-    monitoring/business_diagnostic           0.1.0    monitoring  AO          Scenario ledger for a business: declared-weight odds vs operator marks; Brier.
+    monitoring/business_diagnostic           0.2.0    monitoring  AO          Scenario ledger: odds vs operator marks, numeric indicators, target pace; Brier.
     monitoring/kpi_gate                       0.1.0    monitoring  AO          Deterministic KPI gate: metrics snapshot vs policy charter, fail-closed findings…
     security/prompt_injection_firewall        0.1.0    security    AO          Offline prompt-injection firewall with local detectors and sanitization.
     wellness/mental_coach                     0.1.1    wellness    AO          Crisis triage and grounded coaching guardrails for wellness support.  pyyaml, google-genai

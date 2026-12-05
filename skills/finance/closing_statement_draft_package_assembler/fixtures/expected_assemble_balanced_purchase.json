@@ -1,0 +1,49 @@
+{
+  "status": "completed",
+  "package_status": "ready_for_review",
+  "documents": [
+    {
+      "template_id": "closing_statement",
+      "title": "CLOSING STATEMENT",
+      "body": "CLOSING STATEMENT - DRAFT - UNSIGNED - order ESC-7781\n== 1. TRANSACTION ==\nTransaction type: purchase\nCurrency: USD\nClosing date: 2026-12-04\nProperty: Lot 14, Block C, Sample Subdivision\nBuyer: Buyer One LLC\nSeller: Seller Two Trust\n== 2. AMOUNTS ==\nConsideration: 385,000.00 USD [order.amounts.consideration]\nDeposits held: 15,000.00 USD [order.amounts.deposits_held]\nLoan principal: 300,000.00 USD [order.amounts.loan_principal]\n== 3. CHARGES ==\nTitle examination (title_exam): 450.00 USD - buyer [fee_inputs[0]]\nEscrow fee (escrow_fee): 1,100.00 USD - split: buyer 550.00 USD, seller 550.00 USD [fee_inputs[1]]\nBroker commission (broker_commission): 23,100.00 USD - seller [fee_inputs[2]]\nRecording (recording): 150.00 USD - buyer [fee_inputs[3]]\n== 4. TOTALS ==\nBuyer charges: 1,150.00 USD [computed]\nSeller charges: 23,650.00 USD [computed]\nBuyer due: computed 71,150.00 USD, expected 71,150.00 USD [order.expected_totals.buyer_due]\nSeller due: computed 361,350.00 USD, expected 361,350.00 USD [order.expected_totals.seller_due]\nReconciled: yes\n== 5. TITLE ==\nExceptions:\n- EX-01: Utility easement along the east line.\nRequirements:\n- RQ-02: Payoff letter for the existing deed of trust.\nNotes:\n- NT-03: Current-year property charges paid in full.\n== 6. NOTICES ==\nThis draft is prepared for review and is not a final or executed document.\nFigures are taken from the order and fee inputs supplied and are not independently verified.\n== 7. STATUS ==\nPrepared for review in queue closing_review; not signed and not executed.\nPackage status: ready_for_review.",
+      "section_count": 7,
+      "boilerplate_attached": true,
+      "missing_slots": []
+    },
+    {
+      "template_id": "settlement_summary",
+      "title": "SETTLEMENT SUMMARY",
+      "body": "SETTLEMENT SUMMARY - DRAFT - UNSIGNED - order ESC-7781\n== 1. TOTALS ==\nBuyer charges: 1,150.00 USD [computed]\nSeller charges: 23,650.00 USD [computed]\nBuyer due: computed 71,150.00 USD, expected 71,150.00 USD [order.expected_totals.buyer_due]\nSeller due: computed 361,350.00 USD, expected 361,350.00 USD [order.expected_totals.seller_due]\nReconciled: yes\n== 2. CHARGES ==\nTitle examination (title_exam): 450.00 USD - buyer [fee_inputs[0]]\nEscrow fee (escrow_fee): 1,100.00 USD - split: buyer 550.00 USD, seller 550.00 USD [fee_inputs[1]]\nBroker commission (broker_commission): 23,100.00 USD - seller [fee_inputs[2]]\nRecording (recording): 150.00 USD - buyer [fee_inputs[3]]\n== 3. NOTICES ==\nThis draft is prepared for review and is not a final or executed document.\nFigures are taken from the order and fee inputs supplied and are not independently verified.\n== 4. STATUS ==\nPrepared for review in queue closing_review; not signed and not executed.\nPackage status: ready_for_review.",
+      "section_count": 4,
+      "boilerplate_attached": true,
+      "missing_slots": []
+    }
+  ],
+  "reconciliation": {
+    "balanced": true,
+    "computed_buyer_due": "71150.00",
+    "computed_seller_due": "361350.00",
+    "expected_buyer_due": "71150.00",
+    "expected_seller_due": "361350.00",
+    "buyer_charges": "1150.00",
+    "seller_charges": "23650.00",
+    "discrepancies": []
+  },
+  "missing_items": [],
+  "exception_placements": [
+    {
+      "finding_code": "EX-01",
+      "section": "exceptions",
+      "documents": [
+        "closing_statement"
+      ]
+    }
+  ],
+  "review_routing": {
+    "queue": "closing_review",
+    "package_status": "ready_for_review",
+    "signature_status": "unsigned",
+    "package_ref": "ESC-7781",
+    "retention_days": null
+  }
+}

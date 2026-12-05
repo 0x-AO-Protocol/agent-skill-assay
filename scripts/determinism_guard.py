@@ -32,11 +32,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# The bundles shipped by v0.1.3. Frozen: the set never grows, and a member leaves
-# it only through a recorded upgrade that brings the bundle under the profile.
+# The legacy set: the bundles shipped by v0.1.3 that are still outside the profile.
+# Frozen: the set never grows, and a member leaves it only through a recorded
+# upgrade that brings the bundle under the profile.
 LEGACY_BUNDLES = frozenset(
     "security/prompt_injection_firewall monitoring/kpi_gate wellness/mental_coach "
-    "monitoring/business_diagnostic office/outreach_manager finance/period_close "
+    "office/outreach_manager finance/period_close "
     "dev_tools/upgrade_gate".split()
 )
 

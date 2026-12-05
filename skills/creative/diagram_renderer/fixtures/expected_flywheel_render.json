@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"640\" viewBox=\"0 0 960 640\" role=\"img\" font-family=\"Helvetica, Arial, Liberation Sans, sans-serif\">\n<title>demo_bakery — network effects</title>\n<defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#334155\"/></marker></defs>\n<rect x=\"0\" y=\"0\" width=\"960\" height=\"640\" fill=\"#ffffff\"/>\n<g id=\"title\"><text font-size=\"20\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\"><tspan x=\"480.00\" y=\"51.00\">demo_bakery — network effects</tspan></text></g>\n<g id=\"rings\"></g>\n<g id=\"edges\">\n<g><path d=\"M 497.66 517.22 Q 480.00 556.72 462.34 517.22\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/></g>\n<g><path d=\"M 314.24 232.43 Q 350.26 157.43 432.72 146.35\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/></g>\n<g><path d=\"M 527.28 146.35 Q 609.74 157.43 645.76 232.43\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/></g>\n<g><path d=\"M 336.70 481.42 Q 270.08 404.21 278.60 302.58\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/></g>\n<g><path d=\"M 681.40 302.58 Q 689.92 404.21 623.30 481.42\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/></g>\n</g>\n<g id=\"nodes\">\n<g id=\"node-newvisits\"><rect x=\"501.66\" y=\"485.22\" width=\"220.00\" height=\"64.00\" rx=\"8\" ry=\"8\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.5\"/><text font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><tspan x=\"611.66\" y=\"522.12\">New visits</tspan></text></g>\n<g id=\"node-quality\"><rect x=\"156.96\" y=\"234.78\" width=\"220.00\" height=\"64.00\" rx=\"8\" ry=\"8\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.5\"/><text font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><tspan x=\"266.96\" y=\"271.68\">Better price and quality</tspan></text></g>\n<g id=\"node-regulars\"><rect x=\"370.00\" y=\"80.00\" width=\"220.00\" height=\"64.00\" rx=\"8\" ry=\"8\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.5\"/><text font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><tspan x=\"480.00\" y=\"116.90\">More regulars</tspan></text></g>\n<g id=\"node-volume\"><rect x=\"238.34\" y=\"485.22\" width=\"220.00\" height=\"64.00\" rx=\"8\" ry=\"8\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.5\"/><text font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><tspan x=\"348.34\" y=\"513.72\">Purchasing volume, lower</tspan><tspan x=\"348.34\" y=\"530.52\">unit cost</tspan></text></g>\n<g id=\"node-wordofmouth\"><rect x=\"583.04\" y=\"234.78\" width=\"220.00\" height=\"64.00\" rx=\"8\" ry=\"8\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"1.5\"/><text font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><tspan x=\"693.04\" y=\"271.68\">Word of mouth</tspan></text></g>\n</g>\n<g id=\"center\">\n<text font-size=\"16\" font-weight=\"bold\" fill=\"#0f766e\" text-anchor=\"middle\"><tspan x=\"480.00\" y=\"341.60\">demo_bakery flywheel</tspan></text>\n</g>\n<g id=\"loops\"></g>\n</svg>\n",
+  "media_type": "image/svg+xml",
+  "sha256": "7b26d2db913e5419d5cd9d6733a380a281fc0d243e098b884a3df310f59b8117",
+  "bytes": 2966,
+  "width": 960,
+  "height": 640,
+  "counts": {
+    "nodes": 5,
+    "edges": 5
+  },
+  "checks": [
+    {
+      "code": "LABEL_WRAPPED",
+      "severity": "info",
+      "count": 1,
+      "refs": [
+        "volume"
+      ]
+    }
+  ],
+  "fired_any": false
+}

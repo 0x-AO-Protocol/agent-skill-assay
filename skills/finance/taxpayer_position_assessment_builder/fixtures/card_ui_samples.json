@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "review_state": "pending_review",
+  "client_reference": "ENG-2026-07",
+  "period": {"start": "2026-07-01", "end": "2026-07-31"},
+  "cutoff_date": "2026-08-14",
+  "classified_items": [
+    {"record_id": "r-01", "source": "financial", "document_type": "rent_ledger", "category": "taxable_income", "amount": "2400.00", "currency": "AUD", "basis": "rule", "rule_ids": ["rl-rent"], "requires_judgment": false, "complete": true},
+    {"record_id": "r-02", "source": "payroll", "document_type": "payroll_journal", "category": "payroll_wages", "amount": "5150.50", "currency": "AUD", "basis": "rule", "rule_ids": ["rl-pay"], "requires_judgment": false, "complete": true},
+    {"record_id": "r-03", "source": "financial", "document_type": "policy_schedule", "category": "premium_paid", "amount": "310.00", "currency": "AUD", "basis": "rule", "rule_ids": ["rl-prem"], "requires_judgment": false, "complete": true}
+  ],
+  "missing_documents": [
+    {"document_type": "bank_statement", "gap_status": "missing", "record_id": null, "expected": true, "deliver_by": "2026-08-14"}
+  ],
+  "judgment_items": [],
+  "category_totals": [
+    {"currency": "AUD", "taxable_income": "2400.00", "deductible_expense": "0.00", "payroll_wages": "5150.50", "payroll_withholding": "0.00", "premium_paid": "310.00", "coverage": "0.00", "non_taxable": "0.00", "unclassified": "0.00"}
+  ],
+  "counts": {"records": 3, "resolved_by_rule": 3, "proposed": 0, "unresolved": 0, "judgment_items": 0, "missing": 1, "incomplete": 0}
+}

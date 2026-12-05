@@ -43,6 +43,10 @@
             {
                 "key": "insufficient_data",
                 "label": "Insufficient Data"
+            },
+            {
+                "key": "projections",
+                "label": "Targets and Required Pace"
             }
         ]
     }

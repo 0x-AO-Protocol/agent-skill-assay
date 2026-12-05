@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Taxpayer position assessment request",
+  "description": "The request of the assess action. The skill checks every rule below itself and answers a request that breaks one with a structured error.",
+  "type": "object",
+  "required": ["action", "client_reference", "period", "cutoff_date", "expected_documents", "records", "mapping_rules"],
+  "additionalProperties": false,
+  "properties": {
+    "action": {"description": "The one action.", "enum": ["assess"]},
+    "client_reference": {
+      "description": "The client reference, echoed in the result.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+    },
+    "period": {
+      "description": "The period of the records; both ends belong to it.",
+      "type": "object",
+      "required": ["start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "start": {"$ref": "#/$defs/date"},
+        "end": {"$ref": "#/$defs/date"}
+      }
+    },
+    "cutoff_date": {"description": "The delivery date of every listed document gap; not before the period end.", "$ref": "#/$defs/date"},
+    "expected_documents": {
+      "description": "The document types expected for the period, each once.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/document_type"}
+    },
+    "records": {
+      "description": "The collected records, each with a unique record_id.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "required": ["record_id", "source", "document_type", "description", "amount", "currency", "record_date"],
+        "additionalProperties": false,
+        "properties": {
+          "record_id": {"$ref": "#/$defs/identifier"},
+          "source": {"$ref": "#/$defs/source"},
+          "document_type": {"$ref": "#/$defs/document_type"},
+          "description": {
+            "description": "Used for matching only and never returned. No control character (U+0000 to U+001F and U+007F to U+009F, the line feed among them) and no unpaired surrogate (U+D800 to U+DFFF); U+2028 and U+2029 are accepted as content.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "amount": {"$ref": "#/$defs/amount"},
+          "currency": {"$ref": "#/$defs/currency"},
+          "record_date": {"$ref": "#/$defs/date"},
+          "complete": {"description": "False for a partial record; true when absent.", "type": "boolean"}
+        }
+      }
+    },
+    "mapping_rules": {
+      "description": "The practitioner's mapping rules, in the order they are read.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "match", "category"],
+        "additionalProperties": false,
+        "properties": {
+          "rule_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$"},
+          "match": {
+            "description": "Every key present must hold for the rule to match a record.",
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "source": {"$ref": "#/$defs/source"},
+              "document_type": {"$ref": "#/$defs/document_type"},
+              "description_contains": {
+                "description": "Printable ASCII, not spaces only; compared with A to Z folded to lower case.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[\\x20-\\x7e]+$"
+              }
+            }
+          },
+          "category": {"$ref": "#/$defs/category"},
+          "requires_judgment": {"description": "False when absent.", "type": "boolean"}
+        }
+      }
+    },
+    "proposals": {
+      "description": "Categories proposed by the caller for records that no rule resolved, one per record at most.",
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "required": ["record_id", "category"],
+        "additionalProperties": false,
+        "properties": {
+          "record_id": {"type": "string"},
+          "category": {"$ref": "#/$defs/category"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "date": {"description": "YYYY-MM-DD naming a real calendar date.", "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "identifier": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"},
+    "document_type": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+    "source": {"enum": ["financial", "payroll"]},
+    "amount": {"description": "A decimal string with no sign and no leading zero, at most 15 digits before the point and two after.", "type": "string", "pattern": "^(0|[1-9][0-9]{0,14})(\\.[0-9]{1,2})?$"},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "category": {
+      "enum": ["taxable_income", "deductible_expense", "payroll_wages", "payroll_withholding", "premium_paid", "coverage", "non_taxable"]
+    }
+  }
+}

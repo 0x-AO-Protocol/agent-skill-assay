@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Closing statement draft package result",
+  "description": "An assembled package, a reconciliation, or an error envelope. An error never carries result fields.",
+  "oneOf": [{"$ref": "#/$defs/assembled"}, {"$ref": "#/$defs/reconciled"}, {"$ref": "#/$defs/error"}],
+  "$defs": {
+    "money": {"description": "Two decimals, with a leading minus sign when negative.", "type": "string", "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"},
+    "package_status": {"enum": ["ready_for_review", "held"]},
+    "reconciliation": {
+      "type": "object",
+      "required": ["balanced", "computed_buyer_due", "computed_seller_due", "expected_buyer_due", "expected_seller_due", "buyer_charges", "seller_charges", "discrepancies"],
+      "additionalProperties": false,
+      "properties": {
+        "balanced": {"type": "boolean"},
+        "computed_buyer_due": {"$ref": "#/$defs/money"},
+        "computed_seller_due": {"$ref": "#/$defs/money"},
+        "expected_buyer_due": {"$ref": "#/$defs/money"},
+        "expected_seller_due": {"$ref": "#/$defs/money"},
+        "buyer_charges": {"$ref": "#/$defs/money"},
+        "seller_charges": {"$ref": "#/$defs/money"},
+        "discrepancies": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["figure", "expected_value", "computed_value", "difference"],
+            "additionalProperties": false,
+            "properties": {
+              "figure": {"enum": ["buyer_due", "seller_due"]},
+              "expected_value": {"$ref": "#/$defs/money"},
+              "computed_value": {"$ref": "#/$defs/money"},
+              "difference": {"description": "computed minus expected", "$ref": "#/$defs/money"}
+            }
+          }
+        }
+      }
+    },
+    "reconciled": {
+      "type": "object",
+      "required": ["status", "package_status", "reconciliation"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "completed"},
+        "package_status": {"$ref": "#/$defs/package_status"},
+        "reconciliation": {"$ref": "#/$defs/reconciliation"}
+      }
+    },
+    "assembled": {
+      "type": "object",
+      "required": ["status", "package_status", "documents", "reconciliation", "missing_items", "exception_placements", "review_routing"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "completed"},
+        "package_status": {"$ref": "#/$defs/package_status"},
+        "documents": {
+          "description": "In request order.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["template_id", "title", "body", "section_count", "boilerplate_attached", "missing_slots"],
+            "additionalProperties": false,
+            "properties": {
+              "template_id": {"enum": ["closing_statement", "settlement_summary", "transfer_instrument_draft", "lender_disclosure_draft"]},
+              "title": {"enum": ["CLOSING STATEMENT", "SETTLEMENT SUMMARY", "TRANSFER INSTRUMENT", "LENDER DISCLOSURE"]},
+              "body": {"description": "Lines joined by a line feed, with no trailing line feed.", "type": "string"},
+              "section_count": {"type": "integer"},
+              "boilerplate_attached": {"const": true},
+              "missing_slots": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "reconciliation": {"$ref": "#/$defs/reconciliation"},
+        "missing_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "ref", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "code": {"enum": ["CLOSING_DATE_MISSING", "PARTY_MISSING", "PROPERTY_MISSING", "LOAN_PRINCIPAL_MISSING", "FINDING_NOT_VERIFIED", "EXCEPTION_UNPLACED"]},
+              "ref": {"type": "string"},
+              "text": {"type": "string"}
+            }
+          }
+        },
+        "exception_placements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["finding_code", "section", "documents"],
+            "additionalProperties": false,
+            "properties": {
+              "finding_code": {"type": "string"},
+              "section": {"enum": ["exceptions", "requirements", "notes"]},
+              "documents": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "review_routing": {
+          "type": "object",
+          "required": ["queue", "package_status", "signature_status", "package_ref", "retention_days"],
+          "additionalProperties": false,
+          "properties": {
+            "queue": {"type": "string"},
+            "package_status": {"$ref": "#/$defs/package_status"},
+            "signature_status": {"const": "unsigned"},
+            "package_ref": {"type": "string"},
+            "retention_days": {"type": ["integer", "null"]}
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["status", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "error"},
+        "error": {
+          "type": "object",
+          "required": ["code", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_REQUEST", "INVALID_DATE", "INVALID_AMOUNT", "TRANSACTION_AMOUNTS_INCONSISTENT", "UNKNOWN_TEMPLATE",
+                "DUPLICATE_TEMPLATE", "TEMPLATE_NOT_APPLICABLE", "BOILERPLATE_INVALID", "DUPLICATE_FEE_CODE",
+                "FEE_SIDE_NOT_APPLICABLE", "DUPLICATE_FINDING_CODE", "UNVERIFIED_EXCEPTION", "INTERNAL_ERROR"
+              ]
+            },
+            "detail": {
+              "description": "Fixed reason token, with a JSON path or a limit where applicable. For INTERNAL_ERROR, detail gives the reason and the exception class name. The detail never repeats request text.",
+              "type": "object",
+              "required": ["reason"],
+              "additionalProperties": false,
+              "properties": {
+                "reason": {"type": "string", "pattern": "^[a-z_]+$"},
+                "path": {"type": "string"},
+                "limit": {"type": "integer"},
+                "exception": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

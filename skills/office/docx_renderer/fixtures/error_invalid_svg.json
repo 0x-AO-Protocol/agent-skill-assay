@@ -1,0 +1,108 @@
+{
+  "params": {
+    "action": "render",
+    "document": {
+      "model_version": "1",
+      "meta": {
+        "title": "demo_bakery — Q2 2026 review",
+        "date": "2026-07-05",
+        "lang": "en"
+      },
+      "style": {
+        "preset": "report"
+      },
+      "sections": [
+        {
+          "heading": {
+            "level": 1,
+            "text": "Summary"
+          },
+          "blocks": [
+            {
+              "type": "kpi_tiles",
+              "tiles": [
+                {
+                  "label": "Revenue",
+                  "value": "9,800",
+                  "delta": "+4%"
+                },
+                {
+                  "label": "Cash",
+                  "value": "13,800"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Rent for June is "
+                },
+                {
+                  "text": "missing",
+                  "bold": true
+                },
+                {
+                  "text": " from the journal."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "kind": "warning",
+              "text": "One recurring item absent this period."
+            }
+          ]
+        },
+        {
+          "heading": {
+            "level": 1,
+            "text": "Numbers"
+          },
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "header": "Account"
+                },
+                {
+                  "header": "Closing",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "cash",
+                  "13,800.00"
+                ],
+                [
+                  "sales",
+                  "9,800.00"
+                ]
+              ],
+              "caption": "Trial balance (excerpt)"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"640\" viewBox=\"0 0 960 640\"><rect width=\"960\" height=\"640\" fill=\"#ffffff\"/><script>alert(1)</script></svg>",
+              "caption": "Flywheel",
+              "width_pct": 80
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "error",
+    "error": {
+      "code": "INVALID_SVG",
+      "detail": {
+        "reason": "forbidden_element",
+        "section": 2,
+        "block": 2
+      }
+    }
+  }
+}

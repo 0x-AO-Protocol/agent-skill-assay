@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "creative/diagram_renderer request",
+  "description": "The two request fields: action, validate or render, and diagram, an object. diagram_spec.schema.json describes the diagram.",
+  "type": "object",
+  "required": [
+    "action",
+    "diagram"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "validate",
+        "render"
+      ]
+    },
+    "diagram": {
+      "type": "object"
+    }
+  }
+}

@@ -20,7 +20,7 @@ The skill **computes; the model interprets**. The close runs unattended over the
 ## When not to use
 
 - **Not for tax computation, jurisdiction-specific presentation rules, payroll, multi-entity consolidation or bank-feed retrieval.** Those live in the bookkeeping system or with the accountant.
-- **Not a fetcher.** It does not fetch or sort anything: the host supplies the journal, the chart of accounts and, optionally, prior periods.
+- **Not a fetcher.** It does not fetch anything: the host supplies every input.
 - **Not for a one-off look at a spreadsheet of transactions.** A language model reading the file is enough; this skill exists for the repeated, unattended close whose numbers must be reproducible and whose gaps must be named.
 
 ## Design split
@@ -76,9 +76,9 @@ Eleven reference pairs on synthetic data (`demo_bakery` style counterparties `de
 * `currency` (string): `^[A-Z]{3}$`; every entry and prior journal that names a currency must name this one.
 * `chart_of_accounts` (array): rows of `account` (`^[a-z][a-z0-9_]{0,63}$`, unique), `class` (`asset`, `liability`, `equity`, `revenue`, `expense`) and an optional `subclass` from the closed set of that class.
 * `opening_balances` (array, optional): one line per balance-sheet account with `account`, `debit` and `credit`.
-* `journal` (array): entries of `id`, `date`, optional `counterparty`, optional `currency` and `lines[]` of `account`, `debit`, `credit`; amounts are non-negative decimal strings with at most two decimals.
+* `journal` (array): entries of `id`, `date`, optional `counterparty`, optional `currency` and `lines[]` of `account`, `debit`, `credit`; amounts are non-negative decimal strings matching `^(0|[1-9][0-9]{0,14})(\.[0-9]{1,2})?$` (at most 15 integer digits and two decimals).
 * `prior_journals` (array, optional): earlier periods, oldest first, each with `period`, `journal` and optional `currency`; comparable in length to the current period within three days.
-* `options` (object, optional): `soft_close` (default false), `recurrence_min_periods` (1 to 24, default 2), `deviation_threshold` (decimal string greater than zero with at most four decimals, default `"0.20"`).
+* `options` (object, optional): `soft_close` (default false), `recurrence_min_periods` (a JSON integer from 1 to 24, written without a fraction or an exponent, default 2), `deviation_threshold` (decimal string greater than zero matching `^(0|[1-9][0-9]{0,14})(\.[0-9]{1,4})?$`: at most 15 integer digits and four decimals; default `"0.20"`).
 
 The parameter schema is flat: each property carries one `type` and a description, with no nested item schema, and only `action` is required at the manifest level, so that every contract code (`MISSING_AS_OF` included) can be reached through `validate_params()` hosts; the per-action requirements and the element shapes are enforced in code.
 
@@ -102,9 +102,9 @@ Contract violations return `{"status": "error", "error": {"code", "detail"}}` in
 
 **Findings registry (closed):** blocking `UNBALANCED_ENTRY`, `UNMAPPED_ACCOUNT`, `ENTRY_OUT_OF_PERIOD`, `ENTRY_AFTER_AS_OF`, `DUPLICATE_ENTRY_ID`, `OPENING_UNBALANCED`; warning `SUSPECTED_DUPLICATE`, `ZERO_LINE`, `NEGATIVE_CASH`, `EXPECTED_MISSING`, `AMOUNT_DEVIATION`; info `UNUSED_ACCOUNT`.
 
-**Numbers:** every amount renders with exactly two decimals (`0` for zero), every ratio and deviation with four, `ROUND_HALF_UP`, from one private decimal context; `null` means the chart declares nothing the figure could come from, never zero. The accounting identities (debits equal credits, assets equal liabilities plus closing equity, closing cash equals opening cash plus inflows less outflows, one `net_income` in both statements) hold whenever no blocking finding exists.
+**Numbers:** every amount renders with exactly two decimals (`0` for zero), every ratio and deviation with four, `ROUND_HALF_UP`, from one private decimal context. A statement figure is `null` when the chart declares nothing it could come from, never zero; each ratio is `null` under its own condition in the table of `instructions.md`, which adds three cases: the margins when revenue is zero, `current_ratio` when current liabilities total zero, and `runway_months` when net burn is not positive. The accounting identities (debits equal credits, assets equal liabilities plus closing equity, closing cash equals opening cash plus inflows less outflows, one `net_income` in both statements) hold whenever no blocking finding exists.
 
-**Observations:** `observations[]` is shaped for a planned upgrade of `monitoring/business_diagnostic`, which today accepts only yes/no observations; no working chain exists today, and the list is closed at `revenue` and `cash_closing`.
+**Observations:** `observations[]` holds numeric observations that `monitoring/business_diagnostic` 0.2.0 takes as given when its framework declares each metric in an indicator rule or a target, the period end is after its marks date and not after its resolution date, and each value has at most 18 integer digits and at most 8 fraction digits; the list is closed at `revenue` and `cash_closing`.
 
 **Size caps:** every cap is a module constant with one test and one row in the table of `instructions.md`: 2,000 chart rows, 2,000 opening lines, 20,000 journal entries, 200 lines per entry, 24 prior periods with 20,000 entries each, and one figure of 200,000 lines across the journal and every prior journal together, compared before any line is parsed.
 
@@ -314,7 +314,7 @@ print(json.dumps(result, indent=2))
 - **No close before the period end**, soft or hard: a host that wants a month-to-date figure passes a shorter period.
 - **Prior periods must be comparable**: each ends before the current period, overlaps no other and is within three days of the current period's length, and every account a prior journal uses stays in the chart.
 - **Gap rules see pairs only**: entries without a counterparty form no pair, and `cadence` is derived from the prior periods, not supplied.
-- **`observations[]` has no consumer yet**: the list is closed at two metrics and shaped for a planned upgrade of `monitoring/business_diagnostic`.
+- **`observations[]` is closed at two metrics**: `revenue` and `cash_closing`, which `monitoring/business_diagnostic` 0.2.0 takes as numeric observations.
 
 ---
 

@@ -715,14 +715,13 @@ def test_first_release_table_of_the_roadmap_is_frozen(sync):
 
 
 # --------------------------------------------------------------------------
-# The catalog-index descriptions of the seven bundles shipped by v0.1.3
+# The catalog-index descriptions of the bundles of the legacy set
 # --------------------------------------------------------------------------
 
 LEGACY_INDEX_DESCRIPTIONS = {
     "security/prompt_injection_firewall": (
         "Detects prompt-injection patterns before model execution."
     ),
-    "monitoring/business_diagnostic": "Computes deterministic diagnostic ledger outputs.",
     "monitoring/kpi_gate": "Evaluates a metrics snapshot against a declared policy.",
     "wellness/mental_coach": "Provides grounded, non-clinical wellness support.",
     "office/outreach_manager": (

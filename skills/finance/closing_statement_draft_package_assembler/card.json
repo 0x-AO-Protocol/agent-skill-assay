@@ -1,0 +1,45 @@
+{
+    "name": "Closing Statement Draft Package Assembler",
+    "description": "Reconcile a closing order's totals and assemble unsigned draft closing documents from fixed templates, with the source of each rendered amount marked. Holds the package on a mismatch.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "file-text",
+    "color": "#7c3aed",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {
+                "key": "status",
+                "label": "Status"
+            },
+            {
+                "key": "package_status",
+                "label": "Package status"
+            },
+            {
+                "key": "reconciliation.balanced",
+                "label": "Balanced"
+            },
+            {
+                "key": "reconciliation.computed_buyer_due",
+                "label": "Buyer due (computed)"
+            },
+            {
+                "key": "reconciliation.computed_seller_due",
+                "label": "Seller due (computed)"
+            },
+            {
+                "key": "review_routing.queue",
+                "label": "Review queue"
+            },
+            {
+                "key": "review_routing.signature_status",
+                "label": "Signature"
+            }
+        ]
+    }
+}

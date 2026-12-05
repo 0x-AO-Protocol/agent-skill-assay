@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "creative/diagram_renderer output",
+  "description": "One of three shapes: a render result, a validate result, or an error envelope.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "svg",
+        "media_type",
+        "sha256",
+        "bytes",
+        "width",
+        "height",
+        "counts",
+        "checks",
+        "fired_any"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "counts": {
+          "type": "object",
+          "required": [
+            "nodes",
+            "edges"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "nodes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "edges": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "severity",
+              "count",
+              "refs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "LABEL_TRUNCATED",
+                  "EMPTY_GROUP",
+                  "LOOP_NOT_CLOSED",
+                  "LABEL_WRAPPED",
+                  "UNLABELED_EDGE"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "warning",
+                  "info"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "refs": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "fired_any": {
+          "type": "boolean"
+        },
+        "svg": {
+          "type": "string",
+          "minLength": 1
+        },
+        "media_type": {
+          "const": "image/svg+xml"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "width",
+        "height",
+        "counts",
+        "checks",
+        "fired_any"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "counts": {
+          "type": "object",
+          "required": [
+            "nodes",
+            "edges"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "nodes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "edges": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "severity",
+              "count",
+              "refs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "LABEL_TRUNCATED",
+                  "EMPTY_GROUP",
+                  "LOOP_NOT_CLOSED",
+                  "LABEL_WRAPPED",
+                  "UNLABELED_EDGE"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "warning",
+                  "info"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "refs": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "fired_any": {
+          "type": "boolean"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "status",
+        "error"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "code",
+            "detail"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_REQUEST",
+                "UNSUPPORTED_SPEC_VERSION",
+                "UNKNOWN_KIND",
+                "MISSING_SLOT",
+                "TOO_FEW_NODES",
+                "TOO_MANY_NODES",
+                "DUPLICATE_NODE_ID",
+                "UNKNOWN_NODE_REF",
+                "INVALID_SIGN",
+                "INVALID_SIZE",
+                "ILLEGAL_XML_CHARS",
+                "INTERNAL_ERROR"
+              ]
+            },
+            "detail": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

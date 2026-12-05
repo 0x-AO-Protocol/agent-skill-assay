@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "review_state": "pending_review",
+  "client_reference": "C-2002",
+  "period": {"start": "2026-03-01", "end": "2026-03-31"},
+  "cutoff_date": "2026-04-15",
+  "classified_items": [
+    {"record_id": "a-1", "source": "financial", "document_type": "receipt", "category": "deductible_expense", "amount": "640.00", "currency": "NZD", "basis": "rule", "rule_ids": ["rc-1", "rc-2"], "requires_judgment": true, "complete": true},
+    {"record_id": "a-2", "source": "financial", "document_type": "receipt", "category": "deductible_expense", "amount": "85.40", "currency": "NZD", "basis": "rule", "rule_ids": ["rc-1"], "requires_judgment": false, "complete": true},
+    {"record_id": "a-3", "source": "payroll", "document_type": "withholding_report", "category": "payroll_withholding", "amount": "1210.00", "currency": "NZD", "basis": "rule", "rule_ids": ["rc-3"], "requires_judgment": false, "complete": false}
+  ],
+  "missing_documents": [
+    {"document_type": "withholding_report", "gap_status": "incomplete", "record_id": "a-3", "expected": true, "deliver_by": "2026-04-15"}
+  ],
+  "judgment_items": [
+    {"record_id": "a-1", "reason_code": "RULE_REQUIRES_JUDGMENT", "reason": "A mapping rule that matched this record asks for a professional decision."}
+  ],
+  "category_totals": [
+    {"currency": "NZD", "taxable_income": "0.00", "deductible_expense": "725.40", "payroll_wages": "0.00", "payroll_withholding": "1210.00", "premium_paid": "0.00", "coverage": "0.00", "non_taxable": "0.00", "unclassified": "0.00"}
+  ],
+  "counts": {"records": 3, "resolved_by_rule": 3, "proposed": 0, "unresolved": 0, "judgment_items": 1, "missing": 0, "incomplete": 1}
+}

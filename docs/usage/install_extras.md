@@ -22,11 +22,12 @@ dependency.
 <!-- registry-sync:begin category-extras -->
 | Extra | Skills | Packages |
 | :--- | :--- | :--- |
-| `compliance` | `compliance/scoped_risk_literature_scan` | *(none today)* |
+| `compliance` | `compliance/regulation_watch`, `compliance/scoped_risk_literature_scan` | *(none today)* |
+| `creative` | `creative/diagram_renderer` | *(none today)* |
 | `dev_tools` | `dev_tools/upgrade_gate` | *(none today)* |
-| `finance` | `finance/approved_financial_model_runner`, `finance/period_close` | *(none today)* |
+| `finance` | `finance/approved_financial_model_runner`, `finance/closing_statement_draft_package_assembler`, `finance/period_close`, `finance/taxpayer_position_assessment_builder` | *(none today)* |
 | `monitoring` | `monitoring/business_diagnostic`, `monitoring/kpi_gate` | *(none today)* |
-| `office` | `office/outreach_manager`, `office/underwriting_condition_reply_tracker` | *(none today)* |
+| `office` | `office/docx_renderer`, `office/outreach_manager`, `office/underwriting_condition_reply_tracker` | *(none today)* |
 | `security` | `security/prompt_injection_firewall` | *(none today)* |
 | `wellness` | `wellness/mental_coach` | `google-genai` |
 <!-- registry-sync:end category-extras -->
@@ -36,12 +37,17 @@ dependency.
 <!-- registry-sync:begin skill-extras -->
 | Extra | Registry ID | Packages |
 | :--- | :--- | :--- |
+| `compliance_regulation_watch` | `compliance/regulation_watch` | *(none today)* |
 | `compliance_scoped_risk_literature_scan` | `compliance/scoped_risk_literature_scan` | *(none today)* |
+| `creative_diagram_renderer` | `creative/diagram_renderer` | *(none today)* |
 | `dev_tools_upgrade_gate` | `dev_tools/upgrade_gate` | *(none today)* |
 | `finance_approved_financial_model_runner` | `finance/approved_financial_model_runner` | *(none today)* |
+| `finance_closing_statement_draft_package_assembler` | `finance/closing_statement_draft_package_assembler` | *(none today)* |
 | `finance_period_close` | `finance/period_close` | *(none today)* |
+| `finance_taxpayer_position_assessment_builder` | `finance/taxpayer_position_assessment_builder` | *(none today)* |
 | `monitoring_business_diagnostic` | `monitoring/business_diagnostic` | *(none today)* |
 | `monitoring_kpi_gate` | `monitoring/kpi_gate` | *(none today)* |
+| `office_docx_renderer` | `office/docx_renderer` | *(none today)* |
 | `office_outreach_manager` | `office/outreach_manager` | *(none today)* |
 | `office_underwriting_condition_reply_tracker` | `office/underwriting_condition_reply_tracker` | *(none today)* |
 | `security_prompt_injection_firewall` | `security/prompt_injection_firewall` | *(none today)* |

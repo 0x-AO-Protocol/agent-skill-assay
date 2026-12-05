@@ -1,0 +1,151 @@
+name: finance/taxpayer_position_assessment_builder
+version: 0.1.0
+description: >-
+  Builds an overview of one client's records for one period, for a
+  practitioner's review. The caller's own mapping rules match on source,
+  document type and a description substring, and a record whose matching
+  rules agree on one of seven categories is placed in it. A record that no
+  rule resolves, or that rules place in different categories, stays
+  unclassified unless a caller proposal gives it a category; it is listed for
+  a professional decision with a fixed reason, as is a record whose matching
+  rule asks for judgment. The caller's agent may propose
+  a category for a record that no rule resolved; the skill checks that each
+  proposal names a known record that the rules did not resolve, uses one of
+  the seven categories and is the only proposal for that record, then applies
+  it and keeps the record in the judgment list. It does not check whether a
+  proposed category is right. Expected documents with no record, and partial
+  records, are listed with the cutoff date as the delivery date; amounts are
+  summed per category and per currency without conversion. The skill computes
+  no tax, liability, premium or coverage amount, never returns a description,
+  and returns the overview in the state pending_review. Amounts are decimal
+  strings summed in one private decimal context, and an invalid request
+  returns a code from a closed registry. This bundle meets the registry's
+  standard profile: execute() makes no model call and uses no network, clock,
+  environment or file access, and identical input returns identical output.
+short_description: "Prepare a client's period overview for a practitioner's review: rule-based categories, judgment items, document gaps and per-currency totals. Computes no tax."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: "c86bf36e540da75e8b18fb82a3cc993636dfe9f42890077b32e0953002030953"
+  authored_on: "2026-11-02"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids:
+    - 4.A.2.a.1.i.2
+category: finance
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: [assess]
+      description: assess validates the request and returns the overview for review.
+    client_reference:
+      type: string
+      description: >-
+        Required. The client reference, 1 to 64 ASCII characters in all: a
+        letter (A to Z or a to z) or a digit, then up to 63 more letters,
+        digits or _ . : - characters. Echoed in the result.
+    period:
+      type: object
+      description: >-
+        Required. start and end as YYYY-MM-DD, start not after end; both
+        ends belong to the period.
+    cutoff_date:
+      type: string
+      description: >-
+        Required. YYYY-MM-DD, not before period.end; the delivery date of
+        every listed document gap.
+    expected_documents:
+      type: array
+      description: >-
+        Required. 1 to 200 document type keys (1 to 64 characters of a to
+        z, digits and _, starting with a letter a to z), each listed once.
+    records:
+      type: array
+      description: >-
+        Required. 1 to 5,000 records with record_id (unique), source
+        (financial or payroll), document_type, description (used for
+        matching only and never returned), amount (a decimal string with no
+        sign and no leading zero, at most 15 digits before the point and two
+        after), currency (three letters A to Z), record_date
+        inside the period and an optional complete flag (default true).
+    mapping_rules:
+      type: array
+      description: >-
+        Required. 1 to 500 rules with rule_id (unique), match (one or more
+        of source, document_type and description_contains), category (one
+        of the seven categories) and an optional requires_judgment flag.
+    proposals:
+      type: array
+      description: >-
+        Optional. Up to 5,000 objects of record_id and category, at most one
+        per record, each for a record that no rule resolved.
+  required:
+    - action
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: completed for an overview, or error for a contract violation or an unexpected internal fault (INTERNAL_ERROR).
+  review_state:
+    type: string
+    description: Always pending_review; a practitioner reviews the overview.
+  client_reference:
+    type: string
+    description: The client reference as given.
+  period:
+    type: object
+    description: start and end as given.
+  cutoff_date:
+    type: string
+    description: The cutoff date as given.
+  classified_items:
+    type: array
+    description: >-
+      One item per record, in record order: record_id, source, document_type,
+      category, amount as given, currency, basis (rule, proposal or none), the
+      ids of the matching rules in rule order, requires_judgment and complete.
+  missing_documents:
+    type: array
+    description: >-
+      First, for each expected type in order, one missing entry when no record
+      has that type, or one incomplete entry per partial record of that type;
+      then one incomplete entry per partial record whose type is not expected;
+      each with the cutoff date as deliver_by.
+  judgment_items:
+    type: array
+    description: >-
+      One item per record that needs a professional decision, in record order,
+      with a reason code and its fixed text.
+  category_totals:
+    type: array
+    description: >-
+      One object per currency, sorted by currency code, with every category
+      and the sum of its amounts as a two-decimal string.
+  counts:
+    type: object
+    description: >-
+      records, resolved_by_rule, proposed, unresolved, judgment_items, missing
+      and incomplete.
+constitution: |
+  1. Reads only the request: the records, mapping rules and proposals the caller sends; it computes no tax, liability, premium or coverage amount.
+  2. Places a record in one of the seven categories only through the caller's matching rules or, flagged for review, through a caller proposal for a record that no rule resolved; any other record stays unclassified.
+  3. Returns an error with a code from a closed list for any invalid request, and never raises.
+  4. Makes no model call and uses no network, clock, file or environment.
+  5. Returns the overview in the state pending_review, for a person to review.
+presentation:
+  icon: clipboard
+  color: "#0f766e"

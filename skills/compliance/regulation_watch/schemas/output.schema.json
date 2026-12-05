@@ -1,0 +1,507 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "compliance/regulation_watch output",
+  "description": "One of four shapes: a validate result, a diff result, a calendar result, or an error envelope.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "checks",
+        "counts",
+        "fired_any"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "severity",
+              "count",
+              "refs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "SNAPSHOT_EMPTY_AFTER_NORMALIZATION",
+                  "EFFECTIVE_DATE_PASSED",
+                  "DIFF_COARSENED",
+                  "NO_EFFECTIVE_DATES",
+                  "LARGE_DIFF",
+                  "DUPLICATE_ITEM_TITLE"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "warning",
+                  "info"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "refs": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "fired_any": {
+          "type": "boolean"
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "items",
+            "effective_dates",
+            "previous_paragraphs",
+            "paragraphs"
+          ],
+          "properties": {
+            "items": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "effective_dates": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "previous_paragraphs": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "paragraphs": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "item",
+        "changed",
+        "previous_hash",
+        "current_hash",
+        "previous_normalized_hash",
+        "current_normalized_hash",
+        "hunks",
+        "counts",
+        "report",
+        "report_bytes",
+        "report_sha256",
+        "checks",
+        "fired_any"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "item": {
+          "type": "object"
+        },
+        "changed": {
+          "type": "boolean"
+        },
+        "previous_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "current_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "previous_normalized_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "current_normalized_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "hunks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "number",
+              "kind",
+              "previous_start",
+              "previous_count",
+              "current_start",
+              "current_count",
+              "before",
+              "after"
+            ],
+            "properties": {
+              "number": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "kind": {
+                "enum": [
+                  "added",
+                  "removed",
+                  "replaced"
+                ]
+              },
+              "previous_start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "previous_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "current_start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "current_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "before": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "after": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paragraphs",
+            "previous_paragraphs",
+            "unchanged_paragraphs",
+            "added",
+            "removed",
+            "replaced"
+          ],
+          "properties": {
+            "paragraphs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "previous_paragraphs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unchanged_paragraphs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "added": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "removed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "replaced": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "report": {
+          "type": "object"
+        },
+        "report_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "report_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "severity",
+              "count",
+              "refs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "SNAPSHOT_EMPTY_AFTER_NORMALIZATION",
+                  "EFFECTIVE_DATE_PASSED",
+                  "DIFF_COARSENED",
+                  "NO_EFFECTIVE_DATES",
+                  "LARGE_DIFF",
+                  "DUPLICATE_ITEM_TITLE"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "warning",
+                  "info"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "refs": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "fired_any": {
+          "type": "boolean"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "ics",
+        "media_type",
+        "bytes",
+        "sha256",
+        "upcoming",
+        "past_due",
+        "counts",
+        "checks",
+        "fired_any"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "ics": {
+          "type": "string"
+        },
+        "media_type": {
+          "const": "text/calendar"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "upcoming": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "date",
+              "days_until",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "days_until": {
+                "type": "integer"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "past_due": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "date",
+              "days_until",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "days_until": {
+                "type": "integer"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "items",
+            "effective_dates",
+            "upcoming",
+            "past_due"
+          ],
+          "properties": {
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "effective_dates": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "upcoming": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "past_due": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "severity",
+              "count",
+              "refs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "SNAPSHOT_EMPTY_AFTER_NORMALIZATION",
+                  "EFFECTIVE_DATE_PASSED",
+                  "DIFF_COARSENED",
+                  "NO_EFFECTIVE_DATES",
+                  "LARGE_DIFF",
+                  "DUPLICATE_ITEM_TITLE"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "warning",
+                  "info"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "refs": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "fired_any": {
+          "type": "boolean"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "status",
+        "error"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "code",
+            "detail"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_REQUEST",
+                "MISSING_AS_OF",
+                "INVALID_DATE",
+                "INVALID_WATCHLIST",
+                "DUPLICATE_ITEM_ID",
+                "SNAPSHOT_TOO_LARGE",
+                "SNAPSHOT_UNREADABLE",
+                "ILLEGAL_XML_CHARS",
+                "INTERNAL_ERROR"
+              ]
+            },
+            "detail": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

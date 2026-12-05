@@ -24,6 +24,11 @@ The v0.1 registry contains four AO-authored skills:
 | `finance/approved_financial_model_runner` | v0.1.4 | Registered |
 | `compliance/scoped_risk_literature_scan` | v0.1.5 | Registered |
 | `office/underwriting_condition_reply_tracker` | v0.1.5 | Registered |
+| `compliance/regulation_watch` | v0.1.6 | Registered |
+| `creative/diagram_renderer` | v0.1.6 | Registered |
+| `finance/closing_statement_draft_package_assembler` | v0.1.6 | Registered |
+| `finance/taxpayer_position_assessment_builder` | v0.1.6 | Registered |
+| `office/docx_renderer` | v0.1.6 | Registered |
 <!-- registry-sync:end releases -->
 
 ## Planned skills

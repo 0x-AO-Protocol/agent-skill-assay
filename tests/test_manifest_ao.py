@@ -25,7 +25,6 @@ EXPECTED_SOURCES = {
     "security/prompt_injection_firewall": "406444f51930aabffd1da9a9fb3b5f58b85a3415",
     "monitoring/kpi_gate": "acdf991857535108ef05f2f96e0da1b6e9c1ebe7",
     "wellness/mental_coach": "de1c6b0880c90cd4cc6ed2b314b268187a1b4bd6",
-    "monitoring/business_diagnostic": "1d5c4fecd7b8e24d2581a46873b95a3e2a96004b",
 }
 
 EXPECTED_ECONOMIC_EFFECT = {
@@ -45,7 +44,7 @@ EXPECTED_ECONOMIC_EFFECT = {
 }
 
 
-def test_four_bundles_have_ao_manifest_contract():
+def test_archive_anchored_bundles_have_ao_manifest_contract():
     for skill_id, source_sha in EXPECTED_SOURCES.items():
         bundle = ROOT / "skills" / skill_id
         manifest = yaml.safe_load(
