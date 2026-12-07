@@ -1,0 +1,17 @@
+{
+  "action": "assess",
+  "client_reference": "C-2002",
+  "period": {"start": "2026-03-01", "end": "2026-03-31"},
+  "cutoff_date": "2026-04-15",
+  "expected_documents": ["withholding_report", "receipt"],
+  "records": [
+    {"record_id": "a-1", "source": "financial", "document_type": "receipt", "description": "Vehicle costs, mixed use", "amount": "640.00", "currency": "NZD", "record_date": "2026-03-11"},
+    {"record_id": "a-2", "source": "financial", "document_type": "receipt", "description": "Office stationery", "amount": "85.40", "currency": "NZD", "record_date": "2026-03-12"},
+    {"record_id": "a-3", "source": "payroll", "document_type": "withholding_report", "description": "Withheld from pay, March", "amount": "1210.00", "currency": "NZD", "record_date": "2026-03-31", "complete": false}
+  ],
+  "mapping_rules": [
+    {"rule_id": "rc-1", "match": {"document_type": "receipt"}, "category": "deductible_expense"},
+    {"rule_id": "rc-2", "match": {"document_type": "receipt", "description_contains": "mixed use"}, "category": "deductible_expense", "requires_judgment": true},
+    {"rule_id": "rc-3", "match": {"source": "payroll", "document_type": "withholding_report"}, "category": "payroll_withholding"}
+  ]
+}

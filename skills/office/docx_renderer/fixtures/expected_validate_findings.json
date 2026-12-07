@@ -1,0 +1,44 @@
+{
+  "status": "ok",
+  "counts": {
+    "sections": 2,
+    "blocks": 2,
+    "tables": 1,
+    "figures": 0
+  },
+  "checks": [
+    {
+      "code": "EMPTY_SECTION",
+      "severity": "warning",
+      "count": 1,
+      "refs": [
+        "s1"
+      ]
+    },
+    {
+      "code": "LONG_TABLE",
+      "severity": "warning",
+      "count": 1,
+      "refs": [
+        "s2.b1"
+      ]
+    },
+    {
+      "code": "KPI_TILES_TRUNCATED",
+      "severity": "warning",
+      "count": 1,
+      "refs": [
+        "s2.b2"
+      ]
+    },
+    {
+      "code": "DUPLICATE_HEADING",
+      "severity": "info",
+      "count": 1,
+      "refs": [
+        "s2"
+      ]
+    }
+  ],
+  "fired_any": true
+}

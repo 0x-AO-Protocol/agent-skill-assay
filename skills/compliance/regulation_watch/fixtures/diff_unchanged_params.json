@@ -1,0 +1,19 @@
+{
+  "action": "diff",
+  "as_of": "2026-09-18",
+  "item": {
+    "id": "demo_reg_01",
+    "title": "Demo consumer notice rule",
+    "jurisdiction": "demo_state"
+  },
+  "previous_snapshot": {
+    "media_type": "text/html",
+    "label": "2026-08-18",
+    "text": "<html><head><title>Demo</title></head><body><h1>Demo consumer notice rule</h1><p>Notices must be delivered within 30 days.</p><p>Notices are sent by post.</p></body></html>"
+  },
+  "current_snapshot": {
+    "media_type": "text/html",
+    "label": "2026-09-18",
+    "text": "<html><body><h1>Demo consumer notice rule</h1>\n<p>Notices must be delivered   within 30&nbsp;days.</p>\n<div>Notices are sent by post.</div></body></html>"
+  }
+}

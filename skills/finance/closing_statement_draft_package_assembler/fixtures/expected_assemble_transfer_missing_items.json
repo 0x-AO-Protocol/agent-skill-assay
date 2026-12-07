@@ -1,0 +1,66 @@
+{
+  "status": "completed",
+  "package_status": "ready_for_review",
+  "documents": [
+    {
+      "template_id": "transfer_instrument_draft",
+      "title": "TRANSFER INSTRUMENT",
+      "body": "TRANSFER INSTRUMENT - DRAFT - UNSIGNED - order TR-0042\n== 1. PARTIES ==\nGrantor (seller): Grantor Example GmbH\nGrantee (buyer): [MISSING: parties.buyer]\n== 2. PROPERTY ==\nDescription: [MISSING: property_description]\n== 3. CONSIDERATION ==\nConsideration: 98,000.00 EUR [order.amounts.consideration]\nDate: [MISSING: closing_date]\n== 4. TITLE EXCEPTIONS ==\nExceptions:\n- CV-7: Recorded building-line covenant.\nRequirements:\n- none\n== 5. EXECUTION ==\nGrantor signature: [NOT SIGNED]\nGrantee signature: [NOT SIGNED]\nThis instrument is a draft and has not been executed.\n== 6. NOTICES ==\nThis draft is prepared for review and is not a final or executed document.\nFigures are taken from the order and fee inputs supplied and are not independently verified.\n== 7. STATUS ==\nPrepared for review in queue transfer_review; not signed and not executed.\nPackage status: ready_for_review.",
+      "section_count": 7,
+      "boilerplate_attached": true,
+      "missing_slots": [
+        "parties.buyer",
+        "property_description",
+        "closing_date"
+      ]
+    }
+  ],
+  "reconciliation": {
+    "balanced": true,
+    "computed_buyer_due": "98180.00",
+    "computed_seller_due": "97750.00",
+    "expected_buyer_due": "98180.00",
+    "expected_seller_due": "97750.00",
+    "buyer_charges": "180.00",
+    "seller_charges": "250.00",
+    "discrepancies": []
+  },
+  "missing_items": [
+    {
+      "code": "CLOSING_DATE_MISSING",
+      "ref": "closing_date",
+      "text": "The closing date is not provided."
+    },
+    {
+      "code": "PARTY_MISSING",
+      "ref": "parties.buyer",
+      "text": "Party buyer is not provided."
+    },
+    {
+      "code": "PROPERTY_MISSING",
+      "ref": "property_description",
+      "text": "The property description is not provided."
+    },
+    {
+      "code": "FINDING_NOT_VERIFIED",
+      "ref": "SV-8",
+      "text": "Title finding SV-8 is not verified and is left out of the documents."
+    }
+  ],
+  "exception_placements": [
+    {
+      "finding_code": "CV-7",
+      "section": "exceptions",
+      "documents": [
+        "transfer_instrument_draft"
+      ]
+    }
+  ],
+  "review_routing": {
+    "queue": "transfer_review",
+    "package_status": "ready_for_review",
+    "signature_status": "unsigned",
+    "package_ref": "TR-0042",
+    "retention_days": 2555
+  }
+}

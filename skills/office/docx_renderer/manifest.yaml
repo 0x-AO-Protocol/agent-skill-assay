@@ -1,0 +1,110 @@
+name: office/docx_renderer
+version: 0.1.0
+description: >
+  Renders a JSON document model to a Word (.docx) package, for recurring
+  reports. The model has meta, the report preset, sections with optional
+  headings, and blocks of eight types: paragraph, list, table, kpi_tiles,
+  figure, callout, page_break and note. Figures arrive as content: SVG text,
+  which is accepted only within a fixed subset whose rules the catalog page
+  lists (among them: no element whose local name is script, matched as
+  written; no attribute whose local name starts
+  with on; a value that starts with # for every attribute whose local name is
+  href, matched as written, under any prefix or none; url( followed, after any
+  run of ", ' and spaces (U+0020), by # wherever it appears in an attribute
+  value or in the text of a style element (one whose local name is style,
+  matched as written); no @import in the text of a style element; on, url( and
+  @import matched in any ASCII case; and no document type declaration), and a
+  PNG given as base64. list_blocks returns the block
+  catalogue; validate runs every check except the size of the assembled
+  package and returns the counts and the findings; render also checks that
+  size and returns the package bytes as base64 text with their count and
+  SHA-256. The package is written by the skill's own code, with
+  fixed parts in a fixed order, stored entries and fixed timestamps; the
+  skill writes no file, and the caller decodes the text and saves it. A
+  request that breaks the contract returns a code from a closed registry.
+  Deterministic, with no model call: the same request returns the same output.
+short_description: "Render a JSON document model to a Word file, returned as base64 text. Use for recurring reports with tables, KPI tiles and figures."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+origin: ao_defined
+provenance:
+  anchor: repository
+  content_sha256: "6316b7bac0b603ee3426313421160285ad3424e0386d896c13b1061ab3e5bfa4"
+  authored_on: "2026-11-18"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+category: office
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: [list_blocks, validate, render]
+      description: "list_blocks returns the block catalogue; validate runs every check except the package size and returns the findings; render also checks the package size and returns the package as base64."
+    document:
+      type: object
+      description: "The document model, version 1, for validate and render."
+  required: [action]
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: >
+      "ok" for a completed request. "error" for an error envelope: a code from
+      the closed registry when the request breaks the contract, or
+      INTERNAL_ERROR, whose detail holds reason and exception only, when an
+      unexpected fault occurs.
+  media_type:
+    type: string
+    description: "render result: application/vnd.openxmlformats-officedocument.wordprocessingml.document."
+  encoding:
+    type: string
+    description: "render result: base64."
+  docx_base64:
+    type: string
+    description: "render result: the package bytes as base64 text (RFC 4648 section 4 alphabet, = padding, no line breaks)."
+  bytes:
+    type: integer
+    description: "render result: the length of the decoded package in bytes."
+  sha256:
+    type: string
+    description: "render result: the SHA-256 of the decoded package, as 64 lowercase hex digits."
+  counts:
+    type: object
+    description: "validate and render results: sections, blocks, tables (table blocks only) and figures."
+  checks:
+    type: array
+    description: >
+      validate and render results: one finding per code that fired, in
+      registry order (EMPTY_SECTION, LONG_TABLE, KPI_TILES_TRUNCATED,
+      FIGURE_NO_CAPTION, DUPLICATE_HEADING, SVG_FALLBACK_PLACEHOLDER), each
+      with code, severity, count and refs in document order.
+  fired_any:
+    type: boolean
+    description: "validate and render results: true when any warning fired: EMPTY_SECTION, LONG_TABLE or KPI_TILES_TRUNCATED."
+  model_version:
+    type: string
+    description: "list_blocks result: the model version, \"1\"."
+  presets:
+    type: array
+    description: "list_blocks result: the presets, [\"report\"]."
+  blocks:
+    type: array
+    description: "list_blocks result: each block type with its required and optional fields, in a fixed order."
+constitution: |
+  1. Reads only the request: the document model it is given, with figures as content. It fetches nothing and reads no file.
+  2. Writes no file and keeps nothing: the package leaves the skill only in the output, as base64 text that the caller saves.
+  3. Embeds an SVG figure only when it meets the subset rules that the catalog page states; a request with any other SVG fails with an error code.
+  4. Makes no model call and uses no network, clock or environment; the same request returns the same output.
+  5. Fails closed: a request that breaks the contract returns a code from a closed registry, an unexpected fault returns INTERNAL_ERROR, and nothing is raised to the host.
+presentation:
+  icon: document
+  color: "#1e3a8a"

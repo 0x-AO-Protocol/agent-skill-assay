@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "FEE_SIDE_NOT_APPLICABLE",
+    "detail": {
+      "reason": "not_applicable",
+      "path": "fee_inputs[1].charged_to"
+    }
+  }
+}

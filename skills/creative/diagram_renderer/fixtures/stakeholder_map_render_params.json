@@ -1,0 +1,33 @@
+{
+  "action": "render",
+  "diagram": {
+    "spec_version": "1",
+    "kind": "stakeholder_map",
+    "nodes": [
+      {
+        "id": "owner",
+        "label": "Owner",
+        "group": "Core"
+      },
+      {
+        "id": "staff",
+        "label": "Staff",
+        "group": "Core"
+      },
+      {
+        "id": "neighbours",
+        "label": "Neighbours",
+        "group": "Public"
+      }
+    ],
+    "slots": {
+      "center_label": "demo_bakery",
+      "rings": 3,
+      "ring_labels": [
+        "Core",
+        "Partners",
+        "Public"
+      ]
+    }
+  }
+}

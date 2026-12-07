@@ -1,0 +1,69 @@
+{
+  "status": "completed",
+  "framework_id": "demo_launch_2026",
+  "as_of": "2026-09-02",
+  "scenarios": [
+    {
+      "id": "A",
+      "operator_mark": 0.15,
+      "model_implied": 0.15,
+      "delta": 0.0,
+      "fired": []
+    },
+    {
+      "id": "B",
+      "operator_mark": 0.45,
+      "model_implied": 0.45,
+      "delta": 0.0,
+      "fired": []
+    },
+    {
+      "id": "C",
+      "operator_mark": 0.3,
+      "model_implied": 0.3,
+      "delta": 0.0,
+      "fired": []
+    },
+    {
+      "id": "D",
+      "operator_mark": 0.1,
+      "model_implied": 0.1,
+      "delta": 0.0,
+      "fired": []
+    }
+  ],
+  "calibration": {
+    "next_remark_due": "2026-10-16",
+    "days_to_resolution": 485,
+    "brier": null
+  },
+  "fired_any": false,
+  "marks_stale": false,
+  "insufficient": false,
+  "insufficient_data": [],
+  "derived_indicators": [
+    {
+      "indicator": "I01",
+      "metric": "revenue",
+      "value": null,
+      "as_of": "2026-09-01",
+      "observed": null
+    }
+  ],
+  "projections": [
+    {
+      "metric": "revenue",
+      "target": "12000.00",
+      "latest": {
+        "value": null,
+        "as_of": "2026-09-01"
+      },
+      "gap": null,
+      "status": "not_observed",
+      "days_left": null,
+      "required_per_day": null,
+      "observed_per_day": null,
+      "on_pace": null
+    }
+  ]
+}

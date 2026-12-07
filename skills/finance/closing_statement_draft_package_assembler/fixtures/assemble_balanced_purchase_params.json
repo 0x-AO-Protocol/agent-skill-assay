@@ -1,0 +1,24 @@
+{
+  "action": "assemble",
+  "order": {
+    "order_reference": "ESC-7781", "transaction_type": "purchase", "currency": "USD", "closing_date": "2026-12-04",
+    "amounts": {"consideration": "385000.00", "deposits_held": "15000.00", "loan_principal": "300000.00"},
+    "expected_totals": {"buyer_due": "71150.00", "seller_due": "361350.00"}
+  },
+  "title_findings": [
+    {"finding_code": "EX-01", "verified": true, "summary": "Utility easement along the east line.", "is_exception": true, "target_section": "exceptions"},
+    {"finding_code": "RQ-02", "verified": true, "summary": "Payoff letter for the existing deed of trust.", "is_exception": false, "target_section": "requirements"},
+    {"finding_code": "NT-03", "verified": true, "summary": "Current-year property charges paid in full.", "is_exception": false, "target_section": "notes"}
+  ],
+  "fee_inputs": [
+    {"fee_code": "title_exam", "label": "Title examination", "amount": "450.00", "charged_to": "buyer"},
+    {"fee_code": "escrow_fee", "label": "Escrow fee", "amount": "1100.00", "charged_to": "split"},
+    {"fee_code": "broker_commission", "label": "Broker commission", "amount": "23100.00", "charged_to": "seller"},
+    {"fee_code": "recording", "label": "Recording", "amount": "150.00", "charged_to": "buyer"}
+  ],
+  "templates": ["closing_statement", "settlement_summary"],
+  "boilerplate": {"disclaimer": "This draft is prepared for review and is not a final or executed document.", "limitation": "Figures are taken from the order and fee inputs supplied and are not independently verified."},
+  "review_queue": "closing_review",
+  "parties": {"buyer": "Buyer One LLC", "seller": "Seller Two Trust"},
+  "property_description": "Lot 14, Block C, Sample Subdivision"
+}

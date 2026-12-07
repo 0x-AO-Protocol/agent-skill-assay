@@ -1,0 +1,358 @@
+{
+  "params": {
+    "action": "render",
+    "document": {
+      "model_version": "1",
+      "meta": {
+        "title": "demo_bakery — Q2 2026 review",
+        "date": "2026-07-05",
+        "lang": "en"
+      },
+      "style": {
+        "preset": "report"
+      },
+      "sections": [
+        {
+          "heading": {
+            "level": 1,
+            "text": "Summary"
+          },
+          "blocks": [
+            {
+              "type": "kpi_tiles",
+              "tiles": [
+                {
+                  "label": "Revenue",
+                  "value": "9,800",
+                  "delta": "+4%"
+                },
+                {
+                  "label": "Cash",
+                  "value": "13,800"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Rent for June is "
+                },
+                {
+                  "text": "missing",
+                  "bold": true
+                },
+                {
+                  "text": " from the journal."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "kind": "warning",
+              "text": "One recurring item absent this period."
+            }
+          ]
+        },
+        {
+          "heading": {
+            "level": 1,
+            "text": "Numbers"
+          },
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "header": "Account"
+                },
+                {
+                  "header": "Closing",
+                  "align": "right"
+                }
+              ],
+              "rows": [
+                [
+                  "cash",
+                  "13,800.00"
+                ],
+                [
+                  "sales",
+                  "9,800.00"
+                ]
+              ],
+              "caption": "Trial balance (excerpt)"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"640\" viewBox=\"0 0 960 640\"><rect width=\"960\" height=\"640\" fill=\"#ffffff\"/></svg>",
+              "caption": "Flywheel",
+              "width_pct": 80
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 1"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 2"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 3"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 4"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 5"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 6"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 7"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 8"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 9"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 10"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 11"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 12"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 13"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 14"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 15"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 16"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 17"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 18"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 19"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 20"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 21"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 22"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 23"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 24"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 25"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 26"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 27"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 28"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 29"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 30"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 31"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 32"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 33"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 34"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 35"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 36"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 37"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 38"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 39"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 40"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 41"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 42"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 43"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 44"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 45"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 46"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 47"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 48"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 49"
+            },
+            {
+              "type": "figure",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"/>",
+              "caption": "Tile 50"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "error",
+    "error": {
+      "code": "DOCUMENT_TOO_LARGE",
+      "detail": {
+        "reason": "too_many_figures",
+        "section": 2,
+        "block": 52
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "package_status": "held",
+  "reconciliation": {
+    "balanced": false,
+    "computed_buyer_due": "1860.00",
+    "computed_seller_due": "0.00",
+    "expected_buyer_due": "1800.00",
+    "expected_seller_due": "0.00",
+    "buyer_charges": "1860.00",
+    "seller_charges": "0.00",
+    "discrepancies": [
+      {
+        "figure": "buyer_due",
+        "expected_value": "1800.00",
+        "computed_value": "1860.00",
+        "difference": "60.00"
+      }
+    ]
+  }
+}

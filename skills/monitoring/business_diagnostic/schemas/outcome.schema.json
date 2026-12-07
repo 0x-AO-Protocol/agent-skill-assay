@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "agent-skill-assay:monitoring/business_diagnostic:outcome:1",
-  "description": "Resolved outcome. Required (object) for action calibrate; null or absent for action evaluate. Runtime also requires scenario to be a declared id.",
+  "description": "Resolved outcome. Required (object) for action calibrate; for action evaluate it may be null, absent or an object, which is checked and not scored. Runtime also requires scenario to be a declared id.",
   "type": ["object", "null"],
   "required": ["resolved_on", "scenario"],
   "additionalProperties": false,

@@ -1,5 +1,5 @@
 name: monitoring/business_diagnostic
-version: 0.1.0
+version: 0.2.0
 description: >
   Deterministic scenario ledger and calibration, companion to
   monitoring/kpi_gate. Evaluates an operator-maintained framework (scenarios,
@@ -8,21 +8,29 @@ description: >
   model-implied probability of each scenario under the declared weights, the
   delta from the marks, which indicators fired, the next re-mark due date and
   days to resolution; once an outcome is resolved, Brier scores per mark
-  date. Strict checks on every input, a closed error registry, and one honest
-  state (insufficient_data with a reason code). Pure evaluation only: no
-  network calls, no clock, no side effects; identical input always returns
-  identical output.
-short_description: "Scenario ledger for a business: declared-weight odds vs operator marks; Brier."
+  date. An indicator may instead be decided by a declared decimal rule on a
+  metric, from numeric observations such as those that finance/period_close
+  returns, and for each declared target evaluate reports a status and, where
+  that status gives them (null otherwise), the gap and the required pace to
+  reach it by the resolution date, with no extrapolated value. Checks every
+  input that the action reads (evaluate does not read
+  marks_history) in a fixed order, with two exceptions kept from 0.1.0 that
+  the instructions state; a closed error registry; and one honest state
+  (insufficient_data with a reason code). Pure evaluation only:
+  no network calls, no clock, no side effects; the same input returns the
+  same output on one platform.
+short_description: "Scenario ledger: odds vs operator marks, numeric indicators, target pace; Brier."
 issuer:
   name: Masa
   email: masa88keith@gmail.com
   github: mrmasa88
   org: AO
 trust_tier: L0
+origin: ao_defined
 provenance:
-  source: agent-skill-assay-sources@1d5c4fecd7b8e24d2581a46873b95a3e2a96004b:skills/monitoring/business_diagnostic
-  content_sha256: e9209425eb0f061164c5c5794c72e1cf7a64346d8ca2eb08217dd00a69cf779a
-  ported_on: "2026-09-25"
+  anchor: repository
+  content_sha256: "761ddab806191080c474a25833d830147170c9b53e3446df6266067bc8341735"
+  authored_on: "2026-11-10"
 economic_effect:
   claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
   baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
@@ -43,8 +51,9 @@ parameters:
       type: string
       description: >
         Evaluation date (YYYY-MM-DD) supplied by the host. The skill never
-        reads the clock, so staleness and days to resolution are computed
-        from this value only.
+        reads the clock: staleness is computed from this date, marks.marked_on
+        and marks.remark_every_days, and days to resolution from this date and
+        framework.resolution_date.
     framework:
       type: object
       description: >
@@ -52,31 +61,39 @@ parameters:
         framework_id, resolution_date, exhaustive flag, the closed list of
         scenarios (id, label, criterion), and indicators with per-scenario
         strengthens weights. Maintained as versioned data by the operator and
-        parsed by the host before the call.
+        parsed by the host before the call. An indicator may also declare a
+        metric with a decimal rule (>=, <= or between), and optional targets
+        give one decimal target value per metric.
     marks:
       type: object
       description: >
-        Current operator marks (marks schema v1): marked_on, remark_every_days,
-        and values mapping every declared scenario id to a probability in
-        [0.001, 0.999] that sum to 1.
+        Current operator marks (marks schema v1): marked_on, remark_every_days
+        (a JSON integer of at least 1, written without a fraction or an
+        exponent), and values mapping every declared scenario id to a
+        probability in [0.001, 0.999] that sum to 1 within 1e-6.
     observations:
       type: array
       description: >
-        Optional for evaluate (default empty): dated indicator observations
+        Optional for both actions (omitted or null: none); calibrate checks
+        them and does not use them. Dated indicator observations
         (indicator, observed yes/no, on, optional source). At most one entry
-        per indicator; the host de-duplicates.
+        per indicator; the host de-duplicates. The list may also hold numeric
+        observations (metric, value as a decimal string or null, as_of,
+        optional source), at most one per metric and date.
       items:
         type: object
     outcome:
       type: [object, "null"]
       description: >
         Required for calibrate: resolved_on date and the winning scenario id.
-        Null or omitted for evaluate.
+        For evaluate it may be null, omitted, or an outcome object, which is
+        checked as for calibrate and not scored (brier stays null).
     marks_history:
       type: array
       description: >
-        Optional for calibrate: earlier mark sets (same shape as marks) whose
-        Brier scores are returned as brier_trend in ascending marked_on order.
+        Optional for calibrate (omitted or null: none): mark sets of any date
+        (same shape as marks) whose Brier scores are returned as brier_trend
+        in ascending marked_on order.
       items:
         type: object
   required:
@@ -105,10 +122,11 @@ outputs:
     type: object
     description: >
       next_remark_due, days_to_resolution, brier (null for evaluate), and
-      for calibrate brier_trend (per historical mark set, or null).
+      for calibrate brier_trend (one entry per mark set of marks_history;
+      null when marks_history is omitted or null).
   fired_any:
     type: boolean
-    description: True when at least one observed indicator carries a declared weight.
+    description: True when at least one observed indicator with a declared weight entered a computed update; false under insufficient_data and for calibrate.
   marks_stale:
     type: boolean
     description: True when as_of is later than next_remark_due.
@@ -118,13 +136,32 @@ outputs:
   insufficient_data:
     type: array
     description: Honest refusals with a reason code from a closed set and a detail object.
+  derived_indicators:
+    type: array
+    description: >
+      Present only when the framework declares a rule or a target (evaluate
+      only): one entry per indicator with a rule, with its metric, the value
+      and as_of of the metric's latest numeric observation (both null when it
+      has none), and observed (yes, no, or null when that value is null or
+      there is no observation).
+  projections:
+    type: array
+    description: >
+      Present only when the framework declares a rule or a target (evaluate
+      only): one entry per target, with latest (the latest numeric
+      observation's value, which may be null, and date; null when there is
+      none), the gap to the target (null under not_observed), a status
+      (computed, not_observed or resolution_date_passed), and the days left,
+      the required per-day rate, the observed per-day rate and on_pace (all
+      null unless the status is computed; the last two also null without a
+      previous non-null value).
 requirements: []
 constitution: |
-  1. Compute only - no data fetching, no side effects, no automated re-marking.
-  2. Deterministic, offline core - no network and no clock in execute(); identical input returns identical output.
+  1. Compute only - no data fetching, no side effects, no automated re-marking; thresholds and targets are decimal strings compared exactly, and no extrapolated value is reported.
+  2. Deterministic, offline core - no network and no clock in execute(); the same input returns the same output on one platform.
   3. Never overwrite operator marks - model-implied values are shown next to marks, never in place of them.
-  4. Refuse rather than guess - undeclared scenarios or indicators are contract errors; what cannot be computed honestly returns insufficient_data with a reason code.
-  5. Label the arithmetic - model-implied probabilities are "what the declared weights imply", not forecasts or recommendations, and every output says so.
+  4. Refuse rather than guess - undeclared scenarios or indicators are contract errors; a scenario update that cannot be computed honestly returns insufficient_data with a reason code, and a derived yes or no or a target figure that cannot be computed is null.
+  5. Label the arithmetic - model-implied probabilities are "what the declared weights imply", not forecasts or recommendations; when the update is computed, each evaluate result gives them as model_implied next to operator_mark, and the caller presents them so.
 presentation:
   icon: gauge
   color: "#0f766e"

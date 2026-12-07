@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 """Socket creation is disabled in the tests of bundles outside the legacy set.
 
-The seven bundles shipped by v0.1.3 are unaffected. This is a pre-merge check,
-not isolation.
+The bundles still in the legacy set are unaffected; a bundle that has left the
+set is checked with the others. This is a pre-merge check, not isolation.
 """
 
 import pytest

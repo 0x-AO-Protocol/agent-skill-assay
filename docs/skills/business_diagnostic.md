@@ -4,18 +4,18 @@
 **Skill ID:** `monitoring/business_diagnostic`
 **Issuer:** [@mrmasa88](https://github.com/mrmasa88) ([AO](https://github.com/0x-AO-Protocol)) · **Project contact:** m@orblabs.ch
 <!-- skill-doc-meta:begin -->
-**Version**: `0.1.0` — 8 Sep 2026
+**Version**: `0.2.0`
 <!-- skill-doc-meta:end -->
 **Maturity:** Provisional — available for evaluation; interfaces or behavior may change in a compatible or documented breaking release.
 **Recommended install:** `pip install "agent-skill-assay[monitoring_business_diagnostic]"`. See [Install extras](../usage/install_extras.md).
 
 [Skill Library](README.md) · [Testing](../TESTING.md)
 
-Deterministic **scenario ledger and calibration**: `{action, as_of, framework, marks, observations?, outcome?, marks_history?}` → `scenarios[]` + `calibration`. An operator-maintained framework (scenarios with an resolution date, leading indicators with declared per-scenario weights) and the operator's probability marks are evaluated against dated indicator observations. `evaluate` returns the model-implied probability of each scenario under the declared weights, its delta from the marks, which indicators fired, the next re-mark due date, and days to resolution. `calibrate` returns Brier scores once an outcome is resolved. Strict checks on every input, a closed error registry, and one honest state (`insufficient_data` with a reason code). `execute()` is a pure function: no network, no clock, no side effects, identical input → identical output. The v0.1 interface is defined by this bundle.
+Deterministic **scenario ledger and calibration**: `{action, as_of, framework, marks, observations?, outcome?, marks_history?}` (`calibrate` requires `outcome`) → `scenarios[]` + `calibration`. An operator-maintained framework (scenarios with a resolution date, leading indicators with declared per-scenario weights) and the operator's probability marks are evaluated against dated indicator observations. `evaluate` returns the model-implied probability of each scenario under the declared weights, its delta from the marks, which indicators fired, the next re-mark due date, and days to resolution. `calibrate` returns Brier scores once an outcome is resolved. Since 0.2.0 an indicator may be decided by a declared decimal rule on a metric, from **numeric observations** in the shape that [`finance/period_close`](period_close.md) returns in `observations[]`, and the framework may declare **targets**: `evaluate` then also returns the derived indicators and, per target, a status and, where that status gives them (`null` otherwise), the gap and the **required pace** to reach it by the resolution date, with no extrapolated value. Checks every input that the action reads (`evaluate` does not read `marks_history`) in a fixed order, with two exceptions kept from 0.1.0 (see the validation order below); a closed error registry; and one honest state (`insufficient_data` with a reason code). `execute()` is a pure function: no network, no clock, no side effects; the same input gives the same output on one platform. The interface is defined by this bundle.
 
 Where [`monitoring/kpi_gate`](kpi_gate.md) answers "did this period breach a rule?", this skill answers "across periods, which way has the balance of plausibility shifted, and how well calibrated were the operator's marks?". It is a **ledger, not a data source**: observations are recorded beforehand by the host or the operator; the skill never collects them, never estimates an unobserved indicator, and never re-marks on the operator's behalf.
 
-> **Skill chains:** Stateless and terminal in v0.1 — marks, observations, history, and outcome travel in the input and come back in the output. Run after the host records an observation; see [Skill chaining](../usage/skill_chaining.md).
+> **Skill chains:** Stateless and terminal — marks, observations, history, and outcome travel in the input; the output gives the operator marks (`scenarios[].operator_mark`) and what the skill derives from the inputs (fired indicators, `derived_indicators`, `projections`, and for `calibrate` the Brier scores), not the inputs themselves. Run after the host records an observation, or after a period close: the `observations[]` of `finance/period_close` are numeric observations, accepted as given when the framework declares each of their metrics (`revenue` and `cash_closing`) in an indicator rule or a target, their `as_of` (the period end) is after `marks.marked_on` and not after `resolution_date`, and each value has at most 18 integer digits and at most 8 fraction digits (a value beyond them returns `INVALID_OBSERVATIONS_SCHEMA`); see [Skill chaining](../usage/skill_chaining.md).
 
 ## Three terms
 
@@ -25,9 +25,9 @@ Where [`monitoring/kpi_gate`](kpi_gate.md) answers "did this period breach a rul
 
 ## Design split
 
-- **The framework is operator-owned, versioned, and strict-schema.** Scenario ids and indicator ids are closed sets declared by the framework; the skill ships no scenarios or indicators of its own.
-- **The skill's closed error registry covers contract violations only** (schema failures, undeclared ids, marks that do not sum to 1, malformed or out-of-order dates). These codes are the skill's identity and never change per operator.
-- **Unobserved indicators contribute 0; nothing is estimated.** With `exhaustive: true` the model-implied values are renormalized to sum to 1; with `false` each scenario updates independently.
+- **The framework is operator-owned, versioned, and strict-schema.** Scenario ids and indicator ids are closed sets declared by the framework; the skill takes all runtime scenarios and indicators from the request.
+- **The skill's closed error registry covers contract violations only** (schema failures, undeclared ids, marks that do not sum to 1 within 1e-6, malformed or out-of-order dates). These codes are the skill's identity and never change per operator.
+- **Unobserved indicators contribute 0; nothing is estimated.** With `exhaustive: true` the model-implied values are renormalized to sum to 1 before rounding; with `false` each scenario updates independently.
 - **The evaluation date is an input** (`as_of`). The skill never reads the clock, so staleness and days to resolution are reproducible offline.
 
 ## Agent-loop contract
@@ -37,18 +37,41 @@ Where [`monitoring/kpi_gate`](kpi_gate.md) answers "did this period breach a rul
 - `insufficient_data` non-empty → report the reason; the host must not substitute, estimate, or backfill
 - Top-level booleans for chain conditions: `fired_any`, `marks_stale`, `insufficient`
 
-## Arithmetic (v0.1)
+## Arithmetic
 
-- Observation signal `o_i`: `yes` → +1, `no` → −1, unobserved → 0.
-- For each scenario *s*: `logit(p_s') = logit(p_s) + Σ_i w_{i,s} · o_i`, where `w_{i,s}` is `indicators[i].strengthens[s]` (undeclared → 0).
+- Observation signal `o_i`: `yes` → +1, `no` → −1, unobserved → 0. A derived `yes` or `no` (below) gives the same signal.
+- For each scenario *s*: `logit(p_s') = logit(p_s) + Σ_i w_{i,s} · o_i`, where `w_{i,s}` is `indicators[i].strengthens[s]`, or 0 when that map has no entry for the declared scenario *s*.
 - Weights: an indicator observed `yes` adds +w to every scenario listed in its `strengthens`, `no` adds −w; scenarios not listed get 0; indicators without an observation contribute 0 — nothing is imputed.
 - `exhaustive: true` → divide every `p_s'` by their sum. With `exhaustive: false` each scenario updates independently and model-implied values may not sum to 1. Example (the end-to-end framework and marks, `I01` observed `yes`, `exhaustive: false`): A 0.324 (+0.174), B 0.332 (−0.118), C 0.300 (0.000), D 0.100 (0.000), sum 1.056.
 - `model_implied` and `delta` are rounded to 3 decimals after normalization.
 - Multi-class Brier: `Σ_s (p_s − y_s)²` with one-hot `y` (1 for the resolved scenario, 0 otherwise), 3 decimals; `brier_trend` scores each `marks_history` set in ascending `marked_on` order.
+- The update and the Brier score use binary floating point (`log` and `exp`) and round to 3 decimals, unchanged from 0.1.0. On one platform the same input gives the same figures; on another platform, a figure that falls exactly on a rounding boundary of the third decimal could round the other way.
+- Rule comparisons, gaps and per-day rates are decimal arithmetic with one private context (40 digits, round half to even). No binary floating-point value enters them.
+
+## Numeric indicators and observations
+
+- An indicator may declare a `metric` (`^[a-z][a-z0-9_]{0,63}$`) and a `rule`, always together: `{"op": ">=", "threshold": D}`, `{"op": "<=", "threshold": D}` or `{"op": "between", "low": D, "high": D}` with `low` not above `high` (a closed range). Several indicators may share one metric.
+- `D` is a decimal string: an optional minus sign, up to 18 integer digits without a leading zero, up to 8 fraction digits. A JSON number, an exponent or a non-ASCII digit is rejected.
+- A numeric observation is an element of `observations[]` with the key `metric`: `{"metric", "value": D or null, "as_of", "source"?}`. Its metric must be declared by an indicator rule or a target (`UNKNOWN_METRIC` otherwise); at most one per metric and date; `as_of` follows the date rules of `on`.
+- For each indicator with a rule, in declaration order, the skill takes the metric's numeric observation with the latest `as_of` and compares its value with the rule exactly: true gives `yes`, false gives `no`. A `null` latest value, or no observation, leaves the indicator unobserved; an earlier value is never used instead. The result is reported in `derived_indicators[]` and enters the update exactly as a yes/no observation would.
+- An indicator with a rule takes no yes/no observation: one is rejected with `INVALID_OBSERVATIONS_SCHEMA`.
+
+## Targets and the required pace
+
+`framework.targets[]` (at most 50, one per metric): `{"metric", "value": D, "label"?}`, the label 1 to 120 characters. For each target, in declaration order, `evaluate` reports in `projections[]`: `metric`, `target`, `label` if given, `latest` (`value` and `as_of` of the metric's latest numeric observation, or `null`), `gap`, `status`, `days_left`, `required_per_day`, `observed_per_day` and `on_pace`.
+
+- `gap` = target − latest value, exact, written with the larger number of fraction digits of the two strings.
+- `status` is the first that applies: `not_observed` (no observation, or the latest value is `null`); `resolution_date_passed` (`as_of` on or after `resolution_date`, or the latest value is dated on it; `latest` and `gap` are still given); `computed`.
+- Under `computed`: `days_left` = days from the latest value's date to `resolution_date`; `required_per_day` = gap / `days_left`; `observed_per_day` = (latest value − previous non-null value) / days between their dates (`null` without a previous non-null value). With `k` the number of fraction digits of the target's string, both rates are rounded half to even to `k + 4` fraction digits; a zero is written without a sign.
+- `on_pace` is `null` without a previous non-null value. Otherwise it is `true` when the latest value equals the target, and else compares the two rates as reported: `observed_per_day ≥ required_per_day` when the gap is positive, `≤` when it is negative.
+- Under the other two statuses, `days_left`, `required_per_day`, `observed_per_day` and `on_pace` are `null`. Under `not_observed`, `gap` is `null` as well. No status is an error.
+- The skill reports no extrapolated value and no forecast.
+
+Example (the end-to-end framework, `I01` with `"metric": "revenue"` and `{"op": ">=", "threshold": "9000.00"}`, a target `"12000.00"` for `revenue`, revenue `"9000.00"` on 2026-08-01 and `"9800.00"` on 2026-08-31): `I01` derives `yes`, the scenarios equal those of the yes/no example, and the projection is `gap: "2200.00"`, `status: "computed"`, `days_left: 487`, `required_per_day: "4.517454"` (2200 / 487), `observed_per_day: "26.666667"` (800 / 30), `on_pace: true` (`fixtures/numeric_target_params.json`).
 
 ## Validation order (fail-closed, deterministic)
 
-The first contract violation found is returned: request envelope → `action` → `as_of` → framework shape → `strengthens` ids → marks (shape, undeclared ids, missing ids, range, sum) → observations (shape, undeclared ids, duplicates, dates) → outcome → `marks_history`.
+The first contract violation found is returned: request envelope → `action` → `as_of` → framework shape (rules and targets included) → `strengthens` ids → marks (shape, undeclared ids, missing ids, range, sum) → observations (shape, including a yes/no observation of an indicator with a rule → undeclared indicator ids → undeclared metrics → duplicates → dates) → outcome → `marks_history` (`calibrate` only; `evaluate` does not read it). Within each step the observations are checked in order. Two exceptions are kept from 0.1.0: a missing `marks` is reported before the framework's checks when the framework is not an object, has no `indicators` array of objects, or has no `targets` key and no indicator with a `metric` or a `rule`; and `evaluate` reads an `observations` value that is empty, zero or false as none when the framework declares no rule and no target. A `null` `observations` reads as none for both actions. Requests valid for 0.1.0 keep their outputs on the same platform. Dates use ASCII digits in both the earlier and the new input shapes.
 
 ## Bundle layout
 
@@ -56,7 +79,7 @@ The skill lives in `skills/monitoring/business_diagnostic/`. [Skill anatomy](../
 
 ### Effect (`skill.py`)
 
-Pure Python evaluation: fail-closed validation in the order above, closed error registry, logit-space update, optional renormalization, Brier scoring. Standard library only; no clock, no network.
+Pure Python evaluation: fail-closed validation in the order above, closed error registry, logit-space update, optional renormalization, Brier scoring, decimal rules and the projections described above. Standard library only; no clock, no network, no file access. The manifest data the skill returns is a constant in the source (every key of `manifest.yaml` except `provenance`).
 
 ### Directive (`instructions.md`)
 
@@ -64,7 +87,7 @@ Registry ID, the three terms, agent-loop contract (deltas next to marks, re-mark
 
 ### Reference (`schemas/`)
 
-JSON Schemas for `framework`, `marks`, `observations`, `outcome`, and the `output` shape (documentation; runtime uses explicit stdlib checks). In-bundle `fixtures/` hold the end-to-end example and one minimal input per error code.
+JSON Schemas for `framework`, `marks`, `observations`, `outcome`, and the `output` shape (documentation; runtime uses explicit stdlib checks). In-bundle `fixtures/` hold the end-to-end example, the numeric examples, one minimal input per error code, the card samples, and the 0.1.0 outputs that this version reproduces byte for byte (`regression_v0_1_0.json`).
 
 ### Corpus (`kb/`)
 
@@ -75,24 +98,26 @@ Synthetic demo framework (`demo_scenarios.json`, timestamped and sourced): four 
 **Parameters Schema:**
 * `action` (string, required): `evaluate` or `calibrate`.
 * `as_of` (string, required): evaluation date `YYYY-MM-DD` supplied by the host.
-* `framework` (object, required): `schema_version: 1`, `framework_id`, `resolution_date`, `exhaustive`, `scenarios[]` (`id`, `label`, `criterion`), `indicators[]` (`id`, `label`, `strengthens` map). Ids match `^[A-Z][A-Z0-9_]*$`.
-* `marks` (object, required): `marked_on`, `remark_every_days`, `values` covering every scenario, each in `[0.001, 0.999]`, summing to 1.
-* `observations` (array, optional for `evaluate`): `indicator`, `observed` (`yes` / `no`), `on`, optional `source`. One entry per indicator; `on` must be after `marked_on` and not after `resolution_date`.
-* `outcome` (object or null, required for `calibrate`): `resolved_on`, `scenario`.
-* `marks_history` (array, optional for `calibrate`): earlier mark sets, same shape as `marks`.
+* `framework` (object, required): `schema_version: 1`, `framework_id`, `resolution_date`, `exhaustive`, `scenarios[]` (`id`, `label`, `criterion`), `indicators[]` (`id`, `label`, `strengthens` map, optional `metric` and `rule` together), optional `targets[]` (`metric`, `value`, optional `label`). Ids match `^[A-Z][A-Z0-9_]*$`.
+* `marks` (object, required): `marked_on`, `remark_every_days` (a JSON integer of at least 1, written without a fraction or an exponent), `values` covering every scenario, each in `[0.001, 0.999]`, summing to 1 within 1e-6 (the sum is taken in binary floating point).
+* `observations` (array, optional for both actions; `null` reads as none; `calibrate` checks them and does not use them): `indicator`, `observed` (`yes` / `no`), `on`, optional `source`. One entry per indicator; `on` must be after `marked_on` and not after `resolution_date`. Numeric observations in the same list: `metric`, `value` (decimal string or `null`), `as_of`, optional `source`; at most one per metric and date.
+* `outcome` (object, required for `calibrate`; for `evaluate` it may be null, omitted or an object, which is checked and not scored): `resolved_on`, `scenario`.
+* `marks_history` (array, optional for `calibrate`; `null` reads as none): mark sets of any date, same shape as `marks`.
 
-Reference JSON Schemas ship under the bundle's `schemas/` directory. The skill enforces the same constraints with explicit stdlib checks (`requirements: []` is deliberate; no runtime `jsonschema` dependency).
+Reference JSON Schemas ship under the bundle's `schemas/` directory. The skill validates its inputs with its own explicit stdlib checks, which can reject an input that the schemas accept (`requirements: []` is deliberate; no runtime `jsonschema` dependency).
 
 **Outputs Schema:**
 * `status` (string): `completed` for an evaluation run; `error` for a contract violation.
 * `framework_id` (string), `as_of` (string): echoed from the input.
 * `scenarios` (array): per declared scenario in declaration order — `id`, `operator_mark`, `fired`; for `evaluate` also `model_implied` and `delta` (3 decimals, or `null` under `insufficient_data`).
-* `calibration` (object): `next_remark_due`, `days_to_resolution`, `brier` (`null` for `evaluate`); for `calibrate` also `brier_trend` (array or `null`).
+* `calibration` (object): `next_remark_due`, `days_to_resolution`, `brier` (`null` for `evaluate`); for `calibrate` also `brier_trend` (an array, or `null` when `marks_history` is omitted or `null`).
 * `fired_any`, `marks_stale`, `insufficient` (boolean); `insufficient_data` (array of `reason` + `detail`).
+* `derived_indicators` (array, `evaluate` only, present only when the framework declares a rule or a target): per indicator with a rule — `indicator`, `metric`, `value` and `as_of` (those of the metric's latest numeric observation; both `null` when it has none), `observed` (`yes`, `no` or `null`).
+* `projections` (array, `evaluate` only, present only when the framework declares a rule or a target): per target — `metric`, `target`, `label`, `latest`, `gap`, `status`, `days_left`, `required_per_day`, `observed_per_day`, `on_pace`; their `null` cases are stated under Targets and the required pace.
 
-Contract violations return `{"status": "error", "error": {"code", "detail"}}` instead — errors and the honest state never mix.
+A request valid for 0.1.0 keeps the same output keys and values on the same platform. Contract violations return `{"status": "error", "error": {"code", "detail"}}` instead — errors and the honest state never mix.
 
-**Error registry (closed):** `INVALID_REQUEST`, `UNKNOWN_ACTION`, `INVALID_AS_OF`, `INVALID_FRAMEWORK_SCHEMA`, `INVALID_MARKS_SCHEMA`, `INVALID_OBSERVATIONS_SCHEMA`, `INVALID_OUTCOME_SCHEMA`, `UNKNOWN_SCENARIO_ID`, `UNKNOWN_INDICATOR_ID`, `DUPLICATE_OBSERVATION`, `MARK_OUT_OF_RANGE`, `MARKS_NOT_NORMALIZED`, `OBSERVATION_PREDATES_MARKS`, `OBSERVATION_AFTER_RESOLUTION`.
+**Error registry (closed):** `INVALID_REQUEST`, `UNKNOWN_ACTION`, `INVALID_AS_OF`, `INVALID_FRAMEWORK_SCHEMA`, `INVALID_MARKS_SCHEMA`, `INVALID_OBSERVATIONS_SCHEMA`, `INVALID_OUTCOME_SCHEMA`, `UNKNOWN_SCENARIO_ID`, `UNKNOWN_INDICATOR_ID`, `UNKNOWN_METRIC`, `DUPLICATE_OBSERVATION`, `MARK_OUT_OF_RANGE`, `MARKS_NOT_NORMALIZED`, `OBSERVATION_PREDATES_MARKS`, `OBSERVATION_AFTER_RESOLUTION`.
 
 **Honest state (closed):** `resolution_date_passed` — `evaluate` with `as_of` on or after `resolution_date` returns the marks with `model_implied: null` and `delta: null`.
 
@@ -194,13 +219,13 @@ Expected: evaluate → A 0.307 (+0.157), B 0.314 (−0.136), C 0.284 (−0.016),
 Host rules for the two-action loop:
 
 - (a) The host supplies `as_of` on every call; the skill never reads the clock.
-- (b) Stateless: `marks`, `observations`, `marks_history`, and `outcome` travel in the JSON input and come back in the output. Keep the ledger on the host side.
+- (b) Stateless: `marks`, `observations`, `marks_history`, and `outcome` travel in the JSON input; the output gives the operator marks and the results derived from the inputs, not the inputs themselves. Keep the ledger on the host side.
 - (c) Surface `delta` and `fired` next to `operator_mark`. **Never present `model_implied` on its own.**
 - (d) `marks_stale: true` → prompt the operator to re-mark; the host never re-marks for them.
 - (e) `insufficient_data` non-empty → report the reason code; do not substitute, estimate, or backfill.
 - (f) Chain conditions use the top-level booleans `fired_any`, `marks_stale`, and `insufficient`.
 
-The loop is two tool calls. After an observation is recorded, the host sends `EVALUATE_USER_MESSAGE`, the model calls the tool with `action: "evaluate"`, and the host presents `scenarios[]` next to the operator marks. After the outcome resolves, the host sends `CALIBRATE_USER_MESSAGE`, the model calls the tool with `action: "calibrate"` (adding `marks_history` when earlier mark sets exist), and the host reports `calibration["brier"]` and `calibration["brier_trend"]`. Every provider block below runs both calls in sequence.
+The loop is two tool calls. After an observation is recorded, the host sends `EVALUATE_USER_MESSAGE`, the model calls the tool with `action: "evaluate"`, and the host presents `scenarios[]` next to the operator marks. After the outcome resolves, the host sends `CALIBRATE_USER_MESSAGE`, the model calls the tool with `action: "calibrate"` (adding `marks_history` when other mark sets exist), and the host reports `calibration["brier"]` and `calibration["brier_trend"]`. Every provider block below runs both calls in sequence.
 
 ### Runnable examples
 
@@ -394,22 +419,26 @@ show_calibrate(
 )
 ```
 
-## Limitations (v0.1)
+## Limitations
 
-- **No data acquisition**: observations are recorded beforehand; the skill never fetches, scrapes, or polls anything.
-- **No estimation**: an unobserved indicator contributes 0; nothing is imputed.
+- **No data acquisition**: observations are recorded beforehand; the skill never fetches, scrapes, or polls anything. Numeric observations come from the host, for example from `finance/period_close`; the skill closes no books.
+- **No estimation**: an unobserved indicator contributes 0; nothing is imputed. A `null` latest value is never replaced by an earlier one.
 - **No re-marking**: `marks_stale` prompts the operator; the skill never writes marks.
 - **Operator marks only**: `observations` passed to `calibrate` are validated but not used: Brier scores use operator marks only.
-- **No weight tuning**: `strengthens` weights come from the framework; the skill never adjusts them.
-- One observation per indicator per call; the host de-duplicates before calling.
+- **No weight or threshold tuning**: `strengthens` weights, rules and targets come from the framework; the skill never adjusts them.
+- **No forecast**: a projection reports the fields listed under Targets and the required pace, with their `null` cases, and never an extrapolated value.
+- One yes/no observation per indicator, and one numeric observation per metric and date, per call; the host de-duplicates before calling.
+- The figures of the update and the Brier score are the same on one platform for the same input; they are not promised to be identical across platforms.
 
-v0.1 is the ledger; projections against declared targets and a report skeleton are planned as Skill Upgrades.
+The skill is a ledger with declared rules and targets; a report skeleton is not part of it.
 
 ---
 
 <!-- skill-history:begin -->
 ## Skill history
 
-The public v0.1 page records the current AO release. Source provenance is
-maintained in the private source-of-record archive.
+| Version | Change |
+| :--- | :--- |
+| `0.2.0` | Numeric indicators with decimal rules, numeric observations in the shape that `finance/period_close` returns, targets with the gap and the required pace, and the error code `UNKNOWN_METRIC`. On the same platform, every input valid for 0.1.0 keeps its output byte for byte; a date written with non-ASCII digits, an error before, now fails at the date pattern with the same code. The skill reads no file: the manifest data it returns is a constant in the source. The bundle now meets the standard profile, and its provenance is anchored in this repository (`anchor: repository` in `manifest.yaml`, with the content hash refreshed whenever a bundle file changes). |
+| `0.1.0` | Ported on 2026-09-25 from the source archive `agent-skill-assay-sources@1d5c4fecd7b8e24d2581a46873b95a3e2a96004b:skills/monitoring/business_diagnostic` (content SHA-256 `e9209425eb0f061164c5c5794c72e1cf7a64346d8ca2eb08217dd00a69cf779a`). |
 <!-- skill-history:end -->

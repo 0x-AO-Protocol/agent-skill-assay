@@ -1,0 +1,174 @@
+{
+  "status": "ok",
+  "item": {
+    "id": "demo_reg_01",
+    "title": "Demo consumer notice rule",
+    "jurisdiction": "demo_state"
+  },
+  "changed": true,
+  "previous_hash": "0388a181ccf70a45ac54f1695f1fd973d33b92db28e5de4994a59dd78845e955",
+  "current_hash": "f53e9ae28adad76ac8def7219879939b78043a14a74afc2135a49490ad5b2cc0",
+  "previous_normalized_hash": "ef1040b8aa7b63851aa5221fbbe1dd373c646dcc93b04e96b743757f013659f4",
+  "current_normalized_hash": "da2daa1b0647b55de5d0f764de0ee47f7b1e494ee3c0ddcc2e3b536b3efe891f",
+  "hunks": [
+    {
+      "number": 1,
+      "kind": "replaced",
+      "previous_start": 2,
+      "previous_count": 1,
+      "current_start": 2,
+      "current_count": 1,
+      "before": [
+        "Notices must be delivered within 30 days."
+      ],
+      "after": [
+        "Notices must be delivered within 14 days."
+      ]
+    },
+    {
+      "number": 2,
+      "kind": "added",
+      "previous_start": 3,
+      "previous_count": 0,
+      "current_start": 4,
+      "current_count": 1,
+      "before": [],
+      "after": [
+        "Electronic notices are allowed."
+      ]
+    }
+  ],
+  "counts": {
+    "paragraphs": 4,
+    "previous_paragraphs": 3,
+    "unchanged_paragraphs": 2,
+    "added": 1,
+    "removed": 0,
+    "replaced": 1
+  },
+  "report": {
+    "model_version": "1",
+    "meta": {
+      "title": "Regulation change report: Demo consumer notice rule",
+      "date": "2026-09-18",
+      "lang": "en"
+    },
+    "style": {
+      "preset": "report"
+    },
+    "sections": [
+      {
+        "heading": {
+          "level": 1,
+          "text": "Summary"
+        },
+        "blocks": [
+          {
+            "type": "paragraph",
+            "runs": [
+              {
+                "text": "Item: "
+              },
+              {
+                "text": "Demo consumer notice rule",
+                "bold": true
+              },
+              {
+                "text": " (demo_reg_01, demo_state)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "runs": [
+              {
+                "text": "Compared 2026-08-18 with 2026-09-18."
+              }
+            ]
+          },
+          {
+            "type": "kpi_tiles",
+            "tiles": [
+              {
+                "label": "Paragraphs",
+                "value": "4"
+              },
+              {
+                "label": "Added",
+                "value": "1"
+              },
+              {
+                "label": "Removed",
+                "value": "0"
+              },
+              {
+                "label": "Replaced",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "level": 1,
+          "text": "Changes"
+        },
+        "blocks": [
+          {
+            "type": "table",
+            "columns": [
+              {
+                "header": "Before (paragraph 2)"
+              },
+              {
+                "header": "After (paragraph 2)"
+              }
+            ],
+            "rows": [
+              [
+                "Notices must be delivered within 30 days.",
+                "Notices must be delivered within 14 days."
+              ]
+            ],
+            "caption": "Change 1 of 2: replaced"
+          },
+          {
+            "type": "table",
+            "columns": [
+              {
+                "header": "Before (none)"
+              },
+              {
+                "header": "After (paragraph 4)"
+              }
+            ],
+            "rows": [
+              [
+                "",
+                "Electronic notices are allowed."
+              ]
+            ],
+            "caption": "Change 2 of 2: added"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "level": 1,
+          "text": "Notes"
+        },
+        "blocks": [
+          {
+            "type": "note",
+            "text": "This report lists text changes between two saved snapshots. It does not interpret them or assess whether they apply."
+          }
+        ]
+      }
+    ]
+  },
+  "report_bytes": 1237,
+  "report_sha256": "e2903c81995176c1117a5c6083d9116a5a47edc78afdebeda8a2686f30a0f97c",
+  "checks": [],
+  "fired_any": true
+}

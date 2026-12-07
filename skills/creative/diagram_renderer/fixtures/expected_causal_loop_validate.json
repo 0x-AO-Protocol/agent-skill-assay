@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "width": 960,
+  "height": 640,
+  "counts": {
+    "nodes": 3,
+    "edges": 3
+  },
+  "checks": [],
+  "fired_any": false
+}

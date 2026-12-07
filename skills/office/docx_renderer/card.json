@@ -1,0 +1,24 @@
+{
+    "name": "Docx Renderer",
+    "description": "Render a JSON document model to a Word file, returned as base64 text. Use for recurring reports with tables, KPI tiles and figures.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "document",
+    "color": "#1e3a8a",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {"key": "status", "label": "Status"},
+            {"key": "bytes", "label": "Bytes"},
+            {"key": "sha256", "label": "SHA-256"},
+            {"key": "counts.sections", "label": "Sections"},
+            {"key": "counts.tables", "label": "Tables"},
+            {"key": "counts.figures", "label": "Figures"},
+            {"key": "fired_any", "label": "Warnings"}
+        ]
+    }
+}

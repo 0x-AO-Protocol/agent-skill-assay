@@ -1,0 +1,23 @@
+{
+    "name": "Diagram Renderer",
+    "description": "Render a typed diagram spec to SVG text. Use when a report needs a flywheel, process flow, causal loop or stakeholder map.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "diagram",
+    "color": "#0f766e",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {"key": "status", "label": "Status"},
+            {"key": "width", "label": "Width"},
+            {"key": "height", "label": "Height"},
+            {"key": "counts.nodes", "label": "Nodes"},
+            {"key": "counts.edges", "label": "Edges"},
+            {"key": "fired_any", "label": "Warnings"}
+        ]
+    }
+}

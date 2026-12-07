@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "office/docx_renderer request",
+  "description": "The request fields: action, one of list_blocks, validate and render, and document, an object. document_model.schema.json describes the document.",
+  "type": "object",
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "list_blocks",
+        "validate",
+        "render"
+      ]
+    },
+    "document": {
+      "type": "object"
+    }
+  }
+}
