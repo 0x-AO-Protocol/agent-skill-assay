@@ -6,7 +6,7 @@ The project uses Semantic Versioning. The public fork release line starts at v0.
 
 ## [Unreleased]
 
-## [0.1.6] - 2026-12-09
+## [0.1.6] - 2026-12-08
 
 ### Added
 
