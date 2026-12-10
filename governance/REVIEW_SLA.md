@@ -1,6 +1,6 @@
 # Review SLA
 
-Version: `1.1.0`
+Version: `1.2.0`
 
 ## Service level
 
@@ -23,7 +23,8 @@ the exception in the pull request or in this document.
 
 - **Criteria owner, release owner and roadmap owner:** @mrmasa88, the
   repository owner. This document records that exception.
-- **Reviewer:** @renoyang66.
+- **Reviewer:** @renoyang66. From 2026-12-07 this review is optional (see
+  Review before merge).
 
 A change to this assignment is a versioned update of this document.
 
@@ -33,8 +34,22 @@ If the response or decision target is missed, the contributor may link the
 request to the repository owner for escalation. The dates and any reason for
 delay are recorded in the pull request.
 
-## Required review
+## Review before merge
 
-Runtime, skill, packaging, security, and governance changes require one
-qualified review before merge. Documentation-only changes may use maintainer
-review. The acceptance criteria remain binding for every category.
+Every change reaches `main` through a pull request. Branch protection requires
+the seven checks listed in `branch_protection.json` to pass on the pull request
+head, strict and enforced for administrators. From 2026-12-07 it requires no
+approving review and no code-owner review.
+
+The merging maintainer checks the pull request under this policy on its exact
+head. Before **Squash and merge**, the release owner reads back the branch
+protection and confirms that all seven required checks passed on that head.
+For a release pull request, the release owner also checks each line of the
+release train checklist and records the disposition of any line that cannot
+be confirmed. The designated code owners and reviewer may review any pull
+request. Their review is optional. The acceptance criteria remain binding
+for every category.
+
+Until 2026-12-07, runtime, skill, packaging, security, and governance changes
+required one qualified review before merge, and documentation-only changes
+could use maintainer review.

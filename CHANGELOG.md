@@ -6,6 +6,10 @@ The project uses Semantic Versioning. The public fork release line starts at v0.
 
 ## [Unreleased]
 
+### Changed
+
+- Clarified the registry's pull-request provenance check and what the bundled tier tells operators about a skill's source.
+
 ## [0.1.6] - 2026-12-08
 
 ### Added

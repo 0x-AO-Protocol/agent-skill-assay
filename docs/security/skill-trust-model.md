@@ -10,7 +10,7 @@ Most operators: `pip install agent-skill-assay`, copy `.env`, run `skill-assay d
 
 | Layer | What it gives you |
 | :--- | :--- |
-| **Bundled registry** | Maintainer-reviewed skills in the wheel — Contract, Effect, Directive, Assurance, and Presentation in every bundle |
+| **Bundled registry** | Skills shipped in the wheel through the registry's pull-request process, with Contract, Effect, Directive, Assurance, and Presentation in every bundle |
 | **Manifest contract** | Declared `env_vars`, `requirements`, `constitution`, and `issuer` — documented before you run |
 | **Load-time checks** | Import/version validation for declared `requirements` before `skill.py` executes |
 | **Credentials** | `BaseSkill.credential()` (config first, `.env` fallback); hosts inject via [secret providers](../usage/api_keys.md#secret-managers) without polluting global `os.environ` |
@@ -56,15 +56,15 @@ Registry layout: `<root>/<category>/<skill_name>/`. Flat layout: `<root>/<skill_
 
 ## 3. Provenance tiers
 
-The tier describes **who reviewed the origin**, not a runtime sandbox.
+The tier describes **where a skill comes from and who is responsible for checking its provenance**. All tiers run in the host process.
 
-| Tier | Source | Reviewed by | Recommended for |
+| Tier | Source | Provenance | Recommended for |
 | :--- | :--- | :--- | :--- |
-| **Bundled** | Shipped in the `skill-assay` wheel | Maintainers (pull-request review) | Default — production agents and tutorials |
+| **Bundled** | Shipped in the package wheel | Registry pull request with a required provenance check | Default for production agents and tutorials |
 | **Project** | `./skills/` in your repo (cwd or parent) | You / your team | Private extensions and overrides |
 | **External** | `SKILL_ASSAY_SKILL_PATH` or absolute path | You, when you adopt it | Private registries, pinned forks, experiments |
 
-**Bundled** — reviewed before release, documented `env_vars`, registry Assurance tests, and `credential()` for declared keys.
+**Bundled** — registry pull request, required provenance check, documented `env_vars`, registry Assurance tests, and `credential()` for declared keys.
 
 **Project** — your code; same secret-provider patterns as production when multiple skills share a process.
 
@@ -79,7 +79,7 @@ The tier describes **who reviewed the origin**, not a runtime sandbox.
 Every registry bundle follows [skill anatomy](../introduction.md#skill-anatomy):
 
 - **Contract** (`manifest.yaml`) — name, version, parameters, `env_vars`, `requirements`, `constitution`, `issuer`
-- **Effect** (`skill.py`) — deterministic `execute()`; bundled skills use `credential()` for declared keys
+- **Effect** (`skill.py`) — implements `execute()`. Bundled skills use `credential()` for declared keys. The [standard profile](../../CONTRIBUTING.md#standard-profile) defines the determinism requirement.
 - **Directive** (`instructions.md`) — when and how the host agent should call the skill
 - **Assurance** (`test_skill.py`) — offline pytest; run locally with `skill-assay test <id>` or `pytest skills/`
 

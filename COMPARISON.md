@@ -39,7 +39,7 @@ The [Agent Skills](https://agentskills.io) standard (originally from [Anthropic]
 
 ### Key Differences
 *   **Model Agnosticism**: Agent Skills are host-dependent—execution is orchestrated by whichever client loads the SKILL.md (Claude Code, Cursor, etc.). Agent Skill Assay features **Universal Adapters**: you write a single `manifest.yaml`, and `SkillLoader` translates it dynamically at runtime to fit Gemini, Claude, or OpenAI formats natively.
-*   **The "Managed" Runtime**: Both formats can bundle Python in a folder. The key difference is that Agent Skill Assay enforces a **typed tool schema and a deterministic `skill.execute()` contract** via `SkillLoader`, rather than relying on host-orchestrated script runs alone. Agent Skill Assay provides `base_skill.py` and `loader.py` for lifecycle, dependency checking, execution, and error handling automatically.
+*   **The "Managed" Runtime**: Both formats can bundle Python in a folder. Agent Skill Assay uses a typed tool schema and exposes a Python `skill.execute()` contract through `SkillLoader`. Agent Skill Assay provides `base_skill.py` and `loader.py` for lifecycle, dependency checking, execution, and error handling automatically.
 
 Agent Skill Assay is not adopting Agent Skills (SKILL.md) as its registry format.
 
@@ -61,7 +61,7 @@ Frameworks like Google DeepMind's **Antigravity** use `SKILL.md` files to provid
 [LangChain Tools](https://python.langchain.com/docs/modules/tools/) provide interfaces that chains and agents use to interact with external APIs and systems.
 
 ### Key Differences
-*   **Beyond Execution Wrappers**: LangChain tools frequently act as simple execution wrappers around an API. Agent Skill Assay focuses on **uncoupled runtime logic, cognition maps, and system governance**. A Agent Skill Assay module doesn't just contain the code to execute a task; it includes standard instructions on *how* the agent should reason about the tool (`instructions.md`) and strict safety guardrails (`manifest.yaml`).
+*   **Beyond Execution Wrappers**: LangChain tools frequently act as simple execution wrappers around an API. Agent Skill Assay focuses on **uncoupled runtime logic, cognition maps, and system governance**. An Agent Skill Assay module bundles Python code with caller guidance (`instructions.md`) and a manifest (`manifest.yaml`) that declares the skill's contract.
 *   **Code-First, Framework-Agnostic**: LangChain tools are tightly coupled to the LangChain ecosystem. Agent Skill Assay's code-first structure and universal adapters let you seamlessly inject skills into *any* minimal pipeline orchestrating Gemini, Claude, or OpenAI. You do not have to adopt an entire heavyweight orchestration ecosystem to use a Agent Skill Assay module.
 
 ---
@@ -71,8 +71,8 @@ Frameworks like Google DeepMind's **Antigravity** use `SKILL.md` files to provid
 [Microsoft AutoGen](https://microsoft.github.io/autogen/) is a framework for developing applications using multiple conversing agents.
 
 ### Key Differences
-*   **Installable Capabilities vs. Internal Management**: In AutoGen, tool and skill management is typically handled internally by registering custom Python functions to specific agents. Agent Skill Assay treats skills as **installable capabilities**—like `apt-get` for agents. Rather than coding functions from scratch, a developer can download a pre-vetted, domain-specific Agent Skill Assay module and equip an AutoGen agent instantly.
-*   **Separation of Concerns**: AutoGen focuses on multi-agent *orchestration* and conversation patterns. Agent Skill Assay focuses purely on standardizing *domain expertise*. In fact, Agent Skill Assay can be used *inside* AutoGen to provide its agents with standalone, secure, and pre-compiled capabilities.
+*   **Installable Capabilities vs. Internal Management**: In AutoGen, tool and skill management is typically handled internally by registering custom Python functions to specific agents. Agent Skill Assay treats skills as **installable capabilities**—like `apt-get` for agents. A developer can install a domain-specific Agent Skill Assay module for use by an AutoGen agent.
+*   **Separation of Concerns**: AutoGen focuses on multi-agent *orchestration* and conversation patterns. Agent Skill Assay focuses purely on standardizing *domain expertise*. An AutoGen application can use these bundles as installable Python capabilities.
 
 ---
 
@@ -90,7 +90,7 @@ Frameworks like Google DeepMind's **Antigravity** use `SKILL.md` files to provid
 [CrewAI](https://www.crewai.com/) is a popular framework for orchestrating role-playing autonomous agents to accomplish tasks.
 
 ### Key Differences
-*   **The Orchestrator vs. The Supply Chain**: Developers often confuse agent orchestration frameworks with capability frameworks. CrewAI excels at defining *roles* and managing *handoffs* between agents, but the tools those agents use are often simple script-bound Python functions. Agent Skill Assay does not compete with CrewAI; rather, it acts as the supply chain. You use CrewAI to orchestrate your multi-agent workflow, and you use Agent Skill Assay to supply those agents with robust, vetted, and cleanly separated capabilities.
+*   **The Orchestrator vs. The Supply Chain**: Developers often confuse agent orchestration frameworks with capability frameworks. CrewAI excels at defining *roles* and managing *handoffs* between agents, but the tools those agents use are often simple script-bound Python functions. Agent Skill Assay does not compete with CrewAI; rather, it acts as the supply chain. You use CrewAI to orchestrate your multi-agent workflow, and you use Agent Skill Assay to supply those agents with installable skill bundles.
 
 ---
 
@@ -99,7 +99,7 @@ Frameworks like Google DeepMind's **Antigravity** use `SKILL.md` files to provid
 A critical architectural distinction is how Agent Skill Assay treats logic execution versus "code generation."
 
 *   **The Code-Generation Approach**: Many platforms prompt the LLM to write code on the fly to solve a requested problem. This is expensive (you pay for output tokens every time), slow, and risky (the LLM executes unreviewed code).
-*   **The Agent Skill Assay Approach**: Agent Skill Assay relies on **Pre-Compiled Logic**. The logical system decides *which* tool to call (e.g., `monitoring/kpi_gate`) and passes arguments. The heavy lifting happens deterministically in the Python `BaseSkill` implementation. This results in **zero-cost logic execution**, instant processing, and static, auditable code boundaries. In contrast, hosts using Agent Skills load full SKILL.md instruction context into the model at runtime and may rely on the host to generate or run code; Agent Skill Assay keeps reasoning in `instructions.md` but executes work in pre-reviewed `skill.execute()`.
+*   **The Agent Skill Assay Approach**: The calling agent can use `instructions.md` to select a skill and pass arguments. The host runs the pre-written Python `skill.execute()` code in its own process. The standard profile requires deterministic execution and no model calls for the bundles it covers.
 
 ---
 
