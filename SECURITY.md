@@ -14,7 +14,7 @@ The support window is defined in the machine-readable
 
 ## Skill execution model
 
-Loading a skill runs its `skill.py` in your host process, with full filesystem and environment access. Agent Skill Assay does not sandbox skills; trust is based on provenance (where a skill came from and who reviewed it), not runtime isolation. Before loading skills you did not write, review the [skill trust model](docs/security/skill-trust-model.md).
+Loading a skill runs its `skill.py` in your host process, with full filesystem and environment access. Agent Skill Assay does not sandbox skills; trust is based on provenance (where a skill came from and who is responsible for checking it), not runtime isolation. Before loading skills you did not write, review the [skill trust model](docs/security/skill-trust-model.md).
 
 ## Reporting a Vulnerability
 

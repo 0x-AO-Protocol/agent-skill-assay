@@ -13,7 +13,7 @@ New and updated skills ship in weekly releases of the `agent-skill-assay` packag
 - Each skill is prepared on its own branch and changes only `skills/<category>/<name>/` and `docs/skills/<name>.md`.
 - The shared files are generated once per release with `python scripts/registry_sync.py --write`: the catalog index, the ROADMAP release table, the install-extras tables, the category table, the `cat:` labels and the extras in `pyproject.toml`. `--check` runs in the test suite.
 - To test a skill branch locally, run `python scripts/registry_sync.py --write`, then `pytest skills/` and `pytest tests/`, then restore the files the generator changed (`git restore`) and commit only the skill paths.
-- Every new skill must meet the [standard profile](../../CONTRIBUTING.md#standard-profile): deterministic, no model call. Its pre-merge guards run by machine and look for common mistakes; maintainer review still applies.
+- Every new skill must meet the [standard profile](../../CONTRIBUTING.md#standard-profile): deterministic, no model call. Its pre-merge guards run by machine and look for common mistakes. The merging maintainer checks the pull request under the [Review SLA](../../governance/REVIEW_SLA.md).
 
 ## What a release pull request contains
 
@@ -32,14 +32,14 @@ Before opening it, run `python scripts/registry_sync.py --release-check v0.1.N`.
 - [ ] The public-text lint is clean.
 - [ ] No file outside the skill paths changed, other than generated shared files and the release files (version, changelog, citation).
 
-## Approval, merge and publication
+## Merge and publication
 
-- One approval, then **Squash and merge**.
-- The tag is pushed only after the required checks of the merge commit are confirmed.
+- The release owner reads back the branch protection before **Squash and merge**. On the exact pull request head, confirm mergeability and that each of the seven checks named in the [branch protection specification](../../governance/branch_protection.json) passed. Verify every checklist line against the evidence for that head. If a line cannot be confirmed, hold the pull request for the release owner's recorded decision and use checked wording that accurately reflects the evidence. Approving reviews and code-owner reviews are optional.
+- Push the tag only after all seven required checks pass on the exact squash commit.
 - The GitHub Release publishes the package to PyPI. An install-and-load check then runs in a fresh virtual environment.
 
-## After approval
+## After the pull request is opened
 
-- Nothing is pushed to an approved release pull request.
-- A Medium or Low defect found later ships and is fixed in a later release.
-- Only a valid Critical or High defect may withdraw a skill, and that needs a new approval.
+- Open the release pull request with its final head and keep it frozen. The withdrawal procedure below is the only exception to the freeze.
+- Record a later Medium or Low defect for a later release only when the release still meets every mandatory requirement. Hold the pull request for a recorded release-owner decision if a finding at any severity makes a public statement false, breaks a required contract, or triggers a stop condition. Closing it and opening a separately checked successor is one possible disposition.
+- A skill may be withdrawn after opening only for a confirmed Critical or High defect and with the release owner's documented authorization. Record the revised skill list and updated hashes, obtain any required new clearance for the revised public text, and run the full test suite fresh. Confirm all five checklist lines and the seven required checks again on the resulting exact head before squash merge.

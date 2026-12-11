@@ -1,7 +1,8 @@
 # Default owners for review and release governance.
 * @mrmasa88 @renoyang66
 
-# Security-sensitive surfaces require a code owner's review.
+# Security-sensitive surfaces. The code owners below may review changes.
+# Code-owner review is optional on main. See governance/REVIEW_SLA.md.
 /skills/security/ @mrmasa88 @renoyang66
 /governance/ @mrmasa88 @renoyang66
 /.github/ @mrmasa88 @renoyang66

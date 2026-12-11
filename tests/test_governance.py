@@ -85,6 +85,20 @@ def test_branch_protection_spec_matches_ci_checks():
     assert spec["allow_deletions"] is False
 
 
+def test_branch_protection_review_settings_match_review_sla():
+    spec = json.loads(
+        (GOVERNANCE / "branch_protection.json").read_text(encoding="utf-8")
+    )
+    reviews = spec["required_pull_request_reviews"]
+    assert reviews["required_approving_review_count"] == 0
+    assert reviews["require_code_owner_reviews"] is False
+    assert reviews["dismiss_stale_reviews"] is True
+    sla = (GOVERNANCE / "REVIEW_SLA.md").read_text(encoding="utf-8")
+    words = " ".join(sla.split())
+    assert "Version: `1.2.0`" in sla
+    assert "it requires no approving review and no code-owner review" in words
+
+
 def test_support_policy_is_machine_readable():
     policy = json.loads((ROOT / "support_policy.json").read_text(encoding="utf-8"))
     assert policy["schema_version"] == "1.0"
