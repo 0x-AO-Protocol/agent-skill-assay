@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "APPROVAL_RECORD_MISMATCH",
+    "detail": {
+      "reason": "record_digest_mismatch",
+      "field": "approval.record_sha256"
+    }
+  }
+}

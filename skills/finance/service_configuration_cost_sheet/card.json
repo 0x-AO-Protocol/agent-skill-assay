@@ -1,0 +1,53 @@
+{
+  "name": "Service Configuration Cost Sheet",
+  "description": "Builds the cost sheet of a configured service bundle from the price lists and jurisdiction settings in the request.",
+  "issuer": {
+    "name": "Masa",
+    "email": "masa88keith@gmail.com",
+    "github": "mrmasa88",
+    "org": "AO"
+  },
+  "icon": "file-text",
+  "color": "#7c3aed",
+  "ui_schema": {
+    "type": "card",
+    "fields": [
+      {
+        "key": "price_list_version",
+        "label": "Price list"
+      },
+      {
+        "key": "price_list_effective_from",
+        "label": "Effective from"
+      },
+      {
+        "key": "currency",
+        "label": "Currency"
+      },
+      {
+        "key": "tax_mode",
+        "label": "Tax mode"
+      },
+      {
+        "key": "net_total",
+        "label": "Net total"
+      },
+      {
+        "key": "tax_amount",
+        "label": "Tax"
+      },
+      {
+        "key": "gross_total",
+        "label": "Gross total"
+      },
+      {
+        "key": "total_cost",
+        "label": "Total cost"
+      },
+      {
+        "key": "margin_percent",
+        "label": "Margin (%)"
+      }
+    ]
+  }
+}

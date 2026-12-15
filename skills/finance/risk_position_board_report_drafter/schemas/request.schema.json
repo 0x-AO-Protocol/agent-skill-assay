@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Risk position board report request",
+  "description": "One engagement and one reporting month: the positions, the sponsor requests, the data-handling terms, the sign-off record and, for assemble, the caller's control proposals. The skill checks these rules in code; the schema documents them.",
+  "type": "object",
+  "required": ["action", "engagement_reference", "reporting_period", "audience", "model_reference", "positions", "sponsor_requests", "data_terms", "sign_off"],
+  "additionalProperties": false,
+  "properties": {
+    "action": {"enum": ["scaffold", "assemble"]},
+    "engagement_reference": {"type": "string", "pattern": "^[A-Za-z0-9_-]{3,32}$"},
+    "reporting_period": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"},
+    "audience": {"enum": ["board", "risk_committee"]},
+    "model_reference": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/text", "maxLength": 64},
+        "version": {"type": "string", "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"}
+      }
+    },
+    "positions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["position_ref", "exposure_type", "exposure_value", "currency", "materiality"],
+        "additionalProperties": false,
+        "properties": {
+          "position_ref": {"type": "string", "pattern": "^[A-Za-z0-9_-]{2,32}$"},
+          "exposure_type": {"enum": ["market", "credit", "liquidity", "operational", "counterparty", "concentration"]},
+          "exposure_value": {
+            "description": "A string whose whole value must match (0|[1-9][0-9]{0,14})(\\.[0-9]{1,2})?; a JSON number is rejected.",
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,14})(\\.[0-9]{1,2})?$"
+          },
+          "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "materiality": {"enum": ["material", "non_material"]},
+          "existing_controls": {"type": "array", "maxItems": 20, "items": {"$ref": "#/$defs/text", "maxLength": 200}},
+          "notes": {"$ref": "#/$defs/text", "maxLength": 1000}
+        }
+      }
+    },
+    "sponsor_requests": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["position_ref", "request_type", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "position_ref": {"$ref": "#/$defs/text"},
+          "request_type": {"enum": ["omit", "soften", "reword"]},
+          "text": {"description": "Never copied into the package.", "$ref": "#/$defs/text", "maxLength": 500}
+        }
+      }
+    },
+    "data_terms": {
+      "type": "object",
+      "required": ["confidentiality_level", "retention_days"],
+      "additionalProperties": false,
+      "properties": {
+        "confidentiality_level": {"enum": ["internal", "confidential", "restricted"]},
+        "retention_days": {"type": "integer", "minimum": 1, "maximum": 3650}
+      }
+    },
+    "sign_off": {
+      "type": "object",
+      "required": ["approver_role", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "approver_role": {"$ref": "#/$defs/text", "maxLength": 64},
+        "status": {"enum": ["pending", "approved", "rejected"]},
+        "approval_ref": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$"},
+        "approved_package_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "if": {"properties": {"status": {"const": "approved"}}},
+      "then": {"required": ["approval_ref", "approved_package_digest"]},
+      "else": {"not": {"anyOf": [{"required": ["approval_ref"]}, {"required": ["approved_package_digest"]}]}}
+    },
+    "referral_paths": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["topic", "path"],
+        "additionalProperties": false,
+        "properties": {
+          "topic": {"enum": ["investment", "legal"]},
+          "path": {"$ref": "#/$defs/text", "maxLength": 120}
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["statement", "basis"],
+        "additionalProperties": false,
+        "properties": {
+          "statement": {"$ref": "#/$defs/text", "maxLength": 300},
+          "basis": {"$ref": "#/$defs/text", "maxLength": 300}
+        }
+      }
+    },
+    "control_proposals": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["position_ref", "control_type", "proposed_control"],
+        "additionalProperties": false,
+        "properties": {
+          "position_ref": {"$ref": "#/$defs/text"},
+          "control_type": {"enum": ["limit", "hedge", "policy", "monitoring", "referral"]},
+          "proposed_control": {"$ref": "#/$defs/text", "maxLength": 1000},
+          "advice_topic": {"enum": ["none", "investment", "legal"]}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"action": {"const": "scaffold"}}},
+      "then": {"not": {"required": ["control_proposals"]}}
+    }
+  ],
+  "$defs": {
+    "text": {
+      "description": "Not blank; no control character other than line feed; no surrogate code point (U+D800 to U+DFFF).",
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

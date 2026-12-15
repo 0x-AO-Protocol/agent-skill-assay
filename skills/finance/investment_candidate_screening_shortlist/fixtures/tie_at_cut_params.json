@@ -1,0 +1,95 @@
+{
+  "practice_criteria": {
+    "allowed_segments": [
+      "core_plus"
+    ],
+    "allowed_sectors": [
+      "light_industrial"
+    ],
+    "condition_attributes": [
+      "condition_score",
+      "roof_age_years"
+    ]
+  },
+  "exclusion_rules": [
+    {
+      "rule_id": "min_condition",
+      "attribute": "condition_score",
+      "condition": "below_threshold",
+      "threshold": "3"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_label": "a_dock7",
+      "kind": "asset",
+      "segment": "core_plus",
+      "sector": "light_industrial",
+      "financial_attributes": [
+        {
+          "name": "cap_rate_pct",
+          "value": "6.4"
+        },
+        {
+          "name": "condition_score",
+          "value": "4"
+        },
+        {
+          "name": "roof_age_years",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "candidate_label": "a_mill2",
+      "kind": "asset",
+      "segment": "core_plus",
+      "sector": "light_industrial",
+      "financial_attributes": [
+        {
+          "name": "cap_rate_pct",
+          "value": "7.1"
+        },
+        {
+          "name": "condition_score",
+          "value": "2"
+        },
+        {
+          "name": "roof_age_years",
+          "value": "21"
+        }
+      ]
+    },
+    {
+      "candidate_label": "a_yard3",
+      "kind": "asset",
+      "segment": "core_plus",
+      "sector": "light_industrial",
+      "financial_attributes": [
+        {
+          "name": "cap_rate_pct",
+          "value": "6.4"
+        },
+        {
+          "name": "condition_score",
+          "value": "5"
+        },
+        {
+          "name": "roof_age_years",
+          "value": "3"
+        }
+      ]
+    }
+  ],
+  "ranking_priorities": [
+    {
+      "attribute": "cap_rate_pct",
+      "direction": "higher_first"
+    },
+    {
+      "attribute": "roof_age_years",
+      "direction": "lower_first"
+    }
+  ],
+  "shortlist_size": 1
+}

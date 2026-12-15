@@ -1,0 +1,143 @@
+name: finance/forecast_output_conclusion_drafter
+version: 0.1.0
+description: >-
+  Composes referenced, caveated conclusions from one forecast run's results and
+  premises, gives the caller's own agent a scaffold of the same analysis, and
+  checks a draft that the caller's agent wrote. The analysis groups results by
+  metric and unit (at most 12 per group), computes for each group of two or
+  more results the change and, when the first value is not zero, the percent
+  change, flags ranges that span zero, and works out the premises that bear on
+  each result, treating a key premise with no supplied link as bearing on every
+  result. The check verifies that every bracketed citation in a statement,
+  sensitivity note or summary names a supplied id and that each statement's
+  bracketed ids equal its cited lists, that every required premise is cited, the
+  key-dependency flag and the caveat, and that the figures it reads in the
+  statements, sensitivity notes and summary are supported by the supplied
+  data. It reads tokens that join digits with letters or _, runs of ASCII
+  digits, commas and points (each run whole), and a fixed list of English
+  number words; any other decimal digit fails, and superscript and circled
+  digits, fractions, Roman numerals and CJK numerals are not read as figures.
+  It does not judge whether a figure is correct or the wording sound. Every
+  returned draft awaits a practitioner's review. execute() makes no model call and uses no
+  network, clock, file or environment; errors come from a closed registry with
+  fixed reasons and never repeat an input value.
+short_description: "Compose referenced, caveated conclusions from one forecast run, scaffold them for the caller's agent, or check that agent's draft against the supplied data."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: "baff1745d09a707bc3a88442e92a1cf697ee99e5c05a6bece566ef9bacc5beb5"
+  authored_on: "2026-11-05"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids:
+    - 4.A.2.a.4.k.4
+category: finance
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum:
+        - draft
+        - scaffold
+        - check_draft
+      description: >-
+        Required. draft composes a draft from fixed templates; scaffold returns
+        the analysis as slots for the caller's agent; check_draft checks the
+        caller's draft.
+    model_run:
+      type: object
+      description: >-
+        Required. run_label, scope (business, industry or economy), horizon (1
+        to 80 characters) and optional notes, which are never used as evidence.
+    outputs:
+      type: array
+      description: >-
+        Required. 1 to 200 results: output_id, metric, value (decimal string),
+        unit, period, and optionally lower_bound and upper_bound as a pair.
+    assumptions:
+      type: array
+      description: >-
+        Required. 1 to 50 premises: assumption_id, statement, is_key and an
+        optional value.
+    sensitivities:
+      type: array
+      description: >-
+        Optional. Up to 300 links between a result and a premise: output_id,
+        assumption_id, effect (raises, lowers or mixed) and an optional note.
+    options:
+      type: object
+      description: >-
+        Optional. include_summary (default false) and max_conclusions (a JSON
+        integer written without a fraction or an exponent, 1 to 20, default
+        10).
+    draft:
+      type: object
+      description: >-
+        check_draft only. The caller's summary and 1 to 20 conclusions (more
+        than max_conclusions is an error), each with statement, cited_outputs,
+        cited_assumptions, key_dependency_flag and sensitivity_note.
+  required:
+    - action
+    - model_run
+    - outputs
+    - assumptions
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: >-
+      completed, or error for a contract violation (a code from the error
+      registry) or an internal fault (INTERNAL_ERROR), with error.code and
+      error.detail.
+  review_status:
+    type: string
+    description: Always awaiting_practitioner_review; a practitioner reviews every draft after the run.
+  scope:
+    type: string
+    description: The run's scope, echoed.
+  draft_source:
+    type: string
+    description: draft and check_draft only. template for a composed draft, caller_draft for a checked one.
+  summary:
+    type: string
+    description: draft and check_draft only. The fixed summary when include_summary is true (else empty), or the caller's summary.
+  conclusions:
+    type: array
+    description: >-
+      draft and check_draft only. Each with conclusion_id (c1, c2, ...),
+      statement, cited_outputs, cited_assumptions, key_dependency_flag and
+      sensitivity_note.
+  slots:
+    type: array
+    description: >-
+      scaffold only. One slot per group, with the results and premises a
+      conclusion must cite, the key flag, the required caveat ids, the facts,
+      the trajectory (null for a single result) and the links.
+  rules:
+    type: object
+    description: scaffold only. The citation syntax, max_conclusions and the character caps of a caller draft.
+  warnings:
+    type: array
+    description: Fixed sentences on missing bounds, unlinked premises, the conclusion cap, flags and uncited results.
+constitution: |
+  1. Read only the request; make no model call and use no network, clock, file or environment.
+  2. Return every draft and scaffold marked as awaiting a practitioner's review.
+  3. Make each composed conclusion cite the results and premises it rests on, set the key-dependency flag when one of those premises is key, and name each of those key premises in its sensitivity note.
+  4. Reject a caller draft whose citations, required premises, flag, caveat, figures or number words break the declared rules, and never rewrite it.
+  5. Return a structured error from the closed registry, with no draft, when the request is invalid; never raise.
+presentation:
+  icon: file-check
+  color: "#7c3aed"

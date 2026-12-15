@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "PRICE_LINE_MISSING",
+    "detail": {
+      "reason": "no_line",
+      "path": "configuration[0].sku"
+    }
+  }
+}

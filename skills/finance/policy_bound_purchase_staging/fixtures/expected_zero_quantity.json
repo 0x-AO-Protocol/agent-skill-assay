@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "INVALID_REQUEST",
+    "detail": {
+      "reason": "not_positive",
+      "field": "order.quantity"
+    }
+  }
+}

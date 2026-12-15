@@ -1,0 +1,36 @@
+{
+    "name": "Decision Risk Findings Draft Compiler",
+    "description": "Check the caller's risk findings for one decision against its declared scope and data, compute each impact, and return a draft for practitioner review.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "list",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {
+                "key": "status",
+                "label": "Status"
+            },
+            {
+                "key": "document_status",
+                "label": "Document status"
+            },
+            {
+                "key": "review_state",
+                "label": "Review state"
+            },
+            {
+                "key": "conclusion_mode",
+                "label": "Conclusion mode"
+            },
+            {
+                "key": "decision_title",
+                "label": "Decision"
+            }
+        ]
+    }
+}

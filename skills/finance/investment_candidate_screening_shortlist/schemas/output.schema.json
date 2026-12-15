@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "finance/investment_candidate_screening_shortlist output",
+  "description": "A screened and ordered shortlist that awaits a practitioner's approval, or the error envelope. Condition is evaluated from recorded attributes only; no inspection is performed or inferred.",
+  "oneOf": [
+    {"$ref": "#/$defs/completed"},
+    {"$ref": "#/$defs/error"}
+  ],
+  "$defs": {
+    "label": {"type": "string", "pattern": "^[a-z0-9_]{1,64}$"},
+    "attribute_name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+    "attribute_value": {
+      "type": "object",
+      "required": ["attribute", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "attribute": {"$ref": "#/$defs/attribute_name"},
+        "value": {"type": "string", "description": "The value as supplied."}
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "candidate_label", "kind", "segment", "sector", "rank", "ranking_reason", "ranking_values",
+        "deciding_comparison", "tied_with", "condition_values"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "candidate_label": {"$ref": "#/$defs/label"},
+        "kind": {"enum": ["company", "asset"]},
+        "segment": {"type": "string"},
+        "sector": {"type": "string"},
+        "rank": {"type": "integer", "minimum": 1, "description": "1 plus the number of eligible candidates with a strictly better key; tied candidates share a rank."},
+        "ranking_reason": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "ranking_values": {
+          "type": "array",
+          "description": "The candidate's value for every ranking priority, in priority order.",
+          "maxItems": 20,
+          "items": {"$ref": "#/$defs/attribute_value"}
+        },
+        "deciding_comparison": {
+          "description": "The comparison that placed this candidate above the next eligible one; null when it is the only eligible candidate, is tied, or is placed lowest.",
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["compared_with", "attribute", "value", "other_value"],
+              "additionalProperties": false,
+              "properties": {
+                "compared_with": {"$ref": "#/$defs/label"},
+                "attribute": {"$ref": "#/$defs/attribute_name"},
+                "value": {"type": "string"},
+                "other_value": {"type": "string"}
+              }
+            }
+          ]
+        },
+        "tied_with": {
+          "type": "array",
+          "description": "Every other eligible candidate equal on every priority, in input order.",
+          "items": {"$ref": "#/$defs/label"}
+        },
+        "condition_values": {
+          "type": "array",
+          "description": "For an asset, every designated condition attribute it carries, in the designated order, with its value as supplied; empty for a company.",
+          "maxItems": 20,
+          "items": {"$ref": "#/$defs/attribute_value"}
+        }
+      }
+    },
+    "completed": {
+      "type": "object",
+      "required": [
+        "status", "approval_status", "inspection_scope", "shortlist", "not_shortlisted", "excluded", "summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "completed"},
+        "approval_status": {"const": "awaiting_practitioner_approval"},
+        "inspection_scope": {"const": "records_only"},
+        "shortlist": {"type": "array", "maxItems": 50, "items": {"$ref": "#/$defs/entry"}},
+        "not_shortlisted": {
+          "type": "array",
+          "description": "The eligible candidates beyond the cut, in order, with their ranks.",
+          "items": {
+            "type": "object",
+            "required": ["candidate_label", "rank"],
+            "additionalProperties": false,
+            "properties": {
+              "candidate_label": {"$ref": "#/$defs/label"},
+              "rank": {"type": "integer", "minimum": 1}
+            }
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "description": "The candidates set aside, in input order, each with the first test it failed.",
+          "items": {
+            "type": "object",
+            "required": ["candidate_label", "failed_attribute", "failed_condition", "rule_id", "screen", "observed_value"],
+            "additionalProperties": false,
+            "properties": {
+              "candidate_label": {"$ref": "#/$defs/label"},
+              "failed_attribute": {"$ref": "#/$defs/attribute_name"},
+              "failed_condition": {"enum": ["in_list", "not_in_list", "below_threshold", "above_threshold"]},
+              "rule_id": {"type": "string", "pattern": "^[a-z0-9_]{1,40}$"},
+              "screen": {"enum": ["practice_focus", "exclusion_rule", "condition_rule"]},
+              "observed_value": {"type": "string", "description": "The candidate's value as supplied."}
+            }
+          }
+        },
+        "summary": {"type": "string", "minLength": 1, "maxLength": 1500}
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["status", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "error"},
+        "error": {
+          "type": "object",
+          "required": ["code", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_REQUEST", "DUPLICATE_IDENTIFIER", "ATTRIBUTE_MISSING", "RULE_TYPE_MISMATCH",
+                "ORDERING_UNJUSTIFIED", "TIE_AT_CUTOFF", "INTERNAL_ERROR"
+              ]
+            },
+            "detail": {
+              "type": "object",
+              "description": "A fixed reason; the field path when one applies; candidate_index, a 0-based position in candidates, only with ATTRIBUTE_MISSING, RULE_TYPE_MISMATCH and TIE_AT_CUTOFF; and rule_index, a 0-based position in exclusion_rules, only with a rule's checks, as the bundle's instructions.md states them. For INTERNAL_ERROR, detail gives the reason and the exception class name. It never repeats an input value.",
+              "required": ["reason"],
+              "additionalProperties": false,
+              "properties": {
+                "reason": {"type": "string", "pattern": "^[a-z][a-z_]*$"},
+                "field": {"type": "string"},
+                "candidate_index": {"type": "integer", "minimum": 0},
+                "rule_index": {"type": "integer", "minimum": 0},
+                "exception": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

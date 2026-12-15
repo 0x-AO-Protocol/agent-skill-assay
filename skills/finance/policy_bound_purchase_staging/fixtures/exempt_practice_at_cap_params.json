@@ -1,0 +1,25 @@
+{
+  "order": {
+    "instrument_id": "EQ-7731",
+    "quantity": "400",
+    "unit_price": "62.50",
+    "currency": "EUR",
+    "account_reference": "ACC-512"
+  },
+  "policy": {
+    "policy_reference": "POL-90",
+    "currency": "EUR",
+    "max_order_value": "25000",
+    "max_position_value": "60000",
+    "permitted_instruments": [
+      "EQ-7731"
+    ]
+  },
+  "registration": {
+    "status": "exempt",
+    "exemption_reference": "EXM-2026-04"
+  },
+  "approval": {
+    "granted": false
+  }
+}

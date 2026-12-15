@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Decision risk findings draft request",
+  "description": "One decision with its data items, sources, declared domains and jurisdictions and engagement scope and, for compile, the caller's findings, coverage exclusions and recommendations. The skill checks these rules in code; the schema documents them.",
+  "type": "object",
+  "required": ["action", "decision", "business_data", "financial_data", "data_sources", "declared_risk_domains", "declared_jurisdictions", "engagement_scope"],
+  "additionalProperties": false,
+  "properties": {
+    "action": {"enum": ["scaffold", "compile"]},
+    "decision": {
+      "type": "object",
+      "required": ["kind", "title", "summary"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["investment", "operational"]},
+        "title": {"$ref": "#/$defs/text", "minLength": 3, "maxLength": 200},
+        "summary": {"$ref": "#/$defs/text", "minLength": 10, "maxLength": 4000}
+      }
+    },
+    "business_data": {"description": "Referenced B1, B2, ... in input order.", "$ref": "#/$defs/data_items"},
+    "financial_data": {"description": "Referenced F1, F2, ... in input order.", "$ref": "#/$defs/data_items"},
+    "data_sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["source_ref", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "source_ref": {"$ref": "#/$defs/name"},
+          "description": {"$ref": "#/$defs/text", "maxLength": 500}
+        }
+      }
+    },
+    "declared_risk_domains": {
+      "description": "environmental or clean_technology makes the six green-technology categories required.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"}
+    },
+    "declared_jurisdictions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[A-Z]{2}$"}
+    },
+    "engagement_scope": {
+      "type": "object",
+      "required": ["recommendations_permitted", "scope_reference"],
+      "additionalProperties": false,
+      "properties": {
+        "recommendations_permitted": {"type": "boolean"},
+        "scope_reference": {"$ref": "#/$defs/text", "maxLength": 128}
+      }
+    },
+    "findings": {
+      "description": "compile only, and required there.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {"$ref": "#/$defs/finding"}
+    },
+    "coverage_exclusions": {
+      "description": "compile only, and only when the green-technology categories are required.",
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["category", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "category": {"$ref": "#/$defs/category"},
+          "reason": {"$ref": "#/$defs/text", "minLength": 10, "maxLength": 300}
+        }
+      }
+    },
+    "recommendations": {
+      "description": "compile only; refused when the engagement does not permit them and at least one is given.",
+      "type": "array",
+      "maxItems": 50,
+      "items": {"$ref": "#/$defs/text", "minLength": 5, "maxLength": 1000}
+    }
+  },
+  "$defs": {
+    "text": {
+      "description": "Not blank; no control character other than line feed; no surrogate code point (U+D800 to U+DFFF).",
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$"},
+    "item_ref": {"type": "string", "pattern": "^[BF][1-9][0-9]{0,2}$"},
+    "category": {
+      "enum": ["policy_and_incentive_dependence", "technology_and_performance", "input_and_commodity_prices", "permitting_and_environmental_compliance", "offtake_and_demand", "transition_and_stranded_assets"]
+    },
+    "data_items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": ["metric", "value", "unit", "source_ref"],
+        "additionalProperties": false,
+        "properties": {
+          "metric": {"$ref": "#/$defs/text", "maxLength": 120},
+          "value": {
+            "description": "A string; numeric only when the whole value matches -?(?:0|[1-9][0-9]{0,17})(?:\\.[0-9]{1,6})?. A JSON number is rejected.",
+            "$ref": "#/$defs/text",
+            "maxLength": 200
+          },
+          "unit": {
+            "description": "A currency code only when the whole unit matches [A-Z]{3}.",
+            "$ref": "#/$defs/text",
+            "maxLength": 40
+          },
+          "period": {"$ref": "#/$defs/text", "maxLength": 40},
+          "source_ref": {"description": "One of the data_sources.", "$ref": "#/$defs/name"}
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["risk_label", "domain", "jurisdiction", "description", "likelihood_band", "impact", "mitigants", "assumptions"],
+      "additionalProperties": false,
+      "properties": {
+        "risk_label": {"$ref": "#/$defs/name"},
+        "domain": {"description": "One of the declared risk domains.", "$ref": "#/$defs/text"},
+        "jurisdiction": {"description": "One of the declared jurisdictions.", "$ref": "#/$defs/text"},
+        "green_category": {"$ref": "#/$defs/category"},
+        "description": {
+          "description": "Must pass the figure rule set out in instructions.md.",
+          "$ref": "#/$defs/text",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "likelihood_band": {"enum": ["low", "medium", "high"]},
+        "impact": {
+          "type": "object",
+          "required": ["method", "item_ref"],
+          "additionalProperties": false,
+          "properties": {
+            "method": {"enum": ["as_stated", "share_of", "difference"]},
+            "item_ref": {"$ref": "#/$defs/item_ref"},
+            "fraction": {
+              "description": "share_of only, and required there; greater than zero.",
+              "type": "string",
+              "pattern": "^(0\\.[0-9]{1,4}|1(\\.0{1,4})?)$"
+            },
+            "item_ref_b": {"description": "difference only, and required there.", "$ref": "#/$defs/item_ref"}
+          }
+        },
+        "mitigants": {"type": "array", "maxItems": 20, "items": {"$ref": "#/$defs/text", "minLength": 3, "maxLength": 500}},
+        "assumptions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {"$ref": "#/$defs/text", "minLength": 5, "maxLength": 1000}
+        },
+        "cited_item_refs": {"type": "array", "maxItems": 20, "uniqueItems": true, "items": {"$ref": "#/$defs/item_ref"}}
+      }
+    }
+  }
+}

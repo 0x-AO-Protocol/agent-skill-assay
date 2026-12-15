@@ -1,0 +1,23 @@
+{
+  "order": {
+    "instrument_id": "BND-0420",
+    "quantity": "150",
+    "unit_price": "98.40",
+    "currency": "USD",
+    "account_reference": "ACC-310"
+  },
+  "policy": {
+    "policy_reference": "POL-77",
+    "currency": "USD",
+    "max_order_value": "20000",
+    "max_position_value": "50000",
+    "permitted_instruments": [
+      "BND-0420",
+      "EQ-7731"
+    ]
+  },
+  "registration": {
+    "status": "registered"
+  },
+  "current_position_value": "12000"
+}

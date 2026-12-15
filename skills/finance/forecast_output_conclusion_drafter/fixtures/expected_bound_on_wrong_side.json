@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "OUTPUT_RANGE_INVALID",
+    "detail": {
+      "reason": "bound_on_wrong_side",
+      "field": "outputs[0].lower_bound"
+    }
+  }
+}

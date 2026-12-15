@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "document_status": "draft",
+  "review_state": "awaiting_practitioner_review",
+  "decision_title": "Move invoice processing to a shared service centre",
+  "decision_kind": "operational",
+  "conclusion_mode": "recommendations_included",
+  "findings": [
+    {"risk_label": "payment_backlog", "domain": "operational", "jurisdiction": "US", "green_category": null,
+     "description": "Supplier payments may slow while invoices move to the new centre.", "likelihood_band": "medium",
+     "impact_estimate": {"amount": "300000.00", "currency": "USD", "method": "share_of", "basis": "0.25 of F1 (annual_processing_saving, USD, source cost_model)"},
+     "mitigants": ["Move one region at a time."], "assumption_refs": ["A1"], "lineage_refs": ["L1", "L2"], "evidence_item_refs": ["F1", "B1"]},
+    {"risk_label": "transition_cash_strain", "domain": "liquidity", "jurisdiction": "US", "green_category": null,
+     "description": "The project cost falls due before any saving is realised.", "likelihood_band": "high",
+     "impact_estimate": {"amount": "750000.00", "currency": "USD", "method": "as_stated", "basis": "F2 as stated (transition_project_cost, USD, source cost_model)"},
+     "mitigants": ["Secure a committed facility before the transition starts."], "assumption_refs": ["A2"], "lineage_refs": ["L1"], "evidence_item_refs": ["F2"]}
+  ],
+  "assumptions_log": [
+    {"assumption_ref": "A1", "statement": "Part of the first-year saving is lost while the centre ramps up.", "applies_to": "payment_backlog"},
+    {"assumption_ref": "A2", "statement": "The project cost is paid early in the transition.", "applies_to": "transition_cash_strain"}
+  ],
+  "data_lineage": [
+    {"lineage_ref": "L1", "source_ref": "cost_model", "fields_used": ["annual_processing_saving", "transition_project_cost"]},
+    {"lineage_ref": "L2", "source_ref": "ap_dashboard", "fields_used": ["invoices_per_month"]}
+  ],
+  "recommendations": ["Start the transition only after the credit facility is signed."],
+  "coverage_required": false,
+  "coverage": [],
+  "domains_without_findings": []
+}

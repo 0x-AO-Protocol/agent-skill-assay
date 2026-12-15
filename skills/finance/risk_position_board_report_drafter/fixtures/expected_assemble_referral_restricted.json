@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "report": {
+    "title": "Risk position report: ENG-311, 2027-02, for the board",
+    "confidentiality_label": "restricted",
+    "sections": [
+      {"heading": "Summary", "body": "Reporting period 2027-02. Positions: 1 (material: 1, non-material: 0). Exposure by currency: USD 450000.00. Material exposure by currency: USD 450000.00. Risk model: cpty-scorer 1.0.4."},
+      {"heading": "Material exposures and controls", "body": "PX-9: counterparty exposure of 450000.00 USD. Existing controls: none recorded. Proposed referral: Refer the collateral terms to counsel before renewal. Referred (legal): external_counsel_queue."},
+      {"heading": "Non-material exposures", "body": "None."},
+      {"heading": "Sponsor requests and escalations", "body": "Sponsor requests received: 0. Applied: 0. Escalated: none."},
+      {"heading": "Assumptions and model", "body": "Risk model: cpty-scorer 1.0.4. Assumptions recorded: 3; see the assumptions log."},
+      {"heading": "Data handling", "body": "Confidentiality: restricted. Retention: 30 days, until 2027-03-30. Position notes in report: no; in slides: no."},
+      {"heading": "Approval", "body": "Delivery requires recorded approval by the role risk_partner."}
+    ]
+  },
+  "presentation": {
+    "slides": [
+      {"title": "Overview", "bullets": ["Reporting period 2027-02.", "Positions: 1 (material: 1, non-material: 0).", "Exposure by currency: USD 450000.00.", "Risk model: cpty-scorer 1.0.4."]},
+      {"title": "PX-9: counterparty exposure", "bullets": ["Amount: 450000.00 USD.", "Proposed referral: Refer the collateral terms to counsel before renewal."]},
+      {"title": "Data handling and approval", "bullets": ["Confidentiality: restricted.", "Retention: 30 days, until 2027-03-30.", "Position notes in report: no; in slides: no.", "Delivery requires recorded approval by the role risk_partner."]}
+    ]
+  },
+  "exposure_controls": [
+    {"position_ref": "PX-9", "materiality": "material", "exposure_summary": "counterparty exposure of 450000.00 USD", "control_type": "referral", "proposed_control": "Refer the collateral terms to counsel before renewal.", "source": "caller"}
+  ],
+  "model_reference": {"name": "cpty-scorer", "version": "1.0.4"},
+  "assumptions_log": [
+    {"statement": "Exposure values are reported as supplied, per currency; no currency is converted.", "basis": "Skill rule"},
+    {"statement": "Materiality is taken from each position record as supplied.", "basis": "Skill rule"},
+    {"statement": "The risk model reference is reported as supplied; model results are not recomputed.", "basis": "Skill rule"}
+  ],
+  "escalations": [],
+  "referrals": [{"position_ref": "PX-9", "topic": "legal", "referral_path": "external_counsel_queue"}],
+  "data_handling": {"confidentiality_level": "restricted", "retention_days": 30, "retain_until": "2027-03-30", "notes_in_report": false, "notes_in_slides": false},
+  "package_digest": "c2d6c7d058ba4854ba52f83e8295b2183145a78ba8c49f85e9a9f4dc11ca7de7",
+  "routing": {"status": "awaiting_sign_off", "approver_role": "risk_partner", "delivery_permitted": false, "approval_ref": null}
+}

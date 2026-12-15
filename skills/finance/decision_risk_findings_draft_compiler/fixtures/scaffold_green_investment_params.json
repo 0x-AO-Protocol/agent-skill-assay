@@ -1,0 +1,18 @@
+{
+  "action": "scaffold",
+  "decision": {"kind": "investment", "title": "Stake in a wind repowering project", "summary": "Acquire a 30 percent stake in a project that replaces older turbines at an existing site."},
+  "business_data": [
+    {"metric": "expected_capacity_factor", "value": "0.34", "unit": "ratio", "period": "2028", "source_ref": "tech_due_diligence"}
+  ],
+  "financial_data": [
+    {"metric": "projected_ebitda", "value": "12000000", "unit": "EUR", "period": "2028", "source_ref": "sponsor_plan"},
+    {"metric": "capex_budget", "value": "85000000", "unit": "EUR", "period": "2027", "source_ref": "sponsor_plan"}
+  ],
+  "declared_risk_domains": ["clean_technology", "regulatory", "market"],
+  "declared_jurisdictions": ["DE"],
+  "engagement_scope": {"recommendations_permitted": false, "scope_reference": "EL-2027-031"},
+  "data_sources": [
+    {"source_ref": "tech_due_diligence", "description": "Independent engineer's report, second version."},
+    {"source_ref": "sponsor_plan", "description": "Sponsor's financial projections received with the offer."}
+  ]
+}

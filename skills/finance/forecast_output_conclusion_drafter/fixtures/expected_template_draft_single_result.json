@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "review_status": "awaiting_practitioner_review",
+  "scope": "business",
+  "draft_source": "template",
+  "summary": "Draft conclusions from run plant_q4_outlook (business level; horizon: four quarters). Conclusions resting on a key premise: c1.",
+  "conclusions": [
+    {
+      "conclusion_id": "c1",
+      "statement": "For the next four quarters, unit sales is projected at 48200 units [out_unit_sales]. The supplied range is 45100 to 51900 units. Premises: [asm_price_hold].",
+      "cited_outputs": [
+        "out_unit_sales"
+      ],
+      "cited_assumptions": [
+        "asm_price_hold"
+      ],
+      "key_dependency_flag": true,
+      "sensitivity_note": "[asm_price_hold] (key): the supplied link marks its effect on [out_unit_sales] as lowers; note: A 5 percent price rise cuts unit sales by about 3 percent. Key premises bearing on this result: [asm_price_hold]."
+    }
+  ],
+  "warnings": [
+    "Premise [asm_staffing] is not linked to any result and is not cited."
+  ]
+}

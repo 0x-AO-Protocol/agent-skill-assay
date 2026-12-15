@@ -1,0 +1,157 @@
+name: finance/risk_position_board_report_drafter
+version: 0.1.0
+description: >
+  Assembles a risk position package for a board or risk committee from the
+  position records of one engagement and one reporting month, and routes it
+  for recorded approval. scaffold ranks the positions (material first, then by
+  exposure value, then by reference) and returns one control slot per position,
+  required for material ones, with the escalations and the report headings.
+  assemble checks that every material position has the caller's control
+  proposal, that every declared advice topic has a referral destination and
+  that the sign-off record is consistent; it totals exposure per currency
+  without conversion, raises an escalation for every sponsor request on a
+  material position and applies none, applies the confidentiality and retention
+  terms, composes the report sections and the slide outline from fixed
+  templates, and computes a SHA-256 digest of the package. The package is held
+  while sign-off is pending and is cleared for delivery only when the recorded
+  approval names that exact digest. The proposals are the caller's; the skill
+  does not judge what they say and delivers nothing. execute() makes no model
+  call and uses no network, clock, file or environment access; under the
+  standard profile, identical input returns identical output.
+short_description: "Assemble a risk position package for a board or risk committee and hold it until a recorded approval names its digest."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: "8f375f785f3e18d74a35e4261f1874ef352c441ae53243bac710d3aee0c6e5fc"
+  authored_on: "2026-11-02"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids:
+    - 4.A.4.a.3.c.2
+category: finance
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: [scaffold, assemble]
+      description: >-
+        scaffold returns the ranked control slots, the escalations and the
+        report headings; assemble checks the caller's proposals and the
+        sign-off record and returns the digested, routed package.
+    engagement_reference:
+      type: string
+      description: >-
+        Required. 3 to 32 characters; the whole value must match
+        [A-Za-z0-9_-]{3,32}.
+    reporting_period:
+      type: string
+      description: >-
+        Required. The reporting month as YYYY-MM.
+    audience:
+      type: string
+      description: >-
+        Required. board or risk_committee.
+    model_reference:
+      type: object
+      description: >-
+        Required. name (up to 64 characters) and version (the whole version
+        must match [0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}); reported as supplied.
+    positions:
+      type: array
+      description: >-
+        Required. 1 to 200 records: position_ref (unique), exposure_type,
+        exposure_value (a string whose whole value must match
+        (0|[1-9][0-9]{0,14})(\.[0-9]{1,2})?), currency (three letters A-Z),
+        materiality, optional existing_controls (up to 20) and optional notes.
+    sponsor_requests:
+      type: array
+      description: >-
+        Required, may be empty. Up to 100 requests with position_ref,
+        request_type (omit, soften or reword) and text; none is applied and the
+        text is never copied.
+    data_terms:
+      type: object
+      description: >-
+        Required. confidentiality_level (internal, confidential or restricted)
+        and retention_days (a JSON integer written without a fraction or an
+        exponent, from 1 to 3650).
+    sign_off:
+      type: object
+      description: >-
+        Required. approver_role and status (pending, approved or rejected);
+        approval_ref and approved_package_digest only when approved, and both
+        are required then.
+    referral_paths:
+      type: array
+      description: >-
+        Optional. Up to 2 destinations, one per topic (investment or legal),
+        each with a path.
+    assumptions:
+      type: array
+      description: >-
+        Optional. Up to 50 assumptions, each with a statement and a basis.
+    control_proposals:
+      type: array
+      description: >-
+        assemble only. Up to 200 proposals, one per position: position_ref,
+        control_type, proposed_control (up to 1000 characters) and optional
+        advice_topic (none, investment or legal).
+  required:
+    - action
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: completed for a successful run; error for a contract violation (a code from the error registry) or an internal fault (INTERNAL_ERROR).
+  control_slots:
+    type: array
+    description: "scaffold result: one slot per position in rank order, required for material positions."
+  report:
+    type: object
+    description: "assemble result: title, confidentiality_label and the sections, each with heading and body."
+  presentation:
+    type: object
+    description: "assemble result: the slide outline, each slide with title and bullets of at most 300 characters."
+  exposure_controls:
+    type: array
+    description: "assemble result: one entry per position in rank order with its control and source (caller or template)."
+  model_reference:
+    type: object
+    description: "assemble result: name and version, echoed."
+  assumptions_log:
+    type: array
+    description: "assemble result: the caller's assumptions, then three fixed entries."
+  escalations:
+    type: array
+    description: One entry per sponsor request on a material position, in input order.
+  referrals:
+    type: array
+    description: "assemble result: one entry per proposal with an advice topic, with its referral path."
+  data_handling:
+    type: object
+    description: "assemble result: confidentiality_level, retention_days, retain_until and the notes flags."
+  package_digest:
+    type: string
+    description: "assemble result: SHA-256 of the package, lower-case hex."
+  routing:
+    type: object
+    description: "assemble result: status, approver_role, delivery_permitted and approval_ref."
+constitution: |
+  1. Read only the request: the positions, the sponsor requests, the terms, the sign-off record and the caller's proposals; deliver, store or fetch nothing.
+  2. Rank, total and compose by fixed rules and templates, with no model call and no network, clock, file or environment access.
+  3. Apply no sponsor request: report every material exposure unchanged and raise an escalation for each request on one.
+  4. Require, with assemble, a proposal for every material exposure and a destination for every declared advice topic, and clear a package for delivery only when the recorded approval names its digest.
+  5. Fail closed: a request that breaks the contract returns a structured error from a closed registry, never a partial package and never an exception.

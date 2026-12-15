@@ -1,0 +1,32 @@
+{
+  "status": "error",
+  "error": {
+    "code": "INSTRUMENT_NOT_PERMITTED",
+    "detail": {
+      "reason": "instrument_not_on_list",
+      "field": "order.instrument_id",
+      "checks": [
+        {
+          "name": "currency_match",
+          "passed": true
+        },
+        {
+          "name": "registration_in_force",
+          "passed": true
+        },
+        {
+          "name": "instrument_on_list",
+          "passed": false
+        },
+        {
+          "name": "order_value_cap",
+          "passed": true
+        },
+        {
+          "name": "position_cap",
+          "passed": true
+        }
+      ]
+    }
+  }
+}

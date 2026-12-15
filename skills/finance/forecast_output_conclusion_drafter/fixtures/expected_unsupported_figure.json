@@ -1,0 +1,11 @@
+{
+  "status": "error",
+  "error": {
+    "code": "DRAFT_UNSUPPORTED_FIGURE",
+    "detail": {
+      "reason": "unsupported_number",
+      "field": "draft.conclusions[0].statement",
+      "conclusion_index": 0
+    }
+  }
+}

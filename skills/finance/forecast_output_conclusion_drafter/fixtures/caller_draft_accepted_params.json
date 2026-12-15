@@ -1,0 +1,58 @@
+{
+  "action": "check_draft",
+  "model_run": {
+    "run_label": "plant_q4_outlook",
+    "scope": "business",
+    "horizon": "four quarters"
+  },
+  "outputs": [
+    {
+      "output_id": "out_unit_sales",
+      "metric": "unit sales",
+      "value": "48200",
+      "unit": "units",
+      "period": "the next four quarters",
+      "lower_bound": "45100",
+      "upper_bound": "51900"
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "asm_price_hold",
+      "statement": "List prices stay unchanged over the horizon.",
+      "is_key": true
+    },
+    {
+      "assumption_id": "asm_staffing",
+      "statement": "Headcount stays at the current level.",
+      "is_key": false
+    }
+  ],
+  "sensitivities": [
+    {
+      "output_id": "out_unit_sales",
+      "assumption_id": "asm_price_hold",
+      "effect": "lowers",
+      "note": "A 5 percent price rise cuts unit sales by about 3 percent."
+    }
+  ],
+  "options": {
+    "include_summary": true
+  },
+  "draft": {
+    "summary": "",
+    "conclusions": [
+      {
+        "statement": "Unit sales over the next four quarters should land near 48,200 units [out_unit_sales], inside a band of 45,100 to 51,900, provided list prices hold [asm_price_hold].",
+        "cited_outputs": [
+          "out_unit_sales"
+        ],
+        "cited_assumptions": [
+          "asm_price_hold"
+        ],
+        "key_dependency_flag": true,
+        "sensitivity_note": "Rests on the key premise [asm_price_hold]; the supplied link says a price rise lowers the result."
+      }
+    ]
+  }
+}

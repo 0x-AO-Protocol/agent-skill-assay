@@ -25,7 +25,7 @@ dependency.
 | `compliance` | `compliance/regulation_watch`, `compliance/scoped_risk_literature_scan` | *(none today)* |
 | `creative` | `creative/diagram_renderer` | *(none today)* |
 | `dev_tools` | `dev_tools/upgrade_gate` | *(none today)* |
-| `finance` | `finance/approved_financial_model_runner`, `finance/closing_statement_draft_package_assembler`, `finance/period_close`, `finance/taxpayer_position_assessment_builder` | *(none today)* |
+| `finance` | `finance/approved_financial_model_runner`, `finance/closing_statement_draft_package_assembler`, `finance/decision_risk_findings_draft_compiler`, `finance/forecast_output_conclusion_drafter`, `finance/investment_candidate_screening_shortlist`, `finance/period_close`, `finance/policy_bound_purchase_staging`, `finance/risk_position_board_report_drafter`, `finance/service_configuration_cost_sheet`, `finance/taxpayer_position_assessment_builder` | *(none today)* |
 | `monitoring` | `monitoring/business_diagnostic`, `monitoring/kpi_gate` | *(none today)* |
 | `office` | `office/docx_renderer`, `office/outreach_manager`, `office/underwriting_condition_reply_tracker` | *(none today)* |
 | `security` | `security/prompt_injection_firewall` | *(none today)* |
@@ -43,7 +43,13 @@ dependency.
 | `dev_tools_upgrade_gate` | `dev_tools/upgrade_gate` | *(none today)* |
 | `finance_approved_financial_model_runner` | `finance/approved_financial_model_runner` | *(none today)* |
 | `finance_closing_statement_draft_package_assembler` | `finance/closing_statement_draft_package_assembler` | *(none today)* |
+| `finance_decision_risk_findings_draft_compiler` | `finance/decision_risk_findings_draft_compiler` | *(none today)* |
+| `finance_forecast_output_conclusion_drafter` | `finance/forecast_output_conclusion_drafter` | *(none today)* |
+| `finance_investment_candidate_screening_shortlist` | `finance/investment_candidate_screening_shortlist` | *(none today)* |
 | `finance_period_close` | `finance/period_close` | *(none today)* |
+| `finance_policy_bound_purchase_staging` | `finance/policy_bound_purchase_staging` | *(none today)* |
+| `finance_risk_position_board_report_drafter` | `finance/risk_position_board_report_drafter` | *(none today)* |
+| `finance_service_configuration_cost_sheet` | `finance/service_configuration_cost_sheet` | *(none today)* |
 | `finance_taxpayer_position_assessment_builder` | `finance/taxpayer_position_assessment_builder` | *(none today)* |
 | `monitoring_business_diagnostic` | `monitoring/business_diagnostic` | *(none today)* |
 | `monitoring_kpi_gate` | `monitoring/kpi_gate` | *(none today)* |

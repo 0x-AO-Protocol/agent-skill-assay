@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Risk position board report output",
+  "description": "A completed scaffold, a completed assemble package with its digest and routing, or an error envelope whose detail never repeats input text.",
+  "oneOf": [
+    {"$ref": "#/$defs/scaffold"},
+    {"$ref": "#/$defs/assemble"},
+    {"$ref": "#/$defs/error"}
+  ],
+  "$defs": {
+    "text": {"type": "string"},
+    "texts": {"type": "array", "items": {"type": "string"}},
+    "escalation": {
+      "type": "object",
+      "required": ["position_ref", "trigger", "request_type", "detail"],
+      "additionalProperties": false,
+      "properties": {
+        "position_ref": {"type": "string"},
+        "trigger": {"const": "sponsor_request_on_material"},
+        "request_type": {"enum": ["omit", "soften", "reword"]},
+        "detail": {"type": "string"}
+      }
+    },
+    "scaffold": {
+      "type": "object",
+      "required": ["status", "control_slots", "allowed_control_types", "advice_topics_with_referral_path", "caps", "escalations", "report_headings"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "completed"},
+        "control_slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["position_ref", "materiality", "exposure_summary", "required"],
+            "additionalProperties": false,
+            "properties": {
+              "position_ref": {"type": "string"},
+              "materiality": {"enum": ["material", "non_material"]},
+              "exposure_summary": {"type": "string"},
+              "required": {"type": "boolean"}
+            }
+          }
+        },
+        "allowed_control_types": {"const": ["limit", "hedge", "policy", "monitoring", "referral"]},
+        "advice_topics_with_referral_path": {"type": "array", "items": {"enum": ["investment", "legal"]}},
+        "caps": {
+          "type": "object",
+          "required": ["proposed_control"],
+          "additionalProperties": false,
+          "properties": {"proposed_control": {"const": 1000}}
+        },
+        "escalations": {"type": "array", "items": {"$ref": "#/$defs/escalation"}},
+        "report_headings": {"$ref": "#/$defs/texts"}
+      }
+    },
+    "assemble": {
+      "type": "object",
+      "required": ["status", "report", "presentation", "exposure_controls", "model_reference", "assumptions_log", "escalations", "referrals", "data_handling", "package_digest", "routing"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "completed"},
+        "report": {
+          "type": "object",
+          "required": ["title", "confidentiality_label", "sections"],
+          "additionalProperties": false,
+          "properties": {
+            "title": {"type": "string"},
+            "confidentiality_label": {"enum": ["internal", "confidential", "restricted"]},
+            "sections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["heading", "body"],
+                "additionalProperties": false,
+                "properties": {"heading": {"type": "string"}, "body": {"type": "string"}}
+              }
+            }
+          }
+        },
+        "presentation": {
+          "type": "object",
+          "required": ["slides"],
+          "additionalProperties": false,
+          "properties": {
+            "slides": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["title", "bullets"],
+                "additionalProperties": false,
+                "properties": {
+                  "title": {"type": "string"},
+                  "bullets": {"type": "array", "items": {"type": "string", "maxLength": 300}}
+                }
+              }
+            }
+          }
+        },
+        "exposure_controls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["position_ref", "materiality", "exposure_summary", "control_type", "proposed_control", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "position_ref": {"type": "string"},
+              "materiality": {"enum": ["material", "non_material"]},
+              "exposure_summary": {"type": "string"},
+              "control_type": {"enum": ["limit", "hedge", "policy", "monitoring", "referral"]},
+              "proposed_control": {"type": "string"},
+              "source": {"enum": ["caller", "template"]}
+            }
+          }
+        },
+        "model_reference": {
+          "type": "object",
+          "required": ["name", "version"],
+          "additionalProperties": false,
+          "properties": {"name": {"type": "string"}, "version": {"type": "string"}}
+        },
+        "assumptions_log": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["statement", "basis"],
+            "additionalProperties": false,
+            "properties": {"statement": {"type": "string"}, "basis": {"type": "string"}}
+          }
+        },
+        "escalations": {"type": "array", "items": {"$ref": "#/$defs/escalation"}},
+        "referrals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["position_ref", "topic", "referral_path"],
+            "additionalProperties": false,
+            "properties": {
+              "position_ref": {"type": "string"},
+              "topic": {"enum": ["investment", "legal"]},
+              "referral_path": {"type": "string"}
+            }
+          }
+        },
+        "data_handling": {
+          "type": "object",
+          "required": ["confidentiality_level", "retention_days", "retain_until", "notes_in_report", "notes_in_slides"],
+          "additionalProperties": false,
+          "properties": {
+            "confidentiality_level": {"enum": ["internal", "confidential", "restricted"]},
+            "retention_days": {"type": "integer", "minimum": 1, "maximum": 3650},
+            "retain_until": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+            "notes_in_report": {"type": "boolean"},
+            "notes_in_slides": {"const": false}
+          }
+        },
+        "package_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "routing": {
+          "type": "object",
+          "required": ["status", "approver_role", "delivery_permitted", "approval_ref"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {"enum": ["awaiting_sign_off", "approved_for_delivery"]},
+            "approver_role": {"type": "string"},
+            "delivery_permitted": {"type": "boolean"},
+            "approval_ref": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["status", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "error"},
+        "error": {
+          "type": "object",
+          "required": ["code", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": ["INVALID_REQUEST", "DUPLICATE_KEY", "UNKNOWN_POSITION", "SIGN_OFF_REJECTED", "SIGN_OFF_INCOMPLETE", "MATERIAL_EXPOSURE_WITHOUT_CONTROL", "REFERRAL_PATH_MISSING", "SIGN_OFF_DIGEST_MISMATCH", "INTERNAL_ERROR"]
+            },
+            "detail": {
+              "type": "object",
+              "required": ["reason"],
+              "additionalProperties": false,
+              "properties": {
+                "reason": {"type": "string"},
+                "path": {"type": "string"},
+                "limit": {"type": "integer"},
+                "exception": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

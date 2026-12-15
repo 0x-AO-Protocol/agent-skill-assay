@@ -1,0 +1,30 @@
+{
+  "action": "compile",
+  "decision": {"kind": "operational", "title": "Move invoice processing to a shared service centre", "summary": "Close the regional finance desks and process all supplier invoices in one centre."},
+  "business_data": [
+    {"metric": "invoices_per_month", "value": "18000", "unit": "invoices", "source_ref": "ap_dashboard"}
+  ],
+  "financial_data": [
+    {"metric": "annual_processing_saving", "value": "1200000", "unit": "USD", "period": "2028", "source_ref": "cost_model"},
+    {"metric": "transition_project_cost", "value": "750000", "unit": "USD", "period": "2027", "source_ref": "cost_model"}
+  ],
+  "declared_risk_domains": ["operational", "liquidity"],
+  "declared_jurisdictions": ["US"],
+  "engagement_scope": {"recommendations_permitted": true, "scope_reference": "SOW-41"},
+  "data_sources": [
+    {"source_ref": "ap_dashboard", "description": "Accounts payable dashboard with monthly invoice volumes."},
+    {"source_ref": "cost_model", "description": "Transition cost model prepared by the controller."}
+  ],
+  "findings": [
+    {"risk_label": "payment_backlog", "domain": "operational", "jurisdiction": "US",
+     "description": "Supplier payments may slow while invoices move to the new centre.", "likelihood_band": "medium",
+     "impact": {"method": "share_of", "item_ref": "F1", "fraction": "0.25"},
+     "mitigants": ["Move one region at a time."], "assumptions": ["Part of the first-year saving is lost while the centre ramps up."],
+     "cited_item_refs": ["B1"]},
+    {"risk_label": "transition_cash_strain", "domain": "liquidity", "jurisdiction": "US",
+     "description": "The project cost falls due before any saving is realised.", "likelihood_band": "high",
+     "impact": {"method": "as_stated", "item_ref": "F2"},
+     "mitigants": ["Secure a committed facility before the transition starts."], "assumptions": ["The project cost is paid early in the transition."]}
+  ],
+  "recommendations": ["Start the transition only after the credit facility is signed."]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "price_list_version": "2026.2",
+  "price_list_effective_from": "2026-07-01",
+  "currency": "EUR",
+  "tax_mode": "inclusive",
+  "components": [
+    {
+      "line_id": "L-200",
+      "sku": "SVC-SETUP",
+      "quantity": "1",
+      "unit_price": "253.0000",
+      "extended_price": "253.00",
+      "extended_cost": "119.60"
+    },
+    {
+      "line_id": "L-201",
+      "sku": "SVC-HOUR",
+      "quantity": "4.5",
+      "unit_price": "91.5400",
+      "extended_price": "411.93",
+      "extended_cost": "256.68"
+    }
+  ],
+  "net_total": "558.76",
+  "tax_amount": "106.17",
+  "gross_total": "664.93",
+  "total_cost": "376.28",
+  "margin_percent": "32.66",
+  "flags": [
+    {
+      "code": "NET_BELOW_FLOOR",
+      "value": "558.76",
+      "threshold": "600.00"
+    },
+    {
+      "code": "MARGIN_BELOW_FLOOR",
+      "value": "32.66",
+      "threshold": "40.00"
+    }
+  ]
+}

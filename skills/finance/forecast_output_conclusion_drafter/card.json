@@ -1,0 +1,33 @@
+{
+    "name": "Forecast Output Conclusion Drafter",
+    "description": "Compose referenced, caveated conclusions from one forecast run, scaffold them for the caller's agent, or check that agent's draft against the supplied data.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "file-check",
+    "color": "#7c3aed",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {
+                "key": "status",
+                "label": "Status"
+            },
+            {
+                "key": "review_status",
+                "label": "Review status"
+            },
+            {
+                "key": "scope",
+                "label": "Scope"
+            },
+            {
+                "key": "warnings",
+                "label": "Warnings"
+            }
+        ]
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "DUPLICATE_IDENTIFIER",
+    "detail": {
+      "reason": "duplicate_value",
+      "path": "configuration[1].sku"
+    }
+  }
+}

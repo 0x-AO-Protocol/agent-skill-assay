@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "control_slots": [
+    {"position_ref": "PX-2", "materiality": "material", "exposure_summary": "market exposure of 2100000.00 EUR", "required": true},
+    {"position_ref": "PX-1", "materiality": "material", "exposure_summary": "credit exposure of 800000.00 EUR", "required": true},
+    {"position_ref": "PX-3", "materiality": "non_material", "exposure_summary": "operational exposure of 15000.50 USD", "required": false}
+  ],
+  "allowed_control_types": ["limit", "hedge", "policy", "monitoring", "referral"],
+  "advice_topics_with_referral_path": [],
+  "caps": {"proposed_control": 1000},
+  "escalations": [],
+  "report_headings": [
+    "Summary",
+    "Material exposures and controls",
+    "Non-material exposures",
+    "Sponsor requests and escalations",
+    "Assumptions and model",
+    "Data handling",
+    "Approval"
+  ]
+}

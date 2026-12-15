@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "review_status": "awaiting_practitioner_review",
+  "scope": "business",
+  "draft_source": "template",
+  "summary": "",
+  "conclusions": [
+    {
+      "conclusion_id": "c1",
+      "statement": "From FY1 to FY3, revenue is projected to move from 10.0 to 12.1 million currency units [out_rev_fy1] [out_rev_fy3], a change of 2.1 million currency units (21.0 percent). Intermediate results: [out_rev_fy2].",
+      "cited_outputs": [
+        "out_rev_fy1",
+        "out_rev_fy2",
+        "out_rev_fy3"
+      ],
+      "cited_assumptions": [],
+      "key_dependency_flag": false,
+      "sensitivity_note": "None of the cited results has a supplied sensitivity link."
+    }
+  ],
+  "warnings": [
+    "Results without range bounds: [out_rev_fy1], [out_rev_fy2], [out_rev_fy3].",
+    "Premise [asm_churn] is not linked to any result and is not cited."
+  ]
+}

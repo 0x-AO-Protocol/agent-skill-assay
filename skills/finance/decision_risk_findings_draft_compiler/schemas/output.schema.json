@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Decision risk findings draft output",
+  "description": "A completed scaffold, a completed compile draft awaiting practitioner review, or an error envelope whose detail never repeats input text.",
+  "oneOf": [
+    {"$ref": "#/$defs/scaffold"},
+    {"$ref": "#/$defs/compile"},
+    {"$ref": "#/$defs/error"}
+  ],
+  "$defs": {
+    "texts": {"type": "array", "items": {"type": "string"}},
+    "category": {
+      "enum": ["policy_and_incentive_dependence", "technology_and_performance", "input_and_commodity_prices", "permitting_and_environmental_compliance", "offtake_and_demand", "transition_and_stranded_assets"]
+    },
+    "scaffold": {
+      "type": "object",
+      "required": ["status", "document_status", "review_state", "decision_title", "decision_kind", "item_table", "declared_risk_domains", "declared_jurisdictions", "coverage_required", "coverage_categories", "impact_methods", "likelihood_bands", "recommendations_permitted", "required_caveats", "caps"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "completed"},
+        "document_status": {"const": "draft"},
+        "review_state": {"const": "awaiting_practitioner_review"},
+        "decision_title": {"type": "string"},
+        "decision_kind": {"enum": ["investment", "operational"]},
+        "item_table": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["item_ref", "group", "metric", "value", "unit", "period", "source_ref", "numeric", "currency_coded"],
+            "additionalProperties": false,
+            "properties": {
+              "item_ref": {"type": "string", "pattern": "^[BF][1-9][0-9]{0,2}$"},
+              "group": {"enum": ["business", "financial"]},
+              "metric": {"type": "string"},
+              "value": {"type": "string"},
+              "unit": {"type": "string"},
+              "period": {"type": ["string", "null"]},
+              "source_ref": {"type": "string"},
+              "numeric": {"type": "boolean"},
+              "currency_coded": {"type": "boolean"}
+            }
+          }
+        },
+        "declared_risk_domains": {"$ref": "#/$defs/texts"},
+        "declared_jurisdictions": {"$ref": "#/$defs/texts"},
+        "coverage_required": {"type": "boolean"},
+        "coverage_categories": {"type": "array", "items": {"$ref": "#/$defs/category"}},
+        "impact_methods": {"const": ["as_stated", "share_of", "difference"]},
+        "likelihood_bands": {"const": ["low", "medium", "high"]},
+        "recommendations_permitted": {"type": "boolean"},
+        "required_caveats": {"const": {"document_status": "draft", "review_state": "awaiting_practitioner_review"}},
+        "caps": {
+          "type": "object",
+          "required": ["findings", "description", "mitigants", "mitigant", "assumptions_per_finding", "assumption", "cited_item_refs", "recommendations", "recommendation"],
+          "additionalProperties": false,
+          "properties": {
+            "findings": {"const": 100},
+            "description": {"const": 2000},
+            "mitigants": {"const": 20},
+            "mitigant": {"const": 500},
+            "assumptions_per_finding": {"const": 5},
+            "assumption": {"const": 1000},
+            "cited_item_refs": {"const": 20},
+            "recommendations": {"enum": [0, 50]},
+            "recommendation": {"const": 1000}
+          }
+        }
+      }
+    },
+    "compile": {
+      "type": "object",
+      "required": ["status", "document_status", "review_state", "decision_title", "decision_kind", "conclusion_mode", "findings", "assumptions_log", "data_lineage", "recommendations", "coverage_required", "coverage", "domains_without_findings"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "completed"},
+        "document_status": {"const": "draft"},
+        "review_state": {"const": "awaiting_practitioner_review"},
+        "decision_title": {"type": "string"},
+        "decision_kind": {"enum": ["investment", "operational"]},
+        "conclusion_mode": {"enum": ["recommendations_included", "analysis_only"]},
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["risk_label", "domain", "jurisdiction", "green_category", "description", "likelihood_band", "impact_estimate", "mitigants", "assumption_refs", "lineage_refs", "evidence_item_refs"],
+            "additionalProperties": false,
+            "properties": {
+              "risk_label": {"type": "string"},
+              "domain": {"type": "string"},
+              "jurisdiction": {"type": "string"},
+              "green_category": {"oneOf": [{"$ref": "#/$defs/category"}, {"type": "null"}]},
+              "description": {"type": "string"},
+              "likelihood_band": {"enum": ["low", "medium", "high"]},
+              "impact_estimate": {
+                "type": "object",
+                "required": ["amount", "currency", "method", "basis"],
+                "additionalProperties": false,
+                "properties": {
+                  "amount": {"description": "Two decimals, half up.", "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"},
+                  "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+                  "method": {"enum": ["as_stated", "share_of", "difference"]},
+                  "basis": {"type": "string"}
+                }
+              },
+              "mitigants": {"$ref": "#/$defs/texts"},
+              "assumption_refs": {"type": "array", "items": {"type": "string", "pattern": "^A[1-9][0-9]*$"}},
+              "lineage_refs": {"type": "array", "items": {"type": "string", "pattern": "^L[1-9][0-9]*$"}},
+              "evidence_item_refs": {"type": "array", "items": {"type": "string", "pattern": "^[BF][1-9][0-9]{0,2}$"}}
+            }
+          }
+        },
+        "assumptions_log": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["assumption_ref", "statement", "applies_to"],
+            "additionalProperties": false,
+            "properties": {
+              "assumption_ref": {"type": "string", "pattern": "^A[1-9][0-9]*$"},
+              "statement": {"type": "string"},
+              "applies_to": {"type": "string"}
+            }
+          }
+        },
+        "data_lineage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["lineage_ref", "source_ref", "fields_used"],
+            "additionalProperties": false,
+            "properties": {
+              "lineage_ref": {"type": "string", "pattern": "^L[1-9][0-9]*$"},
+              "source_ref": {"type": "string"},
+              "fields_used": {"$ref": "#/$defs/texts"}
+            }
+          }
+        },
+        "recommendations": {"$ref": "#/$defs/texts"},
+        "coverage_required": {"type": "boolean"},
+        "coverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["category", "status", "finding_labels", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "category": {"$ref": "#/$defs/category"},
+              "status": {"enum": ["finding", "not_applicable"]},
+              "finding_labels": {"$ref": "#/$defs/texts"},
+              "reason": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "domains_without_findings": {"$ref": "#/$defs/texts"}
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["status", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "error"},
+        "error": {
+          "type": "object",
+          "required": ["code", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": ["INVALID_REQUEST", "DUPLICATE_KEY", "UNKNOWN_SOURCE", "DOMAIN_OUT_OF_SCOPE", "JURISDICTION_OUT_OF_SCOPE", "UNKNOWN_ITEM_REF", "IMPACT_NOT_COMPUTABLE", "COVERAGE_INCOMPLETE", "RECOMMENDATIONS_NOT_PERMITTED", "UNSUPPORTED_FIGURE", "INTERNAL_ERROR"]
+            },
+            "detail": {
+              "type": "object",
+              "required": ["reason"],
+              "additionalProperties": false,
+              "properties": {
+                "reason": {"type": "string"},
+                "path": {"type": "string"},
+                "limit": {"type": "integer"},
+                "category": {"$ref": "#/$defs/category"},
+                "exception": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

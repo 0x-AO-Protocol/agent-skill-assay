@@ -1,0 +1,38 @@
+{
+  "practice_criteria": {
+    "allowed_segments": [
+      "growth"
+    ],
+    "allowed_sectors": [
+      "software"
+    ]
+  },
+  "exclusion_rules": [],
+  "candidates": [
+    {
+      "candidate_label": "c_tessera",
+      "kind": "company",
+      "segment": "growth",
+      "sector": "software",
+      "financial_attributes": [
+        {
+          "name": "arr_growth_pct",
+          "value": "38.5"
+        }
+      ]
+    },
+    {
+      "candidate_label": "c_orrin",
+      "kind": "company",
+      "segment": "buyout",
+      "sector": "software",
+      "financial_attributes": [
+        {
+          "name": "arr_growth_pct",
+          "value": "12.0"
+        }
+      ]
+    }
+  ],
+  "shortlist_size": 3
+}

@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "report": {
+    "title": "Risk position report: ENG-204, 2027-01, for the risk committee",
+    "confidentiality_label": "confidential",
+    "sections": [
+      {"heading": "Summary", "body": "Reporting period 2027-01. Positions: 3 (material: 2, non-material: 1). Exposure by currency: EUR 2900000.00; USD 15000.50. Material exposure by currency: EUR 2900000.00. Risk model: var-engine 3.2.0."},
+      {"heading": "Material exposures and controls", "body": "PX-2: market exposure of 2100000.00 EUR. Existing controls: none recorded. Proposed limit: Cap the desk's market exposure at 1800000 EUR until the next committee.\n\nPX-1: credit exposure of 800000.00 EUR. Existing controls: none recorded. Proposed monitoring: Weekly review of the counterparty's rating and collateral."},
+      {"heading": "Non-material exposures", "body": "PX-3: operational exposure of 15000.50 USD. Control: monitoring."},
+      {"heading": "Sponsor requests and escalations", "body": "Sponsor requests received: 1. Applied: 0. Escalated: PX-1."},
+      {"heading": "Assumptions and model", "body": "Risk model: var-engine 3.2.0. Assumptions recorded: 3; see the assumptions log."},
+      {"heading": "Data handling", "body": "Confidentiality: confidential. Retention: 365 days, until 2028-01-31. Position notes in report: yes; in slides: no."},
+      {"heading": "Approval", "body": "Delivery requires recorded approval by the role chief_risk_officer."}
+    ]
+  },
+  "presentation": {
+    "slides": [
+      {"title": "Overview", "bullets": ["Reporting period 2027-01.", "Positions: 3 (material: 2, non-material: 1).", "Exposure by currency: EUR 2900000.00; USD 15000.50.", "Risk model: var-engine 3.2.0."]},
+      {"title": "PX-2: market exposure", "bullets": ["Amount: 2100000.00 EUR.", "Proposed limit: Cap the desk's market exposure at 1800000 EUR until the next committee."]},
+      {"title": "PX-1: credit exposure", "bullets": ["Amount: 800000.00 EUR.", "Proposed monitoring: Weekly review of the counterparty's rating and collateral.", "A sponsor request of type soften concerns a material exposure; the exposure is reported unchanged."]},
+      {"title": "Escalations", "bullets": ["PX-1: A sponsor request of type soften concerns a material exposure; the exposure is reported unchanged."]},
+      {"title": "Data handling and approval", "bullets": ["Confidentiality: confidential.", "Retention: 365 days, until 2028-01-31.", "Position notes in report: yes; in slides: no.", "Delivery requires recorded approval by the role chief_risk_officer."]}
+    ]
+  },
+  "exposure_controls": [
+    {"position_ref": "PX-2", "materiality": "material", "exposure_summary": "market exposure of 2100000.00 EUR", "control_type": "limit", "proposed_control": "Cap the desk's market exposure at 1800000 EUR until the next committee.", "source": "caller"},
+    {"position_ref": "PX-1", "materiality": "material", "exposure_summary": "credit exposure of 800000.00 EUR", "control_type": "monitoring", "proposed_control": "Weekly review of the counterparty's rating and collateral.", "source": "caller"},
+    {"position_ref": "PX-3", "materiality": "non_material", "exposure_summary": "operational exposure of 15000.50 USD", "control_type": "monitoring", "proposed_control": "Continue routine monitoring at the reporting cadence; no new control is proposed.", "source": "template"}
+  ],
+  "model_reference": {"name": "var-engine", "version": "3.2.0"},
+  "assumptions_log": [
+    {"statement": "Exposure values are reported as supplied, per currency; no currency is converted.", "basis": "Skill rule"},
+    {"statement": "Materiality is taken from each position record as supplied.", "basis": "Skill rule"},
+    {"statement": "The risk model reference is reported as supplied; model results are not recomputed.", "basis": "Skill rule"}
+  ],
+  "escalations": [
+    {"position_ref": "PX-1", "trigger": "sponsor_request_on_material", "request_type": "soften", "detail": "A sponsor request of type soften concerns a material exposure; the exposure is reported unchanged."}
+  ],
+  "referrals": [],
+  "data_handling": {"confidentiality_level": "confidential", "retention_days": 365, "retain_until": "2028-01-31", "notes_in_report": true, "notes_in_slides": false},
+  "package_digest": "c2066d1ac26dd41d6ae55da4254f5b2b7b1e24723a4846523540f31a50a7d833",
+  "routing": {"status": "approved_for_delivery", "approver_role": "chief_risk_officer", "delivery_permitted": true, "approval_ref": "CRO-2027-014"}
+}

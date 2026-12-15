@@ -1,0 +1,38 @@
+{
+  "action": "draft",
+  "model_run": {
+    "run_label": "firm_plan_base",
+    "scope": "business",
+    "horizon": "three fiscal years"
+  },
+  "outputs": [
+    {
+      "output_id": "out_rev_fy1",
+      "metric": "revenue",
+      "value": "10.0",
+      "unit": "million currency units",
+      "period": "FY1"
+    },
+    {
+      "output_id": "out_rev_fy2",
+      "metric": "revenue",
+      "value": "11.0",
+      "unit": "million currency units",
+      "period": "FY2"
+    },
+    {
+      "output_id": "out_rev_fy3",
+      "metric": "revenue",
+      "value": "12.1",
+      "unit": "million currency units",
+      "period": "FY3"
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "asm_churn",
+      "statement": "Churn stays at the trailing average.",
+      "is_key": false
+    }
+  ]
+}

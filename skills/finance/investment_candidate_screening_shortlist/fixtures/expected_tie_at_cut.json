@@ -1,0 +1,11 @@
+{
+  "status": "error",
+  "error": {
+    "code": "TIE_AT_CUTOFF",
+    "detail": {
+      "reason": "tie_at_cutoff",
+      "field": "shortlist_size",
+      "candidate_index": 2
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "approval_status": "awaiting_practitioner_approval",
+  "inspection_scope": "records_only",
+  "shortlist": [
+    {
+      "candidate_label": "c_tessera",
+      "kind": "company",
+      "segment": "growth",
+      "sector": "software",
+      "rank": 1,
+      "ranking_reason": "Rank 1 of 1 eligible candidate(s). Inside the practice focus (segment growth; sector software); no exclusion rules were configured. Only eligible candidate; no ordering was needed.",
+      "ranking_values": [],
+      "deciding_comparison": null,
+      "tied_with": [],
+      "condition_values": []
+    }
+  ],
+  "not_shortlisted": [],
+  "excluded": [
+    {
+      "candidate_label": "c_orrin",
+      "failed_attribute": "segment",
+      "failed_condition": "not_in_list",
+      "rule_id": "practice_focus",
+      "screen": "practice_focus",
+      "observed_value": "buyout"
+    }
+  ],
+  "summary": "2 candidate record(s) screened: 1 set aside by the practice focus, 0 by exclusion rules (0 of them on condition attributes); 1 eligible, ordering not needed; 1 shortlisted and awaiting practitioner approval. Only the supplied records were used; no physical inspection was performed or inferred."
+}

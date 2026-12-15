@@ -1,0 +1,35 @@
+{
+  "action": "compile",
+  "decision": {"kind": "investment", "title": "Stake in a wind repowering project", "summary": "Acquire a 30 percent stake in a project that replaces older turbines at an existing site."},
+  "business_data": [
+    {"metric": "expected_capacity_factor", "value": "0.34", "unit": "ratio", "period": "2028", "source_ref": "tech_due_diligence"}
+  ],
+  "financial_data": [
+    {"metric": "projected_ebitda", "value": "12000000", "unit": "EUR", "period": "2028", "source_ref": "sponsor_plan"},
+    {"metric": "capex_budget", "value": "85000000", "unit": "EUR", "period": "2027", "source_ref": "sponsor_plan"}
+  ],
+  "declared_risk_domains": ["clean_technology", "regulatory", "market"],
+  "declared_jurisdictions": ["DE"],
+  "engagement_scope": {"recommendations_permitted": false, "scope_reference": "EL-2027-031"},
+  "data_sources": [
+    {"source_ref": "tech_due_diligence", "description": "Independent engineer's report, second version."},
+    {"source_ref": "sponsor_plan", "description": "Sponsor's financial projections received with the offer."}
+  ],
+  "findings": [
+    {"risk_label": "output_shortfall", "domain": "clean_technology", "jurisdiction": "DE", "green_category": "technology_and_performance",
+     "description": "New turbines may run below the expected capacity factor in the early years.", "likelihood_band": "medium",
+     "impact": {"method": "share_of", "item_ref": "F1", "fraction": "0.1"},
+     "mitigants": ["Seek an availability warranty from the turbine supplier."],
+     "assumptions": ["A ten percent output shortfall cuts EBITDA by the same share."], "cited_item_refs": ["B1"]},
+    {"risk_label": "tariff_change", "domain": "regulatory", "jurisdiction": "DE", "green_category": "policy_and_incentive_dependence",
+     "description": "A change to the support scheme could lower revenue per unit sold.", "likelihood_band": "low",
+     "impact": {"method": "share_of", "item_ref": "F1", "fraction": "0.2"},
+     "mitigants": [], "assumptions": ["Support payments make up a fifth of EBITDA."]}
+  ],
+  "coverage_exclusions": [
+    {"category": "input_and_commodity_prices", "reason": "Wind output needs no fuel; turbine prices are fixed by contract."},
+    {"category": "permitting_and_environmental_compliance", "reason": "The site keeps its permit; repowering approval predates the offer."},
+    {"category": "offtake_and_demand", "reason": "Output is sold at a fixed price for the first ten years."},
+    {"category": "transition_and_stranded_assets", "reason": "Old turbines are decommissioned under the budgeted plan."}
+  ]
+}

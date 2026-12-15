@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "VALUE_OUT_OF_RANGE",
+    "detail": {
+      "reason": "magnitude_bound",
+      "path": "configuration[0]"
+    }
+  }
+}

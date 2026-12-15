@@ -1,0 +1,39 @@
+{
+  "action": "build_cost_sheet",
+  "request_date": "2026-12-05",
+  "jurisdiction_code": "XC",
+  "configuration": [
+    {
+      "sku": "SVC-HOUR",
+      "quantity": "3"
+    }
+  ],
+  "price_lists": [
+    {
+      "version_label": "2026.2",
+      "effective_from": "2026-07-01",
+      "currency": "USD",
+      "lines": [
+        {
+          "line_id": "L-201",
+          "sku": "SVC-HOUR",
+          "unit_price": "99.50",
+          "unit_cost": "62.00"
+        }
+      ]
+    }
+  ],
+  "jurisdiction_rules": [
+    {
+      "jurisdiction_code": "XA",
+      "currency": "USD",
+      "exchange_factor": "1",
+      "tax_percent": "8.25",
+      "tax_mode": "exclusive"
+    }
+  ],
+  "thresholds": {
+    "minimum_net_amount": "100.00",
+    "minimum_margin_percent": "20"
+  }
+}
