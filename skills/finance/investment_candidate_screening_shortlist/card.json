@@ -1,0 +1,33 @@
+{
+    "name": "Investment Candidate Screening Shortlist",
+    "description": "Screen candidate company and asset records against a practice's rules and order the eligible ones into a shortlist for approval, from recorded attributes only.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "list-filter",
+    "color": "#0f766e",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {
+                "key": "status",
+                "label": "Status"
+            },
+            {
+                "key": "approval_status",
+                "label": "Approval status"
+            },
+            {
+                "key": "inspection_scope",
+                "label": "Inspection scope"
+            },
+            {
+                "key": "summary",
+                "label": "Summary"
+            }
+        ]
+    }
+}

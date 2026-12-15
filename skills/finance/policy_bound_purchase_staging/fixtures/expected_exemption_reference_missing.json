@@ -1,0 +1,32 @@
+{
+  "status": "error",
+  "error": {
+    "code": "EXEMPTION_REFERENCE_MISSING",
+    "detail": {
+      "reason": "exemption_reference_missing",
+      "field": "registration.exemption_reference",
+      "checks": [
+        {
+          "name": "currency_match",
+          "passed": true
+        },
+        {
+          "name": "registration_in_force",
+          "passed": false
+        },
+        {
+          "name": "instrument_on_list",
+          "passed": true
+        },
+        {
+          "name": "order_value_cap",
+          "passed": true
+        },
+        {
+          "name": "position_cap",
+          "passed": true
+        }
+      ]
+    }
+  }
+}

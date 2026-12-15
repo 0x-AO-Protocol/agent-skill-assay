@@ -1,0 +1,11 @@
+{
+  "status": "error",
+  "error": {
+    "code": "DRAFT_KEY_FLAG_MISSING",
+    "detail": {
+      "reason": "key_flag_missing",
+      "field": "draft.conclusions[0].key_dependency_flag",
+      "conclusion_index": 0
+    }
+  }
+}

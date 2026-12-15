@@ -1,0 +1,119 @@
+name: finance/policy_bound_purchase_staging
+version: 0.1.0
+description: >-
+  Stages one proposed purchase against a written investment policy and the
+  registration state supplied with the call, and never places it. The order
+  value (quantity times unit price) and the resulting position are computed
+  exactly in decimal arithmetic; five checks then run in a fixed order
+  (currency, registration, permitted instrument, order cap, position cap, with
+  inclusive caps). All five outcomes are reported in a completed result and in
+  a screening error, and none in a request-form or sign-off error. When every
+  check passes the skill returns the order record and its SHA-256, and holds
+  the record until a complete granted sign-off names exactly that digest
+  (any other granted sign-off is an error); placement_performed is always false. Figures are checked for form and consistency, not for truth.
+  execute() makes no model call and uses no network, clock, file or
+  environment; errors come from a closed registry with fixed reasons and
+  never repeat an input value.
+short_description: "Stage one proposed purchase against a written policy and its registration state, hold the record for sign-off and never place it."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: "16974113d8b496d6fd292ae1c18f1b924fca74f3852057c8cdb082e3e5402ea8"
+  authored_on: "2026-11-02"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids:
+    - 4.A.4.c.3.e.6
+category: finance
+parameters:
+  type: object
+  properties:
+    order:
+      type: object
+      description: >-
+        Required. The proposed purchase: instrument_id, quantity,
+        unit_price, currency and account_reference. quantity and unit_price
+        are decimal strings above zero: an integer part of 1 to 12 ASCII
+        digits with no leading zero (an integer part of 0 is allowed, as in
+        0.5), then optionally a point and 1 to 6 decimals for quantity or 1 to
+        8 for unit_price, and nothing else.
+    policy:
+      type: object
+      description: >-
+        Required. The written policy in its own currency: a reference, both
+        caps as decimal strings above zero, and the permitted_instruments list
+        (1 to 500 ids, no repeats).
+    registration:
+      type: object
+      description: >-
+        Required. status is registered, exempt or unregistered; an
+        exemption_reference may be given only with exempt.
+    current_position_value:
+      type: string
+      description: >-
+        Optional. The value already held in the instrument, as a decimal
+        string in the policy currency; zero when absent.
+    approval:
+      type: object
+      description: >-
+        Optional. A recorded sign-off: granted (boolean); when it is true,
+        approver_reference and record_sha256, the digest the held record was
+        returned with.
+  required:
+    - order
+    - policy
+    - registration
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: >-
+      completed for a staged record; error for a contract violation (a code
+      from the error registry) or an internal fault (INTERNAL_ERROR), with
+      error.code and error.detail.
+  staging_status:
+    type: string
+    description: >-
+      held_pending_approval when the call carries no granted sign-off, or
+      approved_for_placement when a complete granted sign-off names exactly
+      this record's digest; any other granted sign-off is an error.
+  order_record:
+    type: object
+    description: >-
+      The staged record: the order fields as given, order_value,
+      resulting_position_value, policy_reference, registration_status and,
+      only when exempt, exemption_reference. The policy's caps and permitted
+      list are not in it.
+  record_sha256:
+    type: string
+    description: SHA-256 of the canonical JSON of order_record; the digest a sign-off must name.
+  checks:
+    type: array
+    description: The five checks in their fixed order, each with its name and passed.
+  placement_performed:
+    type: boolean
+    description: Always false; the skill never places or sends an order.
+  approver_reference:
+    type: string
+    description: Present only when the record is approved for placement; the reference of that sign-off.
+constitution: |
+  1. Read only the request; make no model call and use no network, clock, file or environment.
+  2. Never place or send an order; placement_performed is always false.
+  3. Hold every order record until a complete granted sign-off names exactly the digest of that record; any other granted sign-off is an error.
+  4. Return a structured error from the closed registry, with no order record, when the request is invalid or any check fails; never raise.
+  5. Compute the order value and the resulting position exactly, in one private decimal context, and treat every cap as inclusive.
+presentation:
+  icon: clipboard-check
+  color: "#1d4ed8"

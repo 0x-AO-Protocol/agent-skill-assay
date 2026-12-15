@@ -1,0 +1,64 @@
+{
+  "action": "build_cost_sheet",
+  "request_date": "2026-03-15",
+  "jurisdiction_code": "XA",
+  "configuration": [
+    {
+      "sku": "SVC-TRIAL",
+      "quantity": "2"
+    }
+  ],
+  "price_lists": [
+    {
+      "version_label": "2026.1",
+      "effective_from": "2026-01-01",
+      "currency": "USD",
+      "lines": [
+        {
+          "line_id": "L-100",
+          "sku": "SVC-SETUP",
+          "unit_price": "250.00",
+          "unit_cost": "120.00"
+        },
+        {
+          "line_id": "L-104",
+          "sku": "SVC-TRIAL",
+          "unit_price": "0",
+          "unit_cost": "15.00"
+        }
+      ]
+    },
+    {
+      "version_label": "2026.2",
+      "effective_from": "2026-07-01",
+      "currency": "USD",
+      "lines": [
+        {
+          "line_id": "L-200",
+          "sku": "SVC-SETUP",
+          "unit_price": "275.00",
+          "unit_cost": "130.00"
+        },
+        {
+          "line_id": "L-204",
+          "sku": "SVC-TRIAL",
+          "unit_price": "0",
+          "unit_cost": "16.00"
+        }
+      ]
+    }
+  ],
+  "jurisdiction_rules": [
+    {
+      "jurisdiction_code": "XA",
+      "currency": "USD",
+      "exchange_factor": "1",
+      "tax_percent": "8.25",
+      "tax_mode": "exclusive"
+    }
+  ],
+  "thresholds": {
+    "minimum_net_amount": "0",
+    "minimum_margin_percent": "10"
+  }
+}

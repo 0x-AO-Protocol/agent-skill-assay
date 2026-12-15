@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "price_list_version": "2026.1",
+  "price_list_effective_from": "2026-01-01",
+  "currency": "USD",
+  "tax_mode": "exclusive",
+  "components": [
+    {
+      "line_id": "L-104",
+      "sku": "SVC-TRIAL",
+      "quantity": "2",
+      "unit_price": "0.0000",
+      "extended_price": "0.00",
+      "extended_cost": "30.00"
+    }
+  ],
+  "net_total": "0.00",
+  "tax_amount": "0.00",
+  "gross_total": "0.00",
+  "total_cost": "30.00",
+  "margin_percent": null,
+  "flags": [
+    {
+      "code": "MARGIN_NOT_COMPUTABLE",
+      "value": null,
+      "threshold": "10.00"
+    }
+  ]
+}

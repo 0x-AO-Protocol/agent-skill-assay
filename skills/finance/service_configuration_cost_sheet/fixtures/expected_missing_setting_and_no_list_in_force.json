@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "JURISDICTION_NOT_CONFIGURED",
+    "detail": {
+      "reason": "no_setting",
+      "path": "jurisdiction_code"
+    }
+  }
+}

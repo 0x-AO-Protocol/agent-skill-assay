@@ -1,0 +1,40 @@
+{
+  "status": "completed",
+  "staging_status": "held_pending_approval",
+  "order_record": {
+    "account_reference": "ACC-512",
+    "currency": "EUR",
+    "exemption_reference": "EXM-2026-04",
+    "instrument_id": "EQ-7731",
+    "order_value": "25000.00",
+    "policy_reference": "POL-90",
+    "quantity": "400",
+    "registration_status": "exempt",
+    "resulting_position_value": "25000.00",
+    "unit_price": "62.50"
+  },
+  "record_sha256": "7940ca8e6c2e882f14872f70257ec7a2176a760297a8c52452cf8f0ed8904c3b",
+  "checks": [
+    {
+      "name": "currency_match",
+      "passed": true
+    },
+    {
+      "name": "registration_in_force",
+      "passed": true
+    },
+    {
+      "name": "instrument_on_list",
+      "passed": true
+    },
+    {
+      "name": "order_value_cap",
+      "passed": true
+    },
+    {
+      "name": "position_cap",
+      "passed": true
+    }
+  ],
+  "placement_performed": false
+}

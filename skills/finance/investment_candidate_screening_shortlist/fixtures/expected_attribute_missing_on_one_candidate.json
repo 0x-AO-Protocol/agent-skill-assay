@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "error": {
+    "code": "ATTRIBUTE_MISSING",
+    "detail": {
+      "reason": "attribute_missing",
+      "field": "exclusion_rules[0].attribute",
+      "candidate_index": 4,
+      "rule_index": 0
+    }
+  }
+}

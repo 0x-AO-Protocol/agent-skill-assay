@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "error": {
+    "code": "RULE_TYPE_MISMATCH",
+    "detail": {
+      "reason": "threshold_on_text",
+      "field": "exclusion_rules[1].attribute",
+      "candidate_index": 0,
+      "rule_index": 1
+    }
+  }
+}

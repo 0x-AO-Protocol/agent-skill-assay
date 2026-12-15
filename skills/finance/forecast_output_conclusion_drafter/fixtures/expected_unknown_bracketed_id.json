@@ -1,0 +1,11 @@
+{
+  "status": "error",
+  "error": {
+    "code": "DRAFT_UNKNOWN_REFERENCE",
+    "detail": {
+      "reason": "unknown_id",
+      "field": "draft.conclusions[0].statement",
+      "conclusion_index": 0
+    }
+  }
+}

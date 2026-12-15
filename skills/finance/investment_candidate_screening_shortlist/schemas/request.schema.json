@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "finance/investment_candidate_screening_shortlist request",
+  "description": "The practice's focus and exclusion rules, a batch of candidate company or asset records, the ranking priorities and the shortlist size. Documentation only: the skill checks every rule in code. A violation of the request form returns INVALID_REQUEST with a reason and the field path; a request that is not an object, or an unknown key at its top level, has no field path. Rules checked later return their own codes, listed in the bundle's instructions.md. The first of them is DUPLICATE_IDENTIFIER, for the repeats that check 2 of instructions.md lists.",
+  "type": "object",
+  "required": ["practice_criteria", "exclusion_rules", "candidates", "shortlist_size"],
+  "additionalProperties": false,
+  "properties": {
+    "practice_criteria": {
+      "type": "object",
+      "description": "The practice focus. Segments and sectors match exactly and case-sensitively.",
+      "required": ["allowed_segments", "allowed_sectors"],
+      "additionalProperties": false,
+      "properties": {
+        "allowed_segments": {"type": "array", "minItems": 1, "maxItems": 100, "items": {"$ref": "#/$defs/short_text"}},
+        "allowed_sectors": {"type": "array", "minItems": 1, "maxItems": 100, "items": {"$ref": "#/$defs/short_text"}},
+        "condition_attributes": {
+          "type": "array",
+          "description": "The attributes that record an asset's condition. A rule on one of them is a condition rule. condition_values holds every one an asset carries; the asset's reason shows at most five of those, a text over 40 characters only as (text on record), or says that its condition was not assessed.",
+          "maxItems": 20,
+          "items": {"$ref": "#/$defs/attribute_name"}
+        }
+      }
+    },
+    "exclusion_rules": {
+      "type": "array",
+      "description": "Applied in order after the practice focus; the first rule that fires sets the candidate aside.",
+      "maxItems": 50,
+      "items": {"$ref": "#/$defs/rule"}
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {"$ref": "#/$defs/candidate"}
+    },
+    "ranking_priorities": {
+      "type": "array",
+      "description": "Needed when two or more candidates are eligible. Each names a financial attribute of every eligible candidate and a direction.",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["attribute", "direction"],
+        "additionalProperties": false,
+        "properties": {
+          "attribute": {"$ref": "#/$defs/attribute_name"},
+          "direction": {"enum": ["higher_first", "lower_first"]}
+        }
+      }
+    },
+    "shortlist_size": {"type": "integer", "description": "A JSON integer written without a fraction or an exponent, from 1 to 50.", "minimum": 1, "maximum": 50}
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "description": "No control character (U+0000 to U+001F and U+007F to U+009F, so no line feed and no carriage return) and no lone surrogate. Other characters, such as the no-break space and the line and paragraph separators U+2028 and U+2029, are ordinary content. Length counts code points.",
+      "not": {"pattern": "[\\u0000-\\u001f\\u007f-\\u009f\\ud800-\\udfff]"}
+    },
+    "short_text": {"allOf": [{"$ref": "#/$defs/text"}], "minLength": 1, "maxLength": 64},
+    "attribute_name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+    "decimal": {
+      "type": "string",
+      "description": "ASCII digits only: an optional minus sign, an integer part of 1 to 15 digits with no leading zero (an integer part of 0 is allowed, as in 0.5), then optionally a point and 1 to 6 decimals; no exponent, separator or space, and nothing else.",
+      "pattern": "^-?(0|[1-9][0-9]{0,14})(\\.[0-9]{1,6})?$"
+    },
+    "rule": {
+      "type": "object",
+      "required": ["rule_id", "attribute", "condition"],
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {"type": "string", "pattern": "^[a-z0-9_]{1,40}$"},
+        "attribute": {
+          "description": "segment, sector, kind, or the name of a descriptive (text) or financial (number) attribute.",
+          "allOf": [{"$ref": "#/$defs/attribute_name"}, {"not": {"const": "candidate_label"}}]
+        },
+        "condition": {"enum": ["in_list", "not_in_list", "below_threshold", "above_threshold"]},
+        "values": {"type": "array", "minItems": 1, "maxItems": 100, "items": {"$ref": "#/$defs/text"}},
+        "threshold": {"$ref": "#/$defs/decimal"}
+      },
+      "if": {"properties": {"condition": {"enum": ["in_list", "not_in_list"]}}},
+      "then": {"required": ["values"], "not": {"required": ["threshold"]}},
+      "else": {"required": ["threshold"], "not": {"required": ["values"]}}
+    },
+    "own_attribute_name": {
+      "allOf": [
+        {"$ref": "#/$defs/attribute_name"},
+        {"not": {"enum": ["segment", "sector", "kind", "candidate_label"]}}
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "required": ["candidate_label", "kind", "segment", "sector", "financial_attributes"],
+      "additionalProperties": false,
+      "properties": {
+        "candidate_label": {"type": "string", "pattern": "^[a-z0-9_]{1,64}$"},
+        "kind": {"enum": ["company", "asset"]},
+        "segment": {"$ref": "#/$defs/short_text"},
+        "sector": {"$ref": "#/$defs/short_text"},
+        "descriptive_attributes": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "required": ["name", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"$ref": "#/$defs/own_attribute_name"},
+              "value": {"allOf": [{"$ref": "#/$defs/text"}], "maxLength": 256}
+            }
+          }
+        },
+        "financial_attributes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "required": ["name", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"$ref": "#/$defs/own_attribute_name"},
+              "value": {"$ref": "#/$defs/decimal"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

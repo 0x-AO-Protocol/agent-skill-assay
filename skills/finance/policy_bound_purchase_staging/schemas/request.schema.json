@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "finance/policy_bound_purchase_staging request",
+  "description": "One proposed purchase, the written policy it must meet, the registration state and an optional sign-off. Documentation only: the skill checks every rule in code. A violation of the request form returns INVALID_REQUEST with a reason and the field path; a request that is not an object, or an unknown key at its top level, has no field path. Rules checked later, in the screening and the sign-off, return their own codes, listed in the bundle's instructions.md.",
+  "type": "object",
+  "required": ["order", "policy", "registration"],
+  "additionalProperties": false,
+  "properties": {
+    "order": {
+      "type": "object",
+      "description": "The proposed purchase.",
+      "required": ["instrument_id", "quantity", "unit_price", "currency", "account_reference"],
+      "additionalProperties": false,
+      "properties": {
+        "instrument_id": {"type": "string", "pattern": "^[A-Z0-9.-]{1,32}$"},
+        "quantity": {
+          "type": "string",
+          "description": "Greater than zero. An integer part of 1 to 12 ASCII digits with no leading zero (an integer part of 0 is allowed, as in 0.5), then optionally a point and 1 to 6 decimals, and nothing else.",
+          "pattern": "^(?!0(\\.0+)?$)(0|[1-9][0-9]{0,11})(\\.[0-9]{1,6})?$"
+        },
+        "unit_price": {
+          "type": "string",
+          "description": "Greater than zero. An integer part of 1 to 12 ASCII digits with no leading zero (an integer part of 0 is allowed, as in 0.5), then optionally a point and 1 to 8 decimals, and nothing else.",
+          "pattern": "^(?!0(\\.0+)?$)(0|[1-9][0-9]{0,11})(\\.[0-9]{1,8})?$"
+        },
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "account_reference": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "description": "The written policy figures, in the policy currency.",
+      "required": ["policy_reference", "currency", "max_order_value", "max_position_value", "permitted_instruments"],
+      "additionalProperties": false,
+      "properties": {
+        "policy_reference": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "max_order_value": {
+          "type": "string",
+          "description": "Greater than zero. An order value equal to the cap passes.",
+          "pattern": "^(?!0(\\.0+)?$)(0|[1-9][0-9]{0,17})(\\.[0-9]{1,8})?$"
+        },
+        "max_position_value": {
+          "type": "string",
+          "description": "Greater than zero. A resulting position equal to the cap passes.",
+          "pattern": "^(?!0(\\.0+)?$)(0|[1-9][0-9]{0,17})(\\.[0-9]{1,8})?$"
+        },
+        "permitted_instruments": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 500,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[A-Z0-9.-]{1,32}$"}
+        }
+      }
+    },
+    "registration": {
+      "type": "object",
+      "description": "The registration state. An exemption reference is allowed only with the status exempt.",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["registered", "exempt", "unregistered"]},
+        "exemption_reference": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"}
+      }
+    },
+    "current_position_value": {
+      "type": "string",
+      "description": "The value already held in the instrument, in the policy currency; zero when absent.",
+      "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,8})?$"
+    },
+    "approval": {
+      "type": "object",
+      "description": "A recorded sign-off. When granted is true, both other fields are required.",
+      "required": ["granted"],
+      "additionalProperties": false,
+      "properties": {
+        "granted": {"type": "boolean"},
+        "approver_reference": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"},
+        "record_sha256": {
+          "type": "string",
+          "description": "The record_sha256 of the held record that was signed off.",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

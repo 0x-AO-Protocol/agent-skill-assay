@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "EXCHANGE_FACTOR_MISMATCH",
+    "detail": {
+      "reason": "factor_not_one",
+      "path": "jurisdiction_rules[0].exchange_factor"
+    }
+  }
+}

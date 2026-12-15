@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "NO_PRICE_LIST_IN_FORCE",
+    "detail": {
+      "reason": "no_list_in_force",
+      "path": "request_date"
+    }
+  }
+}

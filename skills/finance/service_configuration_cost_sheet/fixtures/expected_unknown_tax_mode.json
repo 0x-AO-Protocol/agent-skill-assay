@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "INVALID_REQUEST",
+    "detail": {
+      "reason": "invalid_value",
+      "path": "jurisdiction_rules[0].tax_mode"
+    }
+  }
+}

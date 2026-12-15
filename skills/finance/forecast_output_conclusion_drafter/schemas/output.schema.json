@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "finance/forecast_output_conclusion_drafter output",
+  "description": "A draft awaiting practitioner review (composed from the templates, or a caller draft that passed the checks), a scaffold of the analysis, or the error envelope.",
+  "oneOf": [
+    {"$ref": "#/$defs/draft"},
+    {"$ref": "#/$defs/scaffold"},
+    {"$ref": "#/$defs/error"}
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,31}$"},
+    "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+    "conclusion_id": {"type": "string", "pattern": "^c[1-9][0-9]*$"},
+    "computed": {"type": "string", "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"},
+    "scope": {"enum": ["business", "industry", "economy"]},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "conclusion": {
+      "type": "object",
+      "required": ["conclusion_id", "statement", "cited_outputs", "cited_assumptions", "key_dependency_flag", "sensitivity_note"],
+      "additionalProperties": false,
+      "properties": {
+        "conclusion_id": {"$ref": "#/$defs/conclusion_id"},
+        "statement": {"type": "string", "minLength": 1, "maxLength": 6000},
+        "cited_outputs": {"allOf": [{"$ref": "#/$defs/ids"}], "minItems": 1},
+        "cited_assumptions": {"$ref": "#/$defs/ids"},
+        "key_dependency_flag": {"type": "boolean"},
+        "sensitivity_note": {"type": "string", "maxLength": 6000}
+      }
+    },
+    "draft": {
+      "type": "object",
+      "required": ["status", "review_status", "scope", "draft_source", "summary", "conclusions", "warnings"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "completed"},
+        "review_status": {"const": "awaiting_practitioner_review"},
+        "scope": {"$ref": "#/$defs/scope"},
+        "draft_source": {"enum": ["template", "caller_draft"]},
+        "summary": {"type": "string", "maxLength": 2000},
+        "conclusions": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"$ref": "#/$defs/conclusion"}},
+        "warnings": {"$ref": "#/$defs/warnings"}
+      }
+    },
+    "fact": {
+      "type": "object",
+      "required": ["output_id", "metric", "period", "value", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "output_id": {"$ref": "#/$defs/id"},
+        "metric": {"type": "string"},
+        "period": {"type": "string"},
+        "value": {"type": "string"},
+        "unit": {"type": "string"},
+        "lower_bound": {"type": "string"},
+        "upper_bound": {"type": "string"},
+        "spans_zero": {"type": "boolean"}
+      },
+      "dependentRequired": {
+        "lower_bound": ["upper_bound", "spans_zero"],
+        "upper_bound": ["lower_bound", "spans_zero"],
+        "spans_zero": ["lower_bound", "upper_bound"]
+      }
+    },
+    "slot": {
+      "type": "object",
+      "required": ["slot_id", "required_outputs", "required_assumptions", "key_dependency_flag", "required_caveat_ids", "facts", "trajectory", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "slot_id": {"$ref": "#/$defs/conclusion_id"},
+        "required_outputs": {"allOf": [{"$ref": "#/$defs/ids"}], "minItems": 1, "maxItems": 12},
+        "required_assumptions": {"$ref": "#/$defs/ids"},
+        "key_dependency_flag": {"type": "boolean"},
+        "required_caveat_ids": {"$ref": "#/$defs/ids"},
+        "facts": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"$ref": "#/$defs/fact"}},
+        "trajectory": {
+          "description": "null for a single result; percent_change is absent when the first value is zero.",
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["first", "last", "change"],
+              "additionalProperties": false,
+              "properties": {
+                "first": {"type": "string"},
+                "last": {"type": "string"},
+                "change": {"$ref": "#/$defs/computed"},
+                "percent_change": {"$ref": "#/$defs/computed"}
+              }
+            }
+          ]
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["assumption_id", "output_id", "effect", "is_key"],
+            "additionalProperties": false,
+            "properties": {
+              "assumption_id": {"$ref": "#/$defs/id"},
+              "output_id": {"$ref": "#/$defs/id"},
+              "effect": {"enum": ["raises", "lowers", "mixed"]},
+              "is_key": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    },
+    "scaffold": {
+      "type": "object",
+      "required": ["status", "review_status", "scope", "slots", "rules", "warnings"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "completed"},
+        "review_status": {"const": "awaiting_practitioner_review"},
+        "scope": {"$ref": "#/$defs/scope"},
+        "slots": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/slot"}},
+        "rules": {
+          "type": "object",
+          "required": ["citation_syntax", "max_conclusions", "statement_max_chars", "note_max_chars", "summary_max_chars"],
+          "additionalProperties": false,
+          "properties": {
+            "citation_syntax": {"const": "[<id>]"},
+            "max_conclusions": {"type": "integer", "minimum": 1, "maximum": 20},
+            "statement_max_chars": {"const": 6000},
+            "note_max_chars": {"const": 6000},
+            "summary_max_chars": {"const": 2000}
+          }
+        },
+        "warnings": {"$ref": "#/$defs/warnings"}
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["status", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "error"},
+        "error": {
+          "type": "object",
+          "required": ["code", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_REQUEST", "DUPLICATE_IDENTIFIER", "UNKNOWN_REFERENCE", "OUTPUT_RANGE_INVALID",
+                "DRAFT_TOO_MANY_CONCLUSIONS", "DRAFT_UNKNOWN_REFERENCE", "DRAFT_CITATION_MISMATCH",
+                "DRAFT_PREMISE_MISSING", "DRAFT_KEY_FLAG_MISSING", "DRAFT_CAVEAT_MISSING",
+                "DRAFT_UNSUPPORTED_FIGURE", "INTERNAL_ERROR"
+              ]
+            },
+            "detail": {
+              "type": "object",
+              "description": "A fixed reason, the field path when one applies and, with codes DRAFT_UNKNOWN_REFERENCE to DRAFT_UNSUPPORTED_FIGURE, the 0-based position of the conclusion when the failure lies in one. An INVALID_REQUEST fault inside a conclusion names it in field only, and a fault in the summary has field draft.summary and no index. For INTERNAL_ERROR, detail gives the reason and the exception class name. It never repeats an input value.",
+              "required": ["reason"],
+              "additionalProperties": false,
+              "properties": {
+                "reason": {"type": "string", "pattern": "^[a-z][a-z_]*$"},
+                "field": {"type": "string"},
+                "conclusion_index": {"type": "integer", "minimum": 0},
+                "exception": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

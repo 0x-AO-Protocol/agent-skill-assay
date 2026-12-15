@@ -1,0 +1,17 @@
+{
+  "action": "assemble",
+  "engagement_reference": "ENG-311",
+  "reporting_period": "2027-02",
+  "audience": "board",
+  "model_reference": {"name": "cpty-scorer", "version": "1.0.4"},
+  "positions": [
+    {"position_ref": "PX-9", "exposure_type": "counterparty", "exposure_value": "450000", "currency": "USD", "materiality": "material", "notes": "Collateral agreement under renegotiation."}
+  ],
+  "sponsor_requests": [],
+  "data_terms": {"confidentiality_level": "restricted", "retention_days": 30},
+  "sign_off": {"approver_role": "risk_partner", "status": "pending"},
+  "referral_paths": [{"topic": "legal", "path": "external_counsel_queue"}],
+  "control_proposals": [
+    {"position_ref": "PX-9", "control_type": "referral", "proposed_control": "Refer the collateral terms to counsel before renewal.", "advice_topic": "legal"}
+  ]
+}

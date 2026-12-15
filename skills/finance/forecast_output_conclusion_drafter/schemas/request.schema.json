@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "finance/forecast_output_conclusion_drafter request",
+  "description": "One forecast run's results, the premises they were computed under, optional sensitivity links and, for check_draft, a draft written by the caller's own agent. Documentation only: the skill checks every rule in code. A violation of the request form returns INVALID_REQUEST with a reason and the field path; a request that is not an object, or an unknown key at its top level, has no field path. Rules checked later return their own codes, listed in the bundle's instructions.md.",
+  "type": "object",
+  "required": ["action", "model_run", "outputs", "assumptions"],
+  "additionalProperties": false,
+  "properties": {
+    "action": {"enum": ["draft", "scaffold", "check_draft"]},
+    "model_run": {
+      "type": "object",
+      "required": ["run_label", "scope", "horizon"],
+      "additionalProperties": false,
+      "properties": {
+        "run_label": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]{1,63}$"},
+        "scope": {"enum": ["business", "industry", "economy"]},
+        "horizon": {"allOf": [{"$ref": "#/$defs/copied_text"}], "minLength": 1, "maxLength": 80},
+        "notes": {
+          "allOf": [{"$ref": "#/$defs/text"}],
+          "maxLength": 1000,
+          "description": "Context for the reader; never used as evidence for a figure."
+        }
+      }
+    },
+    "outputs": {"type": "array", "minItems": 1, "maxItems": 200, "items": {"$ref": "#/$defs/result"}},
+    "assumptions": {"type": "array", "minItems": 1, "maxItems": 50, "items": {"$ref": "#/$defs/premise"}},
+    "sensitivities": {"type": "array", "maxItems": 300, "items": {"$ref": "#/$defs/link"}},
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "include_summary": {"type": "boolean", "description": "Default false."},
+        "max_conclusions": {"type": "integer", "minimum": 1, "maximum": 20, "description": "A JSON integer written without a fraction or an exponent, 1 to 20, default 10."}
+      }
+    },
+    "draft": {"$ref": "#/$defs/draft"}
+  },
+  "if": {"properties": {"action": {"const": "check_draft"}}},
+  "then": {"required": ["draft"]},
+  "else": {"not": {"required": ["draft"]}},
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,31}$"},
+    "decimal": {
+      "type": "string",
+      "description": "ASCII digits only: an optional minus sign, an integer part of 1 to 15 digits with no leading zero (an integer part of 0 is allowed, as in 0.5), then optionally a point and 1 to 6 decimals; no exponent, separator or space, and nothing else.",
+      "pattern": "^-?(0|[1-9][0-9]{0,14})(\\.[0-9]{1,6})?$"
+    },
+    "text": {
+      "type": "string",
+      "description": "No control character (U+0000 to U+001F and U+007F to U+009F, so no line feed and no carriage return) and no lone surrogate. Other characters, such as the no-break space and the line and paragraph separators U+2028 and U+2029, are ordinary content. Length counts code points.",
+      "not": {"pattern": "[\\u0000-\\u001f\\u007f-\\u009f\\ud800-\\udfff]"}
+    },
+    "copied_text": {
+      "description": "A text the templates copy into composed text: besides the text rules, no square bracket and no decimal digit other than 0 to 9.",
+      "allOf": [{"$ref": "#/$defs/text"}, {"not": {"pattern": "[\\[\\]]"}}]
+    },
+    "result": {
+      "type": "object",
+      "required": ["output_id", "metric", "value", "unit", "period"],
+      "additionalProperties": false,
+      "properties": {
+        "output_id": {"$ref": "#/$defs/id"},
+        "metric": {"allOf": [{"$ref": "#/$defs/copied_text"}], "minLength": 1, "maxLength": 120},
+        "value": {"$ref": "#/$defs/decimal"},
+        "unit": {"allOf": [{"$ref": "#/$defs/copied_text"}], "minLength": 1, "maxLength": 40},
+        "period": {"allOf": [{"$ref": "#/$defs/copied_text"}], "minLength": 1, "maxLength": 40},
+        "lower_bound": {"$ref": "#/$defs/decimal"},
+        "upper_bound": {"$ref": "#/$defs/decimal"}
+      }
+    },
+    "premise": {
+      "type": "object",
+      "required": ["assumption_id", "statement", "is_key"],
+      "additionalProperties": false,
+      "properties": {
+        "assumption_id": {"$ref": "#/$defs/id"},
+        "statement": {"allOf": [{"$ref": "#/$defs/text"}], "minLength": 1, "maxLength": 400},
+        "is_key": {"type": "boolean"},
+        "value": {"allOf": [{"$ref": "#/$defs/text"}], "maxLength": 80}
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": ["output_id", "assumption_id", "effect"],
+      "additionalProperties": false,
+      "properties": {
+        "output_id": {"$ref": "#/$defs/id"},
+        "assumption_id": {"$ref": "#/$defs/id"},
+        "effect": {"enum": ["raises", "lowers", "mixed"]},
+        "note": {"allOf": [{"$ref": "#/$defs/copied_text"}], "maxLength": 300}
+      }
+    },
+    "draft": {
+      "type": "object",
+      "required": ["summary", "conclusions"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {"allOf": [{"$ref": "#/$defs/text"}], "maxLength": 2000},
+        "conclusions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": ["statement", "cited_outputs", "cited_assumptions", "key_dependency_flag", "sensitivity_note"],
+            "additionalProperties": false,
+            "properties": {
+              "statement": {"allOf": [{"$ref": "#/$defs/text"}], "minLength": 1, "maxLength": 6000},
+              "cited_outputs": {"type": "array", "minItems": 1, "maxItems": 200, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+              "cited_assumptions": {"type": "array", "maxItems": 50, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+              "key_dependency_flag": {"type": "boolean"},
+              "sensitivity_note": {"allOf": [{"$ref": "#/$defs/text"}], "maxLength": 6000}
+            }
+          }
+        }
+      }
+    }
+  }
+}

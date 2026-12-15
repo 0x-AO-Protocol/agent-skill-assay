@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "review_status": "awaiting_practitioner_review",
+  "scope": "business",
+  "draft_source": "caller_draft",
+  "summary": "",
+  "conclusions": [
+    {
+      "conclusion_id": "c1",
+      "statement": "Unit sales over the next four quarters should land near 48,200 units [out_unit_sales], inside a band of 45,100 to 51,900, provided list prices hold [asm_price_hold].",
+      "cited_outputs": [
+        "out_unit_sales"
+      ],
+      "cited_assumptions": [
+        "asm_price_hold"
+      ],
+      "key_dependency_flag": true,
+      "sensitivity_note": "Rests on the key premise [asm_price_hold]; the supplied link says a price rise lowers the result."
+    }
+  ],
+  "warnings": [
+    "Premise [asm_staffing] is not linked to any result and is not cited."
+  ]
+}

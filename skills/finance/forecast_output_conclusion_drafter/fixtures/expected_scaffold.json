@@ -1,0 +1,51 @@
+{
+  "status": "completed",
+  "review_status": "awaiting_practitioner_review",
+  "scope": "business",
+  "slots": [
+    {
+      "slot_id": "c1",
+      "required_outputs": [
+        "out_unit_sales"
+      ],
+      "required_assumptions": [
+        "asm_price_hold"
+      ],
+      "key_dependency_flag": true,
+      "required_caveat_ids": [
+        "asm_price_hold"
+      ],
+      "facts": [
+        {
+          "output_id": "out_unit_sales",
+          "metric": "unit sales",
+          "period": "the next four quarters",
+          "value": "48200",
+          "unit": "units",
+          "lower_bound": "45100",
+          "upper_bound": "51900",
+          "spans_zero": false
+        }
+      ],
+      "trajectory": null,
+      "links": [
+        {
+          "assumption_id": "asm_price_hold",
+          "output_id": "out_unit_sales",
+          "effect": "lowers",
+          "is_key": true
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "citation_syntax": "[<id>]",
+    "max_conclusions": 10,
+    "statement_max_chars": 6000,
+    "note_max_chars": 6000,
+    "summary_max_chars": 2000
+  },
+  "warnings": [
+    "Premise [asm_staffing] is not linked to any result and is not cited."
+  ]
+}

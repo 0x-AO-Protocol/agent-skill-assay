@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Service configuration cost sheet request",
+  "description": "The schemas in `schemas/` describe the request and the result for callers; the skill itself checks every rule of `instructions.md` and answers a request that breaks one with an error envelope.",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "build_cost_sheet"
+      ],
+      "description": "The action to run; the only value is build_cost_sheet."
+    },
+    "request_date": {
+      "type": "string",
+      "description": "The date the sheet is priced for, as YYYY-MM-DD; the price list in force on this date applies."
+    },
+    "jurisdiction_code": {
+      "type": "string",
+      "description": "The two-letter code of the jurisdiction whose setting applies."
+    },
+    "configuration": {
+      "type": "array",
+      "description": "The configured items, 1 to 200 objects of sku and quantity; the sheet keeps this order."
+    },
+    "price_lists": {
+      "type": "array",
+      "description": "The candidate price lists, 1 to 50 objects of version_label, effective_from, currency and lines."
+    },
+    "jurisdiction_rules": {
+      "type": "array",
+      "description": "The jurisdiction settings, 1 to 100 objects of jurisdiction_code, currency, exchange_factor, tax_percent and tax_mode."
+    },
+    "thresholds": {
+      "type": "object",
+      "description": "The two floors, minimum_net_amount and minimum_margin_percent, compared with the sheet."
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false
+}

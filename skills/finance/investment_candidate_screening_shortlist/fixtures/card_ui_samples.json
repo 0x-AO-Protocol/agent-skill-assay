@@ -1,0 +1,84 @@
+{
+  "status": "completed",
+  "approval_status": "awaiting_practitioner_approval",
+  "inspection_scope": "records_only",
+  "shortlist": [
+    {
+      "candidate_label": "c_northway",
+      "kind": "company",
+      "segment": "mid_market",
+      "sector": "logistics",
+      "rank": 1,
+      "ranking_reason": "Rank 1 of 3 eligible candidate(s). Inside the practice focus (segment mid_market; sector logistics); exclusion rules passed: 1 of 1. Ordered by revenue_growth_pct (higher first), then net_debt_to_ebitda (lower first); values: revenue_growth_pct 11.2, net_debt_to_ebitda 2.1. Placed above c_brightline on revenue_growth_pct: 11.2 vs 9.6.",
+      "ranking_values": [
+        {
+          "attribute": "revenue_growth_pct",
+          "value": "11.2"
+        },
+        {
+          "attribute": "net_debt_to_ebitda",
+          "value": "2.1"
+        }
+      ],
+      "deciding_comparison": {
+        "compared_with": "c_brightline",
+        "attribute": "revenue_growth_pct",
+        "value": "11.2",
+        "other_value": "9.6"
+      },
+      "tied_with": [],
+      "condition_values": []
+    },
+    {
+      "candidate_label": "c_brightline",
+      "kind": "company",
+      "segment": "mid_market",
+      "sector": "industrial_services",
+      "rank": 2,
+      "ranking_reason": "Rank 2 of 3 eligible candidate(s). Inside the practice focus (segment mid_market; sector industrial_services); exclusion rules passed: 1 of 1. Ordered by revenue_growth_pct (higher first), then net_debt_to_ebitda (lower first); values: revenue_growth_pct 9.6, net_debt_to_ebitda 1.4. Placed above c_marden on revenue_growth_pct: 9.6 vs 7.9.",
+      "ranking_values": [
+        {
+          "attribute": "revenue_growth_pct",
+          "value": "9.6"
+        },
+        {
+          "attribute": "net_debt_to_ebitda",
+          "value": "1.4"
+        }
+      ],
+      "deciding_comparison": {
+        "compared_with": "c_marden",
+        "attribute": "revenue_growth_pct",
+        "value": "9.6",
+        "other_value": "7.9"
+      },
+      "tied_with": [],
+      "condition_values": []
+    }
+  ],
+  "not_shortlisted": [
+    {
+      "candidate_label": "c_marden",
+      "rank": 3
+    }
+  ],
+  "excluded": [
+    {
+      "candidate_label": "c_harlow",
+      "failed_attribute": "net_debt_to_ebitda",
+      "failed_condition": "above_threshold",
+      "rule_id": "max_leverage",
+      "screen": "exclusion_rule",
+      "observed_value": "4.2"
+    },
+    {
+      "candidate_label": "c_pellam",
+      "failed_attribute": "sector",
+      "failed_condition": "not_in_list",
+      "rule_id": "practice_focus",
+      "screen": "practice_focus",
+      "observed_value": "consumer_retail"
+    }
+  ],
+  "summary": "5 candidate record(s) screened: 1 set aside by the practice focus, 1 by exclusion rules (0 of them on condition attributes); 3 eligible, ordered by revenue_growth_pct (higher first), then net_debt_to_ebitda (lower first); 2 shortlisted and awaiting practitioner approval. Only the supplied records were used; no physical inspection was performed or inferred."
+}

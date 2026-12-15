@@ -1,0 +1,121 @@
+name: finance/investment_candidate_screening_shortlist
+version: 0.1.0
+description: >-
+  Screens candidate company and asset records against a practice's focus and
+  exclusion rules and orders the eligible ones into a shortlist that awaits a
+  practitioner's approval, with an asset's condition evaluated from recorded
+  attributes only and no inspection. Candidates outside the allowed segments
+  and sectors are set aside first, then those caught by the first exclusion
+  rule that fires; the rest are ordered by the ranking priorities, each with
+  an explicit direction, in exact decimal comparisons, and candidates equal on
+  every priority share a rank. A cut that falls inside such a tie fails
+  closed. Each shortlisted candidate carries a placement reason written from
+  fixed sentence templates, and a summary counts the candidates screened, set
+  aside, eligible and shortlisted. execute() makes no model call and uses no
+  network, clock, file or environment; errors come from a closed registry with
+  fixed reasons and never repeat an input value.
+short_description: "Screen candidate company and asset records against a practice's rules and order the eligible ones into a shortlist for approval, from recorded attributes only."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: "56f5a65a8a1591c62e7a1d4f10547880e1d8d5c70396de425589d71d6485acca"
+  authored_on: "2026-11-05"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids:
+    - 4.A.1.b.1.b.4
+    - 4.A.2.a.1.i.1
+category: finance
+parameters:
+  type: object
+  properties:
+    practice_criteria:
+      type: object
+      description: >-
+        Required. allowed_segments and allowed_sectors (1 to 100 texts of 1 to
+        64 characters each, matched exactly and case-sensitively) and optional
+        condition_attributes (up to 20 attribute names that record an asset's
+        condition).
+    exclusion_rules:
+      type: array
+      description: >-
+        Required. 0 to 50 rules applied in order, each with rule_id, attribute
+        and condition: in_list or not_in_list with values, or below_threshold
+        or above_threshold with a decimal-string threshold.
+    candidates:
+      type: array
+      description: >-
+        Required. 1 to 500 records, each with candidate_label, kind (company or
+        asset), segment, sector, optional descriptive_attributes (text values)
+        and 1 to 50 financial_attributes (decimal-string values).
+    ranking_priorities:
+      type: array
+      description: >-
+        Up to 20 of attribute and direction (higher_first or lower_first), in
+        priority order; needed when two or more candidates are eligible.
+    shortlist_size:
+      type: integer
+      description: >-
+        Required. The largest number of eligible candidates to shortlist, a
+        JSON integer written without a fraction or an exponent, from 1 to 50;
+        fewer are shortlisted when fewer are eligible.
+  required:
+    - practice_criteria
+    - exclusion_rules
+    - candidates
+    - shortlist_size
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: >-
+      completed for a screened shortlist; error for a contract violation (a
+      code from the error registry) or an internal fault (INTERNAL_ERROR),
+      with error.code and error.detail.
+  approval_status:
+    type: string
+    description: Always awaiting_practitioner_approval; no candidate advances until a practitioner approves.
+  inspection_scope:
+    type: string
+    description: Always records_only; only the supplied records were used, and no inspection was performed or inferred.
+  shortlist:
+    type: array
+    description: >-
+      The first shortlist_size eligible candidates in order, each with its
+      label, kind, segment, sector, rank, ranking_reason, ranking_values,
+      deciding_comparison (null for the only eligible candidate, a tied one or
+      the lowest-placed one), tied_with and condition_values (empty for a
+      company).
+  not_shortlisted:
+    type: array
+    description: The eligible candidates beyond the cut, in order, with their ranks.
+  excluded:
+    type: array
+    description: >-
+      The candidates set aside, in input order, each with the attribute,
+      condition, rule_id and screen of the first test it failed and the
+      observed value as supplied.
+  summary:
+    type: string
+    description: The counts of the run in fixed sentences, ending with the statement that only the supplied records were used.
+constitution: |
+  1. Read only the request; make no model call and use no network, clock, file or environment.
+  2. Set aside every candidate outside the allowed segments and sectors, and every candidate caught by an exclusion rule, before any ordering.
+  3. Return the shortlist as awaiting a practitioner's approval, with a reason for every shortlisted candidate written from fixed templates.
+  4. Report an asset's condition only from its recorded attributes, and never state or infer an inspection.
+  5. Return a structured error from the closed registry, with no shortlist, when the request is invalid or the order cannot be justified from the data; never raise.
+presentation:
+  icon: list-filter
+  color: "#0f766e"

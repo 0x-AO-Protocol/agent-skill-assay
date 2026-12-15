@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "AMBIGUOUS_PRICE_LIST",
+    "detail": {
+      "reason": "shared_effective_date",
+      "path": "price_lists[1].effective_from"
+    }
+  }
+}

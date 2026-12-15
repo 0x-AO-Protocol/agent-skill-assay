@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "finance/policy_bound_purchase_staging output",
+  "description": "A staged order record, or the error envelope. The skill never places an order.",
+  "oneOf": [
+    {"$ref": "#/$defs/completed"},
+    {"$ref": "#/$defs/error"}
+  ],
+  "$defs": {
+    "decimal": {"type": "string", "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"},
+    "reference": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"},
+    "check": {
+      "type": "object",
+      "required": ["name", "passed"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": ["currency_match", "registration_in_force", "instrument_on_list", "order_value_cap", "position_cap"]
+        },
+        "passed": {"type": "boolean"}
+      }
+    },
+    "checks": {
+      "type": "array",
+      "description": "The five screening checks, always in this order.",
+      "minItems": 5,
+      "maxItems": 5,
+      "prefixItems": [
+        {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"name": {"const": "currency_match"}}}]},
+        {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"name": {"const": "registration_in_force"}}}]},
+        {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"name": {"const": "instrument_on_list"}}}]},
+        {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"name": {"const": "order_value_cap"}}}]},
+        {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"name": {"const": "position_cap"}}}]}
+      ]
+    },
+    "completed": {
+      "type": "object",
+      "required": ["status", "staging_status", "order_record", "record_sha256", "checks", "placement_performed"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "completed"},
+        "staging_status": {"enum": ["held_pending_approval", "approved_for_placement"]},
+        "order_record": {
+          "type": "object",
+          "description": "The staged order record. record_sha256 is the SHA-256 of its canonical JSON.",
+          "required": [
+            "account_reference", "currency", "instrument_id", "order_value", "policy_reference",
+            "quantity", "registration_status", "resulting_position_value", "unit_price"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "account_reference": {"$ref": "#/$defs/reference"},
+            "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+            "exemption_reference": {"$ref": "#/$defs/reference"},
+            "instrument_id": {"type": "string", "pattern": "^[A-Z0-9.-]{1,32}$"},
+            "order_value": {"$ref": "#/$defs/decimal"},
+            "policy_reference": {"$ref": "#/$defs/reference"},
+            "quantity": {"$ref": "#/$defs/decimal"},
+            "registration_status": {"enum": ["registered", "exempt"]},
+            "resulting_position_value": {"$ref": "#/$defs/decimal"},
+            "unit_price": {"$ref": "#/$defs/decimal"}
+          }
+        },
+        "record_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "checks": {"$ref": "#/$defs/checks"},
+        "placement_performed": {"const": false},
+        "approver_reference": {"$ref": "#/$defs/reference"}
+      },
+      "if": {"properties": {"staging_status": {"const": "approved_for_placement"}}},
+      "then": {"required": ["approver_reference"]},
+      "else": {"not": {"required": ["approver_reference"]}}
+    },
+    "error": {
+      "type": "object",
+      "required": ["status", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"const": "error"},
+        "error": {
+          "type": "object",
+          "required": ["code", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_REQUEST", "CURRENCY_MISMATCH", "REGISTRATION_INVALID", "EXEMPTION_REFERENCE_MISSING",
+                "INSTRUMENT_NOT_PERMITTED", "ORDER_LIMIT_EXCEEDED", "POSITION_LIMIT_EXCEEDED",
+                "APPROVAL_INCOMPLETE", "APPROVAL_RECORD_MISMATCH", "INTERNAL_ERROR"
+              ]
+            },
+            "detail": {
+              "type": "object",
+              "description": "A fixed reason, the field path when one applies, and the five check outcomes for a failed screening check. For INTERNAL_ERROR, detail gives the reason and the exception class name. It never repeats an input value.",
+              "required": ["reason"],
+              "additionalProperties": false,
+              "properties": {
+                "reason": {"type": "string", "pattern": "^[a-z][a-z_]*$"},
+                "field": {"type": "string"},
+                "checks": {"$ref": "#/$defs/checks"},
+                "exception": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

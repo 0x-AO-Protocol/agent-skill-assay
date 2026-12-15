@@ -1,0 +1,32 @@
+{
+  "status": "error",
+  "error": {
+    "code": "CURRENCY_MISMATCH",
+    "detail": {
+      "reason": "currency_differs",
+      "field": "order.currency",
+      "checks": [
+        {
+          "name": "currency_match",
+          "passed": false
+        },
+        {
+          "name": "registration_in_force",
+          "passed": true
+        },
+        {
+          "name": "instrument_on_list",
+          "passed": true
+        },
+        {
+          "name": "order_value_cap",
+          "passed": true
+        },
+        {
+          "name": "position_cap",
+          "passed": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "status": "completed",
+  "price_list_version": "2026.2",
+  "price_list_effective_from": "2026-07-01",
+  "currency": "USD",
+  "tax_mode": "exclusive",
+  "components": [
+    {
+      "line_id": "L-200",
+      "sku": "SVC-SETUP",
+      "quantity": "1",
+      "unit_price": "275.0000",
+      "extended_price": "275.00",
+      "extended_cost": "130.00"
+    },
+    {
+      "line_id": "L-201",
+      "sku": "SVC-HOUR",
+      "quantity": "12",
+      "unit_price": "99.5000",
+      "extended_price": "1194.00",
+      "extended_cost": "744.00"
+    },
+    {
+      "line_id": "L-202",
+      "sku": "SVC-SUPPORT",
+      "quantity": "6",
+      "unit_price": "42.0000",
+      "extended_price": "252.00",
+      "extended_cost": "114.00"
+    }
+  ],
+  "net_total": "1721.00",
+  "tax_amount": "141.98",
+  "gross_total": "1862.98",
+  "total_cost": "988.00",
+  "margin_percent": "42.59",
+  "flags": []
+}

@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_REFERENCE",
+    "detail": {
+      "reason": "unknown_reference",
+      "field": "sensitivities[1].assumption_id"
+    }
+  }
+}

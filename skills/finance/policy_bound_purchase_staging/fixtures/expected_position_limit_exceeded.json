@@ -1,0 +1,32 @@
+{
+  "status": "error",
+  "error": {
+    "code": "POSITION_LIMIT_EXCEEDED",
+    "detail": {
+      "reason": "position_above_cap",
+      "field": "policy.max_position_value",
+      "checks": [
+        {
+          "name": "currency_match",
+          "passed": true
+        },
+        {
+          "name": "registration_in_force",
+          "passed": true
+        },
+        {
+          "name": "instrument_on_list",
+          "passed": true
+        },
+        {
+          "name": "order_value_cap",
+          "passed": true
+        },
+        {
+          "name": "position_cap",
+          "passed": false
+        }
+      ]
+    }
+  }
+}

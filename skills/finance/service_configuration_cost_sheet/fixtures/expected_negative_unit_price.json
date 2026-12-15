@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "INVALID_AMOUNT",
+    "detail": {
+      "reason": "invalid_amount",
+      "path": "price_lists[0].lines[0].unit_price"
+    }
+  }
+}

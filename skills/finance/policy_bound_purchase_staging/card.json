@@ -1,0 +1,41 @@
+{
+    "name": "Policy-Bound Purchase Staging",
+    "description": "Stage one proposed purchase against a written policy and its registration state, hold the record for sign-off and never place it.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "clipboard-check",
+    "color": "#1d4ed8",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {
+                "key": "status",
+                "label": "Status"
+            },
+            {
+                "key": "staging_status",
+                "label": "Staging status"
+            },
+            {
+                "key": "order_record.order_value",
+                "label": "Order value"
+            },
+            {
+                "key": "order_record.resulting_position_value",
+                "label": "Resulting position"
+            },
+            {
+                "key": "record_sha256",
+                "label": "Record digest"
+            },
+            {
+                "key": "placement_performed",
+                "label": "Placement performed"
+            }
+        ]
+    }
+}

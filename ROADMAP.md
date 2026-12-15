@@ -29,6 +29,12 @@ The v0.1 registry contains four AO-authored skills:
 | `finance/closing_statement_draft_package_assembler` | v0.1.6 | Registered |
 | `finance/taxpayer_position_assessment_builder` | v0.1.6 | Registered |
 | `office/docx_renderer` | v0.1.6 | Registered |
+| `finance/decision_risk_findings_draft_compiler` | v0.1.7 | Registered |
+| `finance/forecast_output_conclusion_drafter` | v0.1.7 | Registered |
+| `finance/investment_candidate_screening_shortlist` | v0.1.7 | Registered |
+| `finance/policy_bound_purchase_staging` | v0.1.7 | Registered |
+| `finance/risk_position_board_report_drafter` | v0.1.7 | Registered |
+| `finance/service_configuration_cost_sheet` | v0.1.7 | Registered |
 <!-- registry-sync:end releases -->
 
 ## Planned skills

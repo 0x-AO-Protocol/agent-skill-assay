@@ -1,0 +1,112 @@
+{
+  "practice_criteria": {
+    "allowed_segments": [
+      "mid_market"
+    ],
+    "allowed_sectors": [
+      "logistics",
+      "industrial_services"
+    ]
+  },
+  "exclusion_rules": [
+    {
+      "rule_id": "max_leverage",
+      "attribute": "net_debt_to_ebitda",
+      "condition": "above_threshold",
+      "threshold": "3.5"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_label": "c_northway",
+      "kind": "company",
+      "segment": "mid_market",
+      "sector": "logistics",
+      "financial_attributes": [
+        {
+          "name": "revenue_growth_pct",
+          "value": "11.2"
+        },
+        {
+          "name": "net_debt_to_ebitda",
+          "value": "2.1"
+        }
+      ]
+    },
+    {
+      "candidate_label": "c_harlow",
+      "kind": "company",
+      "segment": "mid_market",
+      "sector": "logistics",
+      "financial_attributes": [
+        {
+          "name": "revenue_growth_pct",
+          "value": "14.8"
+        },
+        {
+          "name": "net_debt_to_ebitda",
+          "value": "4.2"
+        }
+      ]
+    },
+    {
+      "candidate_label": "c_pellam",
+      "kind": "company",
+      "segment": "mid_market",
+      "sector": "consumer_retail",
+      "financial_attributes": [
+        {
+          "name": "revenue_growth_pct",
+          "value": "6.0"
+        },
+        {
+          "name": "net_debt_to_ebitda",
+          "value": "2.0"
+        }
+      ]
+    },
+    {
+      "candidate_label": "c_brightline",
+      "kind": "company",
+      "segment": "mid_market",
+      "sector": "industrial_services",
+      "financial_attributes": [
+        {
+          "name": "revenue_growth_pct",
+          "value": "9.6"
+        },
+        {
+          "name": "net_debt_to_ebitda",
+          "value": "1.4"
+        }
+      ]
+    },
+    {
+      "candidate_label": "c_northway",
+      "kind": "company",
+      "segment": "mid_market",
+      "sector": "logistics",
+      "financial_attributes": [
+        {
+          "name": "revenue_growth_pct",
+          "value": "7.9"
+        },
+        {
+          "name": "net_debt_to_ebitda",
+          "value": "1.1"
+        }
+      ]
+    }
+  ],
+  "ranking_priorities": [
+    {
+      "attribute": "revenue_growth_pct",
+      "direction": "higher_first"
+    },
+    {
+      "attribute": "net_debt_to_ebitda",
+      "direction": "lower_first"
+    }
+  ],
+  "shortlist_size": 2
+}

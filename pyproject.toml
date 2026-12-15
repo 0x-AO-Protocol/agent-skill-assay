@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-skill-assay"
-version = "0.1.6"
+version = "0.1.7"
 description = "AO registry and runtime for modular agent skills."
 readme = "README.md"
 authors = [
@@ -104,7 +104,19 @@ finance_approved_financial_model_runner = []
 
 finance_closing_statement_draft_package_assembler = []
 
+finance_decision_risk_findings_draft_compiler = []
+
+finance_forecast_output_conclusion_drafter = []
+
+finance_investment_candidate_screening_shortlist = []
+
 finance_period_close = []
+
+finance_policy_bound_purchase_staging = []
+
+finance_risk_position_board_report_drafter = []
+
+finance_service_configuration_cost_sheet = []
 
 finance_taxpayer_position_assessment_builder = []
 

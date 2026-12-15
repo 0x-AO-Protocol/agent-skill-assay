@@ -1,0 +1,84 @@
+{
+  "status": "completed",
+  "approval_status": "awaiting_practitioner_approval",
+  "inspection_scope": "records_only",
+  "shortlist": [
+    {
+      "candidate_label": "a_yard3",
+      "kind": "asset",
+      "segment": "core_plus",
+      "sector": "light_industrial",
+      "rank": 1,
+      "ranking_reason": "Rank 1 of 2 eligible candidate(s). Inside the practice focus (segment core_plus; sector light_industrial); exclusion rules passed: 1 of 1. Ordered by cap_rate_pct (higher first), then roof_age_years (lower first); values: cap_rate_pct 6.4, roof_age_years 3. Placed above a_dock7 on roof_age_years: 3 vs 6. Recorded condition: condition_score 5; roof_age_years 3.",
+      "ranking_values": [
+        {
+          "attribute": "cap_rate_pct",
+          "value": "6.4"
+        },
+        {
+          "attribute": "roof_age_years",
+          "value": "3"
+        }
+      ],
+      "deciding_comparison": {
+        "compared_with": "a_dock7",
+        "attribute": "roof_age_years",
+        "value": "3",
+        "other_value": "6"
+      },
+      "tied_with": [],
+      "condition_values": [
+        {
+          "attribute": "condition_score",
+          "value": "5"
+        },
+        {
+          "attribute": "roof_age_years",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "candidate_label": "a_dock7",
+      "kind": "asset",
+      "segment": "core_plus",
+      "sector": "light_industrial",
+      "rank": 2,
+      "ranking_reason": "Rank 2 of 2 eligible candidate(s). Inside the practice focus (segment core_plus; sector light_industrial); exclusion rules passed: 1 of 1. Ordered by cap_rate_pct (higher first), then roof_age_years (lower first); values: cap_rate_pct 6.4, roof_age_years 6. Lowest-placed eligible candidate. Recorded condition: condition_score 4; roof_age_years 6.",
+      "ranking_values": [
+        {
+          "attribute": "cap_rate_pct",
+          "value": "6.4"
+        },
+        {
+          "attribute": "roof_age_years",
+          "value": "6"
+        }
+      ],
+      "deciding_comparison": null,
+      "tied_with": [],
+      "condition_values": [
+        {
+          "attribute": "condition_score",
+          "value": "4"
+        },
+        {
+          "attribute": "roof_age_years",
+          "value": "6"
+        }
+      ]
+    }
+  ],
+  "not_shortlisted": [],
+  "excluded": [
+    {
+      "candidate_label": "a_mill2",
+      "failed_attribute": "condition_score",
+      "failed_condition": "below_threshold",
+      "rule_id": "min_condition",
+      "screen": "condition_rule",
+      "observed_value": "2"
+    }
+  ],
+  "summary": "3 candidate record(s) screened: 0 set aside by the practice focus, 1 by exclusion rules (1 of them on condition attributes); 2 eligible, ordered by cap_rate_pct (higher first), then roof_age_years (lower first); 2 shortlisted and awaiting practitioner approval. Only the supplied records were used; no physical inspection was performed or inferred."
+}

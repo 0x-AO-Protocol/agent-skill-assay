@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "document_status": "draft",
+  "review_state": "awaiting_practitioner_review",
+  "decision_title": "Stake in a wind repowering project",
+  "decision_kind": "investment",
+  "conclusion_mode": "analysis_only",
+  "findings": [
+    {"risk_label": "output_shortfall", "domain": "clean_technology", "jurisdiction": "DE", "green_category": "technology_and_performance",
+     "description": "New turbines may run below the expected capacity factor in the early years.", "likelihood_band": "medium",
+     "impact_estimate": {"amount": "1200000.00", "currency": "EUR", "method": "share_of", "basis": "0.1 of F1 (projected_ebitda, EUR, source sponsor_plan)"},
+     "mitigants": ["Seek an availability warranty from the turbine supplier."], "assumption_refs": ["A1"], "lineage_refs": ["L1", "L2"], "evidence_item_refs": ["F1", "B1"]},
+    {"risk_label": "tariff_change", "domain": "regulatory", "jurisdiction": "DE", "green_category": "policy_and_incentive_dependence",
+     "description": "A change to the support scheme could lower revenue per unit sold.", "likelihood_band": "low",
+     "impact_estimate": {"amount": "2400000.00", "currency": "EUR", "method": "share_of", "basis": "0.2 of F1 (projected_ebitda, EUR, source sponsor_plan)"},
+     "mitigants": [], "assumption_refs": ["A2"], "lineage_refs": ["L1"], "evidence_item_refs": ["F1"]}
+  ],
+  "assumptions_log": [
+    {"assumption_ref": "A1", "statement": "A ten percent output shortfall cuts EBITDA by the same share.", "applies_to": "output_shortfall"},
+    {"assumption_ref": "A2", "statement": "Support payments make up a fifth of EBITDA.", "applies_to": "tariff_change"}
+  ],
+  "data_lineage": [
+    {"lineage_ref": "L1", "source_ref": "sponsor_plan", "fields_used": ["projected_ebitda"]},
+    {"lineage_ref": "L2", "source_ref": "tech_due_diligence", "fields_used": ["expected_capacity_factor"]}
+  ],
+  "recommendations": [],
+  "coverage_required": true,
+  "coverage": [
+    {"category": "policy_and_incentive_dependence", "status": "finding", "finding_labels": ["tariff_change"], "reason": null},
+    {"category": "technology_and_performance", "status": "finding", "finding_labels": ["output_shortfall"], "reason": null},
+    {"category": "input_and_commodity_prices", "status": "not_applicable", "finding_labels": [], "reason": "Wind output needs no fuel; turbine prices are fixed by contract."},
+    {"category": "permitting_and_environmental_compliance", "status": "not_applicable", "finding_labels": [], "reason": "The site keeps its permit; repowering approval predates the offer."},
+    {"category": "offtake_and_demand", "status": "not_applicable", "finding_labels": [], "reason": "Output is sold at a fixed price for the first ten years."},
+    {"category": "transition_and_stranded_assets", "status": "not_applicable", "finding_labels": [], "reason": "Old turbines are decommissioned under the budgeted plan."}
+  ],
+  "domains_without_findings": ["market"]
+}

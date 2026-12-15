@@ -1,0 +1,98 @@
+name: finance/service_configuration_cost_sheet
+version: 0.1.0
+description: "Builds the cost sheet of a configured service bundle from the price lists and jurisdiction settings in the request. The skill is deterministic and makes no model call; the repository's determinism guards are pre-merge checks. From one request that carries a service configuration, candidate price lists, jurisdiction settings and two floor values, the skill selects the price list in force on the request date and the setting of the requested jurisdiction, prices every configuration item from its line in that list, converts each price and cost into the setting's currency, totals them under the setting's tax mode, computes the margin percentage, and flags each floor that the sheet breaches and a margin that cannot be computed. A breached floor is a flag on a returned sheet, never an error. The skill never changes its request and returns no copy of any price list."
+short_description: "Builds the cost sheet of a configured service bundle from the price lists and jurisdiction settings in the request."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: "241bf6810ba5fe57894888d6a2cf69e26c55b00981a94103f726828bdc18d778"
+  authored_on: "2026-12-09"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids:
+    - 4.A.2.b.1.a.7
+category: finance
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: ["build_cost_sheet"]
+      description: "The action to run; the only value is build_cost_sheet."
+    request_date:
+      type: string
+      description: "The date the sheet is priced for, as YYYY-MM-DD; the price list in force on this date applies."
+    jurisdiction_code:
+      type: string
+      description: "The two-letter code of the jurisdiction whose setting applies."
+    configuration:
+      type: array
+      description: "The configured items, 1 to 200 objects of sku and quantity; the sheet keeps this order."
+    price_lists:
+      type: array
+      description: "The candidate price lists, 1 to 50 objects of version_label, effective_from, currency and lines."
+    jurisdiction_rules:
+      type: array
+      description: "The jurisdiction settings, 1 to 100 objects of jurisdiction_code, currency, exchange_factor, tax_percent and tax_mode."
+    thresholds:
+      type: object
+      description: "The two floors, minimum_net_amount and minimum_margin_percent, compared with the sheet."
+  required: [action]
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: "completed for a sheet, or error for a contract violation or an unexpected internal fault (INTERNAL_ERROR)."
+  price_list_version:
+    type: string
+    description: "The version_label of the price list in force."
+  price_list_effective_from:
+    type: string
+    description: "The effective date of the price list in force, as YYYY-MM-DD."
+  currency:
+    type: string
+    description: "The currency of the selected jurisdiction setting; every amount of the sheet is in it."
+  tax_mode:
+    type: string
+    description: "The tax mode of the setting: exclusive when the extended prices are net, inclusive when they are gross."
+  components:
+    type: array
+    description: "One object per configuration item, in configuration order: line_id of the matched line, sku, quantity as supplied, unit_price converted with four decimals, extended_price and extended_cost with two decimals."
+  net_total:
+    type: string
+    description: "The net total, with two decimals."
+  tax_amount:
+    type: string
+    description: "The tax amount, with two decimals."
+  gross_total:
+    type: string
+    description: "The gross total, with two decimals."
+  total_cost:
+    type: string
+    description: "The total of the extended costs, with two decimals."
+  margin_percent:
+    type: ["string","null"]
+    description: "The margin percentage with two decimals, or null when the net total is zero."
+  flags:
+    type: array
+    description: "Each floor the sheet breaches and a margin that cannot be computed, in the fixed flag order; empty when there is neither."
+constitution: |
+  1. The skill is deterministic and makes no model call; the repository's determinism guards are pre-merge checks.
+  2. A breached floor is a flag on a returned sheet, never an error.
+  3. The skill never changes its request and returns no copy of any price list.
+  4. The checks run in the fixed order of the error registry; the first failing check decides the code, and nothing after it runs.
+presentation:
+  icon: file-text
+  color: "#7c3aed"

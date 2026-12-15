@@ -1,0 +1,75 @@
+{
+  "action": "build_cost_sheet",
+  "request_date": "2026-07-01",
+  "jurisdiction_code": "XB",
+  "configuration": [
+    {
+      "sku": "SVC-SETUP",
+      "quantity": "1"
+    },
+    {
+      "sku": "SVC-HOUR",
+      "quantity": "4.5"
+    }
+  ],
+  "price_lists": [
+    {
+      "version_label": "2026.1",
+      "effective_from": "2026-01-01",
+      "currency": "USD",
+      "lines": [
+        {
+          "line_id": "L-100",
+          "sku": "SVC-SETUP",
+          "unit_price": "250.00",
+          "unit_cost": "120.00"
+        },
+        {
+          "line_id": "L-101",
+          "sku": "SVC-HOUR",
+          "unit_price": "95.00",
+          "unit_cost": "60.00"
+        }
+      ]
+    },
+    {
+      "version_label": "2026.2",
+      "effective_from": "2026-07-01",
+      "currency": "USD",
+      "lines": [
+        {
+          "line_id": "L-200",
+          "sku": "SVC-SETUP",
+          "unit_price": "275.00",
+          "unit_cost": "130.00"
+        },
+        {
+          "line_id": "L-201",
+          "sku": "SVC-HOUR",
+          "unit_price": "99.50",
+          "unit_cost": "62.00"
+        }
+      ]
+    }
+  ],
+  "jurisdiction_rules": [
+    {
+      "jurisdiction_code": "XA",
+      "currency": "USD",
+      "exchange_factor": "1",
+      "tax_percent": "8.25",
+      "tax_mode": "exclusive"
+    },
+    {
+      "jurisdiction_code": "XB",
+      "currency": "EUR",
+      "exchange_factor": "0.92",
+      "tax_percent": "19",
+      "tax_mode": "inclusive"
+    }
+  ],
+  "thresholds": {
+    "minimum_net_amount": "600.00",
+    "minimum_margin_percent": "40"
+  }
+}

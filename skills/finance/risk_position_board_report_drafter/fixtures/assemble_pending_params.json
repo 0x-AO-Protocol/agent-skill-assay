@@ -1,0 +1,21 @@
+{
+  "action": "assemble",
+  "engagement_reference": "ENG-204",
+  "reporting_period": "2027-01",
+  "audience": "risk_committee",
+  "model_reference": {"name": "var-engine", "version": "3.2.0"},
+  "positions": [
+    {"position_ref": "PX-1", "exposure_type": "credit", "exposure_value": "800000.00", "currency": "EUR", "materiality": "material"},
+    {"position_ref": "PX-2", "exposure_type": "market", "exposure_value": "2100000", "currency": "EUR", "materiality": "material"},
+    {"position_ref": "PX-3", "exposure_type": "operational", "exposure_value": "15000.5", "currency": "USD", "materiality": "non_material"}
+  ],
+  "sponsor_requests": [
+    {"position_ref": "PX-1", "request_type": "soften", "text": "Present the credit figure as a range."}
+  ],
+  "data_terms": {"confidentiality_level": "confidential", "retention_days": 365},
+  "sign_off": {"approver_role": "chief_risk_officer", "status": "pending"},
+  "control_proposals": [
+    {"position_ref": "PX-2", "control_type": "limit", "proposed_control": "Cap the desk's market exposure at 1800000 EUR until the next committee."},
+    {"position_ref": "PX-1", "control_type": "monitoring", "proposed_control": "Weekly review of the counterparty's rating and collateral."}
+  ]
+}

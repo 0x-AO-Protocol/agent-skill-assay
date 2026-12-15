@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "ORDERING_UNJUSTIFIED",
+    "detail": {
+      "reason": "no_ranking_priorities",
+      "field": "ranking_priorities"
+    }
+  }
+}

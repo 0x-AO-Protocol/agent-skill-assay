@@ -1,0 +1,174 @@
+name: finance/decision_risk_findings_draft_compiler
+version: 0.1.0
+description: >
+  Checks the caller's risk findings for one decision and returns them as a
+  draft for practitioner review. scaffold numbers the business and financial
+  data items (B1, B2, ... and F1, F2, ...), marks which values are numeric and
+  which units are currency codes, and returns the domains and jurisdictions a
+  finding may use, the impact methods, the caps and, when environmental or
+  clean_technology is declared, the six green-technology categories a draft
+  must address. compile checks that every finding stays inside the declared
+  domains and jurisdictions and cites known data items, that each required
+  category is covered by a finding or excluded with a reason, that
+  recommendations appear only when the engagement permits them, and that each
+  finding's description passes the figure rule set out in instructions.md; it
+  computes each impact from the cited figure by the declared method in decimal
+  arithmetic, with a basis line, and builds the assumptions log and the data
+  lineage. The findings, assumptions, mitigants and recommendations are the
+  caller's; the skill does not judge whether they are correct. execute()
+  makes no model call and uses no network, clock, file or environment access;
+  under the standard profile, on one Python version, identical input returns
+  identical output.
+short_description: "Check the caller's risk findings for one decision against its declared scope and data, compute each impact, and return a draft for practitioner review."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: "c43ca730e1b8286d61dadd21fd64ba7b2ee8ca4810aa98db280a5424b08fcc00"
+  authored_on: "2026-11-05"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids:
+    - 4.A.2.a.4.c.2
+category: finance
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: [scaffold, compile]
+      description: >-
+        scaffold returns the item table, the scope, the impact methods, the caps
+        and any required green-technology categories; compile checks the
+        caller's findings, computes each impact and returns the draft for
+        practitioner review.
+    decision:
+      type: object
+      description: >-
+        Required. kind (investment or operational), title (3 to 200 characters)
+        and summary (10 to 4000 characters).
+    business_data:
+      type: array
+      description: >-
+        Required. 1 to 500 items, referenced B1, B2, ... in input order: metric,
+        value (a string, never a JSON number; numeric only when the whole value
+        matches -?(?:0|[1-9][0-9]{0,17})(?:\.[0-9]{1,6})?), unit, optional period
+        and source_ref.
+    financial_data:
+      type: array
+      description: >-
+        Required. 1 to 500 items, referenced F1, F2, ... in input order, with
+        the fields of business_data.
+    data_sources:
+      type: array
+      description: >-
+        Required. 1 to 200 sources, each with a unique source_ref and a
+        description; every data item cites one of them.
+    declared_risk_domains:
+      type: array
+      description: >-
+        Required. 1 to 50 unique domains, the whole of each matching
+        [a-z][a-z0-9_]{2,63}; environmental or clean_technology makes the six
+        green-technology categories required.
+    declared_jurisdictions:
+      type: array
+      description: >-
+        Required. 1 to 50 unique codes, the whole of each matching [A-Z]{2}.
+    engagement_scope:
+      type: object
+      description: >-
+        Required. recommendations_permitted (true or false) and scope_reference
+        (up to 128 characters).
+    findings:
+      type: array
+      description: >-
+        compile only, and required there. 1 to 100 findings: risk_label, domain
+        and jurisdiction from the declared lists, optional green_category,
+        description, likelihood_band, impact (method, item_ref and, by method,
+        fraction or item_ref_b), mitigants, assumptions and optional
+        cited_item_refs.
+    coverage_exclusions:
+      type: array
+      description: >-
+        compile only, and only when the green-technology categories are
+        required. Up to 6 entries, each with a category and a reason.
+    recommendations:
+      type: array
+      description: >-
+        compile only. Up to 50 texts of 5 to 1000 characters; any recommendation
+        is refused unless the engagement permits them.
+  required:
+    - action
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: completed for a successful run; error for a contract violation (a code from the error registry) or an internal fault (INTERNAL_ERROR).
+  document_status:
+    type: string
+    description: Always draft.
+  review_state:
+    type: string
+    description: Always awaiting_practitioner_review.
+  decision_title:
+    type: string
+    description: The decision's title, echoed.
+  decision_kind:
+    type: string
+    description: The decision's kind, echoed.
+  item_table:
+    type: array
+    description: >
+      scaffold result: every data item in reference order (B first, then F)
+      with item_ref, group, metric, value, unit, period or null, source_ref,
+      numeric and currency_coded.
+  coverage_categories:
+    type: array
+    description: "scaffold result: the six green-technology categories when they are required; otherwise empty."
+  caps:
+    type: object
+    description: "scaffold result: the list and text caps of the draft; recommendations is 0 when they are not permitted."
+  conclusion_mode:
+    type: string
+    description: "compile result: recommendations_included when recommendations are permitted and given; otherwise analysis_only."
+  findings:
+    type: array
+    description: >
+      compile result: the findings in input order, each with its
+      impact_estimate (amount with two decimals, currency, method, basis),
+      assumption_refs, lineage_refs and evidence_item_refs.
+  assumptions_log:
+    type: array
+    description: "compile result: one record per assumption, A1, A2, ... across findings, with the risk_label it applies to."
+  data_lineage:
+    type: array
+    description: "compile result: one row per source used, in order of first use, with the metrics used."
+  recommendations:
+    type: array
+    description: "compile result: the recommendations, echoed, or empty."
+  coverage_required:
+    type: boolean
+    description: True when environmental or clean_technology is declared.
+  coverage:
+    type: array
+    description: "compile result: the six categories in fixed order with status, finding_labels and reason when required; otherwise empty."
+  domains_without_findings:
+    type: array
+    description: "compile result: declared domains with no finding, in declared order."
+constitution: |
+  1. Read only the request: the decision, its data items and sources, the declared scope and the caller's draft; fetch, store or send nothing.
+  2. Number, compute, trace and assemble by fixed rules in decimal arithmetic, with no model call and no network, clock, file or environment access.
+  3. Accept a finding only inside the declared domains and jurisdictions, on known data items, and when its description passes the figure rule; never judge whether a finding, assumption, mitigant or recommendation is correct.
+  4. Require, with compile, each green-technology category to be covered or excluded when the declared domains call for it, refuse recommendations the engagement does not permit, and return every successful result as a draft awaiting practitioner review.
+  5. Fail closed: a request that breaks the contract returns a structured error from a closed registry, never a partial draft and never an exception.

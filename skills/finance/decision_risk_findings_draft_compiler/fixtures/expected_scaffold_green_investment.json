@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "document_status": "draft",
+  "review_state": "awaiting_practitioner_review",
+  "decision_title": "Stake in a wind repowering project",
+  "decision_kind": "investment",
+  "item_table": [
+    {"item_ref": "B1", "group": "business", "metric": "expected_capacity_factor", "value": "0.34", "unit": "ratio", "period": "2028", "source_ref": "tech_due_diligence", "numeric": true, "currency_coded": false},
+    {"item_ref": "F1", "group": "financial", "metric": "projected_ebitda", "value": "12000000", "unit": "EUR", "period": "2028", "source_ref": "sponsor_plan", "numeric": true, "currency_coded": true},
+    {"item_ref": "F2", "group": "financial", "metric": "capex_budget", "value": "85000000", "unit": "EUR", "period": "2027", "source_ref": "sponsor_plan", "numeric": true, "currency_coded": true}
+  ],
+  "declared_risk_domains": ["clean_technology", "regulatory", "market"],
+  "declared_jurisdictions": ["DE"],
+  "coverage_required": true,
+  "coverage_categories": ["policy_and_incentive_dependence", "technology_and_performance", "input_and_commodity_prices", "permitting_and_environmental_compliance", "offtake_and_demand", "transition_and_stranded_assets"],
+  "impact_methods": ["as_stated", "share_of", "difference"],
+  "likelihood_bands": ["low", "medium", "high"],
+  "recommendations_permitted": false,
+  "required_caveats": {"document_status": "draft", "review_state": "awaiting_practitioner_review"},
+  "caps": {"findings": 100, "description": 2000, "mitigants": 20, "mitigant": 500, "assumptions_per_finding": 5, "assumption": 1000, "cited_item_refs": 20, "recommendations": 0, "recommendation": 1000}
+}
