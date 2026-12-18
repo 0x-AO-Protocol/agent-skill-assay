@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "WEIGHTS_INVALID",
+    "detail": {
+      "reason": "sum_not_one",
+      "path": "weights"
+    }
+  }
+}

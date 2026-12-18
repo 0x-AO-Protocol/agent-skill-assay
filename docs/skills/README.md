@@ -30,6 +30,7 @@ The tables below are generated from the bundle manifests by `python scripts/regi
 | :--- | :--- | :--- | :--- | :--- |
 | [Approved Financial Model Runner](approved_financial_model_runner.md) | `finance/approved_financial_model_runner` | `0.1.0` | AO | Run a registered financial model version on prepared tables and return rounded decimal figures with an archive record for audit. |
 | [Closing Statement Draft Package Assembler](closing_statement_draft_package_assembler.md) | `finance/closing_statement_draft_package_assembler` | `0.1.0` | AO | Reconcile a closing order's totals and assemble unsigned draft closing documents from fixed templates, with the source of each rendered amount marked. |
+| [Confirmed Terms Quote Builder](confirmed_terms_quote_builder.md) | `finance/confirmed_terms_quote_builder` | `0.1.0` | AO | Builds a sales quote from an opportunity's cost lines and the vendor's written confirmation of prices, dates and terms, with its status, a correction notice and an account log entry. |
 | [Decision Risk Findings Draft Compiler](decision_risk_findings_draft_compiler.md) | `finance/decision_risk_findings_draft_compiler` | `0.1.0` | AO | Check the caller's risk findings for one decision against its declared scope and data, compute each impact, and return a draft for practitioner review. |
 | [Forecast Output Conclusion Drafter](forecast_output_conclusion_drafter.md) | `finance/forecast_output_conclusion_drafter` | `0.1.0` | AO | Compose referenced, caveated conclusions from one forecast run, scaffold them for the caller's agent, or check that agent's draft against the supplied data. |
 | [Investment Candidate Screening Shortlist](investment_candidate_screening_shortlist.md) | `finance/investment_candidate_screening_shortlist` | `0.1.0` | AO | Screen candidate company and asset records against a practice's rules and order the eligible ones into a shortlist for approval, from recorded attributes only. |
@@ -53,6 +54,12 @@ The tables below are generated from the bundle manifests by `python scripts/regi
 | [Docx Renderer](docx_renderer.md) | `office/docx_renderer` | `0.1.0` | AO | Render a JSON document model to a Word file, returned as base64 text. |
 | [Outreach Manager](outreach_manager.md) | `office/outreach_manager` | `0.1.0` | AO | Plans partitioned platform searches and scores exported lead rows. |
 | [Underwriting Condition Reply Tracker](underwriting_condition_reply_tracker.md) | `office/underwriting_condition_reply_tracker` | `0.1.0` | AO | Track underwriting conditions against the closing date and check reply drafts against the verified file, held for operator review. |
+
+## Optimization
+
+| Skill | ID | Version | Issuer | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| [Service Option Fit Value Comparison](service_option_fit_value_comparison.md) | `optimization/service_option_fit_value_comparison` | `0.1.0` | AO | Compares two or more service options against a customer's requirements and returns each option's fit, value and overall scores, margin mark and rank, a summary and the highest-ranked eligible option's identifier or null if none qualifies, for a person to review. |
 
 ## Security
 

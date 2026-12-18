@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Confirmed terms quote builder request",
+  "description": "The schemas in `schemas/` describe the request and the result for callers; the skill itself checks every rule of `instructions.md` except that the earlier quote is for the same opportunity, and answers a request that breaks a checked rule with an error envelope.",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "build_quote"
+      ],
+      "description": "The action to run; the only value is build_quote."
+    },
+    "opportunity_ref": {
+      "type": "string",
+      "description": "The reference of the opportunity; the quote reference is built from it."
+    },
+    "account_ref": {
+      "type": "string",
+      "description": "The reference of the customer account the quote is logged against."
+    },
+    "currency": {
+      "type": "string",
+      "description": "The currency of every amount of the cost sheet, the confirmation and the quote; the earlier quote carries its own."
+    },
+    "price_list_version": {
+      "type": "string",
+      "description": "The version label of the price list the cost lines come from, returned on the quote."
+    },
+    "issue_date": {
+      "type": "string",
+      "description": "The issue date of the quote, as YYYY-MM-DD; the validity window starts on it."
+    },
+    "validity_days": {
+      "type": "integer",
+      "description": "The length of the validity window in calendar days, a JSON integer from 1 to 365."
+    },
+    "commission_percent": {
+      "type": "string",
+      "description": "The commission percentage applied to the quote total, at most 100."
+    },
+    "floor_thresholds": {
+      "type": "object",
+      "description": "The two floors, minimum_margin_percent and minimum_commission_percent."
+    },
+    "cost_sheet": {
+      "type": "object",
+      "description": "The cost sheet, an object whose lines (1 to 200) give line_id, sku, description, quantity and unit_cost; the quote keeps their order."
+    },
+    "vendor_confirmation": {
+      "type": "object",
+      "description": "The vendor's written confirmation: confirmation_ref, written, valid_until, lines of line_id, unit_price and fulfillment_date, credit_terms and conditions."
+    },
+    "operator_approval": {
+      "type": "object",
+      "description": "The operator's recorded decision: decision (approved, rejected or pending), approver_ref and floor_override."
+    },
+    "prior_quote": {
+      "type": "object",
+      "description": "Optional: the earlier quote for the same opportunity, with revision, accepted, currency, price_list_version, lines, credit_terms and conditions."
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false
+}

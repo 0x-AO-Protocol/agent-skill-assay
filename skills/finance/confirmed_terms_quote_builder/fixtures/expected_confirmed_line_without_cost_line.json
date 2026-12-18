@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_CONFIRMED_LINE",
+    "detail": {
+      "reason": "no_cost_line",
+      "path": "vendor_confirmation.lines[2].line_id"
+    }
+  }
+}

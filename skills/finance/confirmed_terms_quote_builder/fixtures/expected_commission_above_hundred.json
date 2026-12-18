@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "INVALID_AMOUNT",
+    "detail": {
+      "reason": "above_limit",
+      "path": "commission_percent"
+    }
+  }
+}

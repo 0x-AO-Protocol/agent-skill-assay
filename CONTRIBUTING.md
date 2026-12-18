@@ -422,10 +422,10 @@ Place each skill under one top-level directory under `skills/`. Use an existing 
 | `data_engineering` | Datasets, generation, ETL-style tooling | 0 |
 | `defi` | On-chain trading and agent wallet execution | 0 |
 | `dev_tools` | Developer workflows, issue resolution, repo tooling | [1](docs/skills/README.md#dev-tools) |
-| `finance` | Blockchain, risk, financial analysis | [10](docs/skills/README.md#finance) |
+| `finance` | Blockchain, risk, financial analysis | [11](docs/skills/README.md#finance) |
 | `monitoring` | Agent loop observability, budget gates, task control | [2](docs/skills/README.md#monitoring) |
 | `office` | Documents, productivity, email | [3](docs/skills/README.md#office) |
-| `optimization` | Middleware, compression, efficiency | 0 |
+| `optimization` | Middleware, compression, efficiency | [1](docs/skills/README.md#optimization) |
 | `security` | Offline, local-first defenses for untrusted input reaching agents | [1](docs/skills/README.md#security) |
 | `wellness` | Coaching guardrails, mental health support | [1](docs/skills/README.md#wellness) |
 <!-- registry-sync:end categories -->

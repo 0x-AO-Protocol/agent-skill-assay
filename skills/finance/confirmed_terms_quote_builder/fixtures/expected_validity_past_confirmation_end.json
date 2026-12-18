@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "VALIDITY_BEYOND_CONFIRMATION",
+    "detail": {
+      "reason": "after_confirmation_end",
+      "path": "validity_days"
+    }
+  }
+}

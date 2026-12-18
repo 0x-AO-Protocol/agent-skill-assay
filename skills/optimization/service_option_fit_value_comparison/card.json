@@ -1,0 +1,37 @@
+{
+  "name": "Service Option Fit Value Comparison",
+  "description": "Compares two or more service options against a customer's requirements and returns each option's fit, value and overall scores, margin mark and rank, a summary and the highest-ranked eligible option's identifier or null if none qualifies, for a person to review.",
+  "issuer": {
+    "name": "Masa",
+    "email": "masa88keith@gmail.com",
+    "github": "mrmasa88",
+    "org": "AO"
+  },
+  "icon": "file-text",
+  "color": "#7c3aed",
+  "ui_schema": {
+    "type": "card",
+    "fields": [
+      {
+        "key": "review_status",
+        "label": "Review status"
+      },
+      {
+        "key": "recommended_option_id",
+        "label": "Suggested option"
+      },
+      {
+        "key": "weights_applied.fit",
+        "label": "Fit weight"
+      },
+      {
+        "key": "weights_applied.value",
+        "label": "Value weight"
+      },
+      {
+        "key": "summary",
+        "label": "Summary"
+      }
+    ]
+  }
+}

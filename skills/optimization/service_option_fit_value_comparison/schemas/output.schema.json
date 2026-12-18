@@ -1,0 +1,590 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Service option fit value comparison result",
+  "description": "The schemas in `schemas/` describe the request and the result for callers; the skill itself checks every rule of `instructions.md` and answers a request that breaks one with an error envelope.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "completed"
+        },
+        "review_status": {
+          "const": "pending_operator_review"
+        },
+        "recommended_option_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "weights_applied": {
+          "type": "object",
+          "properties": {
+            "fit": {
+              "type": "string",
+              "pattern": "^(0|1)(\\.[0-9]{1,4})?$(?![\\s\\S])"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^(0|1)(\\.[0-9]{1,4})?$(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "fit",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "options_assessed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "option_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$(?![\\s\\S])"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$(?![\\s\\S])"
+              },
+              "price": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,2})?$(?![\\s\\S])"
+              },
+              "total_cost": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,2})?$(?![\\s\\S])"
+              },
+              "margin_percent": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,2})(\\.[0-9]{1,2})?$(?![\\s\\S])"
+              },
+              "below_minimum_margin": {
+                "type": "boolean"
+              },
+              "fit_score": {
+                "type": "string",
+                "pattern": "^(?:([0-9]|[1-9][0-9])\\.[0-9]{2}|100\\.00)$(?![\\s\\S])"
+              },
+              "value_score": {
+                "type": "string",
+                "pattern": "^(?:([0-9]|[1-9][0-9])\\.[0-9]{2}|100\\.00)$(?![\\s\\S])"
+              },
+              "overall_score": {
+                "type": "string",
+                "pattern": "^(?:([0-9]|[1-9][0-9])\\.[0-9]{2}|100\\.00)$(?![\\s\\S])"
+              },
+              "rank": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "requirement_mapping": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "requirement_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$(?![\\s\\S])"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "met",
+                        "partial",
+                        "missed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "requirement_id",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 100
+              }
+            },
+            "required": [
+              "option_id",
+              "label",
+              "currency",
+              "price",
+              "total_cost",
+              "margin_percent",
+              "below_minimum_margin",
+              "fit_score",
+              "value_score",
+              "overall_score",
+              "rank",
+              "requirement_mapping"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 20
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "review_status",
+        "recommended_option_id",
+        "weights_applied",
+        "options_assessed",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "INVALID_REQUEST"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "wrong_type"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "INVALID_REQUEST"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "missing_field"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "INVALID_REQUEST"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "unknown_field"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "INVALID_REQUEST"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "count_out_of_bounds"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "INVALID_REQUEST"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "invalid_value"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "INVALID_AMOUNT"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "invalid_amount"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "INVALID_AMOUNT"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "not_above_zero"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "INVALID_AMOUNT"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "above_limit"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "DUPLICATE_IDENTIFIER"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "duplicate_value"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "UNMAPPABLE_REQUIREMENT"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "not_in_catalog"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "UNKNOWN_FEATURE"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "not_in_catalog"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "CURRENCY_MIX"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "currency_mix"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "WEIGHTS_INVALID"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "sum_not_one"
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^[a-z_]+(?:\\[[0-9]+\\])?(?:\\.[a-z_]+(?:\\[[0-9]+\\])?)*$(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "path"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "INTERNAL_ERROR"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "internal_error"
+                    },
+                    "exception": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "exception"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

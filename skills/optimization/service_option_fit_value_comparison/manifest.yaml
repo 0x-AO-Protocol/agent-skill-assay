@@ -1,0 +1,78 @@
+name: optimization/service_option_fit_value_comparison
+version: 0.1.0
+description: "Compares two or more service options against a customer's requirements and returns each option's fit, value and overall scores, margin mark and rank, a summary and the highest-ranked eligible option's identifier or null if none qualifies, for a person to review. The skill is deterministic and makes no model call; the repository's determinism guards are pre-merge checks. From a catalogue of feature identifiers, the customer's requirements (each naming the catalogued features it needs, with a priority), two or more service options (each declaring the catalogued features it offers, fully or partly, and carrying cost figures computed upstream), a minimum margin and optional weights, the skill states, for every requirement and every option, whether the option meets, partly meets or misses the requirement; computes each option's fit, value and overall scores; marks each option whose supplied margin percentage is below the minimum, and keeps it; ranks all options and suggests the best-ranked option that is not marked, or none; composes a short summary using one of two fixed templates; and returns every option, in input order, with the suggestion, the weights applied, the summary and the review status `pending_operator_review`. The skill reads no requirement text and no option label to decide anything except whether each is valid one-line text: each status follows from the features each requirement names and the coverage each option declares for them. It uses the supplied cost figures as given and never recomputes or changes them. Every completed result carries the review status `pending_operator_review`; the review itself, before any use in a proposal, belongs to the caller."
+short_description: "Compares two or more service options against a customer's requirements and returns each option's fit, value and overall scores, margin mark and rank, a summary and the highest-ranked eligible option's identifier or null if none qualifies, for a person to review."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: "80f0f3c9569dd28cb27d6638c317c443eb9eeb834883369adb60e26f834dfdfe"
+  authored_on: "2026-12-09"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids:
+    - 4.A.2.a.1.g.1
+category: optimization
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: ["compare_options"]
+      description: "The action to run; the only value is compare_options."
+    feature_catalog:
+      type: array
+      description: "The catalogue of features (1 to 500), each with feature_id and label; requirements and options refer to its identifiers."
+    customer_requirements:
+      type: array
+      description: "The customer's requirements (1 to 100), each with requirement_id, text, priority (high, medium or low) and feature_refs; the mapping keeps their order."
+    options:
+      type: array
+      description: "The service options (2 to 20), each with option_id, label, features and cost_sheet; the result keeps their order."
+    minimum_margin_percent:
+      type: string
+      description: "The minimum margin percentage; an option whose supplied margin is below it is marked and never suggested."
+    weights:
+      type: object
+      description: "Optional: the weights fit and value, whose sum is exactly 1; without them, 0.6 and 0.4 apply."
+  required: [action]
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: "completed for a comparison, or error for a contract violation or an unexpected internal fault (INTERNAL_ERROR)."
+  review_status:
+    type: string
+    description: "Always pending_operator_review: the result is for a person to review before any use in a proposal."
+  recommended_option_id:
+    type: ["string","null"]
+    description: "The suggested option, or null when every option is below the minimum margin."
+  weights_applied:
+    type: object
+    description: "The weights fit and value as supplied, or 0.6 and 0.4 when no weights are supplied."
+  options_assessed:
+    type: array
+    description: "One assessment per option, in input order, with its supplied figures, margin mark, scores, rank and requirement statuses."
+  summary:
+    type: string
+    description: "The summary, rendered from one of the two fixed templates."
+constitution: |
+  1. The skill is deterministic and makes no model call; the repository's determinism guards are pre-merge checks.
+  2. The skill reads no requirement text and no option label to decide anything except whether each is valid one-line text: each status follows from the features each requirement names and the coverage each option declares for them. It uses the supplied cost figures as given and never recomputes or changes them.
+  3. Every completed result carries the review status `pending_operator_review`; the review itself, before any use in a proposal, belongs to the caller.
+  4. The checks run in the fixed order of the error registry; the first failing check decides the code, and nothing after it runs.
+  5. The braces mark slots only; the summary holds no braces. The slots hold only counts, scores, option identifiers (which have an ASCII grammar), the word `none` and the minimum margin rendered with two decimals; no option label and no requirement text enters the summary.
+presentation:
+  icon: file-text
+  color: "#7c3aed"

@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "DUPLICATE_IDENTIFIER",
+    "detail": {
+      "reason": "duplicate_value",
+      "path": "options[1].option_id"
+    }
+  }
+}

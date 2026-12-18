@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-skill-assay"
-version = "0.1.7"
+version = "0.1.8"
 description = "AO registry and runtime for modular agent skills."
 readme = "README.md"
 authors = [
@@ -86,6 +86,8 @@ monitoring = []
 
 office = []
 
+optimization = []
+
 security = []
 
 wellness = [
@@ -103,6 +105,8 @@ dev_tools_upgrade_gate = []
 finance_approved_financial_model_runner = []
 
 finance_closing_statement_draft_package_assembler = []
+
+finance_confirmed_terms_quote_builder = []
 
 finance_decision_risk_findings_draft_compiler = []
 
@@ -129,6 +133,8 @@ office_docx_renderer = []
 office_outreach_manager = []
 
 office_underwriting_condition_reply_tracker = []
+
+optimization_service_option_fit_value_comparison = []
 
 security_prompt_injection_firewall = []
 

@@ -1,0 +1,131 @@
+{
+  "action": "compare_options",
+  "feature_catalog": [
+    {
+      "feature_id": "F-ONSITE",
+      "label": "On-site support"
+    },
+    {
+      "feature_id": "F-REMOTE",
+      "label": "Remote support"
+    },
+    {
+      "feature_id": "F-24X7",
+      "label": "Round-the-clock coverage"
+    },
+    {
+      "feature_id": "F-SLA4",
+      "label": "Four-hour response"
+    },
+    {
+      "feature_id": "F-REPORT",
+      "label": "Monthly service report"
+    }
+  ],
+  "customer_requirements": [
+    {
+      "requirement_id": "R1",
+      "text": "Support is available at night and at weekends.",
+      "priority": "high",
+      "feature_refs": [
+        "F-24X7"
+      ]
+    },
+    {
+      "requirement_id": "R2",
+      "text": "An engineer arrives on site within four hours.",
+      "priority": "high",
+      "feature_refs": [
+        "F-ONSITE",
+        "F-SLA4"
+      ]
+    },
+    {
+      "requirement_id": "R3",
+      "text": "A monthly report on service levels.",
+      "priority": "low",
+      "feature_refs": [
+        "F-REPORT"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "option_id": "OPT-A",
+      "label": "Standard plan",
+      "features": [
+        {
+          "feature_id": "F-REMOTE",
+          "coverage": "full"
+        },
+        {
+          "feature_id": "F-REPORT",
+          "coverage": "full"
+        },
+        {
+          "feature_id": "F-SLA4",
+          "coverage": "partial"
+        }
+      ],
+      "cost_sheet": {
+        "total_cost": "8000.00",
+        "price": "10000.00",
+        "margin_percent": "20.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "option_id": "OPT-B",
+      "label": "Premium plan",
+      "features": [
+        {
+          "feature_id": "F-24X7",
+          "coverage": "full"
+        },
+        {
+          "feature_id": "F-ONSITE",
+          "coverage": "full"
+        },
+        {
+          "feature_id": "F-SLA4",
+          "coverage": "full"
+        },
+        {
+          "feature_id": "F-REPORT",
+          "coverage": "full"
+        }
+      ],
+      "cost_sheet": {
+        "total_cost": "11700.00",
+        "price": "15000.00",
+        "margin_percent": "22.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "option_id": "OPT-C",
+      "label": "Hybrid plan",
+      "features": [
+        {
+          "feature_id": "F-24X7",
+          "coverage": "partial"
+        },
+        {
+          "feature_id": "F-ONSITE",
+          "coverage": "full"
+        },
+        {
+          "feature_id": "F-REPORT",
+          "coverage": "partial"
+        }
+      ],
+      "cost_sheet": {
+        "total_cost": "9100.00",
+        "price": "12500.00",
+        "margin_percent": "27.20",
+        "currency": "USD"
+      }
+    }
+  ],
+  "minimum_margin_percent": "21"
+}

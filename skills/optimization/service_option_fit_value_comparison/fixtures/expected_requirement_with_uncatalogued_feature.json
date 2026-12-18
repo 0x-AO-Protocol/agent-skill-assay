@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNMAPPABLE_REQUIREMENT",
+    "detail": {
+      "reason": "not_in_catalog",
+      "path": "customer_requirements[1].feature_refs[0]"
+    }
+  }
+}

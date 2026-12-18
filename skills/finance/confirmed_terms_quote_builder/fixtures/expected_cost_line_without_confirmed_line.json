@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNCONFIRMED_LINE",
+    "detail": {
+      "reason": "no_confirmed_line",
+      "path": "cost_sheet.lines[2].line_id"
+    }
+  }
+}
