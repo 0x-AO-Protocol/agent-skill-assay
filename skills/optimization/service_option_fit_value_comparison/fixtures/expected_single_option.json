@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "INVALID_REQUEST",
+    "detail": {
+      "reason": "count_out_of_bounds",
+      "path": "options"
+    }
+  }
+}

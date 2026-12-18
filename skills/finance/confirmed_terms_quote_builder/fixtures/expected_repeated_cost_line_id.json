@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "DUPLICATE_IDENTIFIER",
+    "detail": {
+      "reason": "duplicate_value",
+      "path": "cost_sheet.lines[1].line_id"
+    }
+  }
+}

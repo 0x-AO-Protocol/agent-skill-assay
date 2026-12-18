@@ -1,0 +1,70 @@
+{
+  "action": "compare_options",
+  "feature_catalog": [
+    {
+      "feature_id": "F-CLEAN",
+      "label": "Daily cleaning"
+    },
+    {
+      "feature_id": "F-DEEP",
+      "label": "Quarterly deep clean"
+    }
+  ],
+  "customer_requirements": [
+    {
+      "requirement_id": "K1",
+      "text": "Cleaning on every working day.",
+      "priority": "high",
+      "feature_refs": [
+        "F-CLEAN"
+      ]
+    },
+    {
+      "requirement_id": "K2",
+      "text": "A deep clean each quarter.",
+      "priority": "low",
+      "feature_refs": [
+        "F-DEEP"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "option_id": "OPT-X",
+      "label": "Basic cleaning",
+      "features": [
+        {
+          "feature_id": "F-CLEAN",
+          "coverage": "full"
+        }
+      ],
+      "cost_sheet": {
+        "total_cost": "3900.00",
+        "price": "4800.00",
+        "margin_percent": "18.75",
+        "currency": "GBP"
+      }
+    },
+    {
+      "option_id": "OPT-Y",
+      "label": "Full cleaning",
+      "features": [
+        {
+          "feature_id": "F-CLEAN",
+          "coverage": "full"
+        },
+        {
+          "feature_id": "F-DEEP",
+          "coverage": "full"
+        }
+      ],
+      "cost_sheet": {
+        "total_cost": "4500.00",
+        "price": "6000.00",
+        "margin_percent": "25.00",
+        "currency": "EUR"
+      }
+    }
+  ],
+  "minimum_margin_percent": "30"
+}

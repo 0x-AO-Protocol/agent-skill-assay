@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Service option fit value comparison request",
+  "description": "The schemas in `schemas/` describe the request and the result for callers; the skill itself checks every rule of `instructions.md` and answers a request that breaks one with an error envelope.",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "compare_options"
+      ],
+      "description": "The action to run; the only value is compare_options."
+    },
+    "feature_catalog": {
+      "type": "array",
+      "description": "The catalogue of features (1 to 500), each with feature_id and label; requirements and options refer to its identifiers."
+    },
+    "customer_requirements": {
+      "type": "array",
+      "description": "The customer's requirements (1 to 100), each with requirement_id, text, priority (high, medium or low) and feature_refs; the mapping keeps their order."
+    },
+    "options": {
+      "type": "array",
+      "description": "The service options (2 to 20), each with option_id, label, features and cost_sheet; the result keeps their order."
+    },
+    "minimum_margin_percent": {
+      "type": "string",
+      "description": "The minimum margin percentage; an option whose supplied margin is below it is marked and never suggested."
+    },
+    "weights": {
+      "type": "object",
+      "description": "Optional: the weights fit and value, whose sum is exactly 1; without them, 0.6 and 0.4 apply."
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false
+}

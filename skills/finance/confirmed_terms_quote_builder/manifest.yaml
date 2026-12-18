@@ -1,0 +1,98 @@
+name: finance/confirmed_terms_quote_builder
+version: 0.1.0
+description: "Builds a sales quote from an opportunity's cost lines and the vendor's written confirmation of prices, dates and terms, with its status, a correction notice and an account log entry. The skill is deterministic and makes no model call; the repository's determinism guards are pre-merge checks. From an opportunity's cost lines, the vendor's written confirmation of prices, dates and terms, the floor values, the operator's recorded decision and, when there is one, the earlier quote for the same opportunity, the skill pairs every cost line with its confirmed line, prices each line at its confirmed unit price, totals the prices and the costs, computes the margin, the margin percentage, the commission amount and the end of the validity window, derives the quote's status and blocking reasons from the recorded decision and the two floors, compares the quote with the earlier quote, and returns the quote, a correction notice and an account log entry dated to the issue date. The skill never waits and never pauses: the operator's decision is an input. A quote is `released` only when that input records an approval. Every unit price, fulfillment date, credit term and condition in the quote is taken from the confirmation, never from the earlier quote."
+short_description: "Builds a sales quote from an opportunity's cost lines and the vendor's written confirmation of prices, dates and terms, with its status, a correction notice and an account log entry."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: "977eafd9ec4e26a36eac7392849933ecf482374ff2cb4b42cb247696b86ecef2"
+  authored_on: "2026-12-09"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids:
+    - 4.A.2.b.1.a.3
+category: finance
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: ["build_quote"]
+      description: "The action to run; the only value is build_quote."
+    opportunity_ref:
+      type: string
+      description: "The reference of the opportunity; the quote reference is built from it."
+    account_ref:
+      type: string
+      description: "The reference of the customer account the quote is logged against."
+    currency:
+      type: string
+      description: "The currency of every amount of the cost sheet, the confirmation and the quote; the earlier quote carries its own."
+    price_list_version:
+      type: string
+      description: "The version label of the price list the cost lines come from, returned on the quote."
+    issue_date:
+      type: string
+      description: "The issue date of the quote, as YYYY-MM-DD; the validity window starts on it."
+    validity_days:
+      type: integer
+      description: "The length of the validity window in calendar days, a JSON integer from 1 to 365."
+    commission_percent:
+      type: string
+      description: "The commission percentage applied to the quote total, at most 100."
+    floor_thresholds:
+      type: object
+      description: "The two floors, minimum_margin_percent and minimum_commission_percent."
+    cost_sheet:
+      type: object
+      description: "The cost sheet, an object whose lines (1 to 200) give line_id, sku, description, quantity and unit_cost; the quote keeps their order."
+    vendor_confirmation:
+      type: object
+      description: "The vendor's written confirmation: confirmation_ref, written, valid_until, lines of line_id, unit_price and fulfillment_date, credit_terms and conditions."
+    operator_approval:
+      type: object
+      description: "The operator's recorded decision: decision (approved, rejected or pending), approver_ref and floor_override."
+    prior_quote:
+      type: object
+      description: "Optional: the earlier quote for the same opportunity, with revision, accepted, currency, price_list_version, lines, credit_terms and conditions."
+  required: [action]
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: "completed for a quote, or error for a contract violation or an unexpected internal fault (INTERNAL_ERROR)."
+  quote_status:
+    type: string
+    description: "The status of the quote: released, held or rejected."
+  blocking_reasons:
+    type: array
+    description: "The reasons the quote may not go out, in the fixed order; empty exactly when the quote is released."
+  quote:
+    type: object
+    description: "The quote, with its reference, revision, terms, lines, totals, margin, commission, credit terms and conditions."
+  correction_notice:
+    type: object
+    description: "The comparison with the earlier quote: prior_quote_ref (null without an earlier quote), prior_superseded and changed_fields in comparison order."
+  account_log_entry:
+    type: object
+    description: "The entry for the account record, dated to the issue date, with its event and the approver's reference (null when the decision is pending)."
+constitution: |
+  1. The skill is deterministic and makes no model call; the repository's determinism guards are pre-merge checks.
+  2. The skill never waits and never pauses: the operator's decision is an input. A quote is `released` only when that input records an approval.
+  3. Every unit price, fulfillment date, credit term and condition in the quote is taken from the confirmation, never from the earlier quote.
+  4. The checks run in the fixed order of the error registry; the first failing check decides the code, and nothing after it runs.
+presentation:
+  icon: file-text
+  color: "#7c3aed"

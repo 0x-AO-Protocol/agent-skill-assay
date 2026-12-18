@@ -1,0 +1,66 @@
+{
+  "status": "completed",
+  "review_status": "pending_operator_review",
+  "recommended_option_id": "OPT-1",
+  "weights_applied": {
+    "fit": "0.5",
+    "value": "0.5"
+  },
+  "options_assessed": [
+    {
+      "option_id": "OPT-1",
+      "label": "Package one",
+      "currency": "EUR",
+      "price": "20000.00",
+      "total_cost": "15000.00",
+      "margin_percent": "25.00",
+      "below_minimum_margin": false,
+      "fit_score": "100.00",
+      "value_score": "57.14",
+      "overall_score": "78.57",
+      "rank": 1,
+      "requirement_mapping": [
+        {
+          "requirement_id": "Q1",
+          "status": "met"
+        },
+        {
+          "requirement_id": "Q2",
+          "status": "met"
+        },
+        {
+          "requirement_id": "Q3",
+          "status": "met"
+        }
+      ]
+    },
+    {
+      "option_id": "OPT-2",
+      "label": "Package two",
+      "currency": "EUR",
+      "price": "11428.00",
+      "total_cost": "9370.96",
+      "margin_percent": "18.00",
+      "below_minimum_margin": false,
+      "fit_score": "57.14",
+      "value_score": "100.00",
+      "overall_score": "78.57",
+      "rank": 2,
+      "requirement_mapping": [
+        {
+          "requirement_id": "Q1",
+          "status": "met"
+        },
+        {
+          "requirement_id": "Q2",
+          "status": "partial"
+        },
+        {
+          "requirement_id": "Q3",
+          "status": "missed"
+        }
+      ]
+    }
+  ],
+  "summary": "2 options compared against 3 requirements. Suggested option OPT-1: overall 78.57, fit 100.00, value 57.14. Below the minimum margin: none. Pending operator review."
+}

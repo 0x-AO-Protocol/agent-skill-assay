@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "CURRENCY_MIX",
+    "detail": {
+      "reason": "currency_mix",
+      "path": "options[1].cost_sheet.currency"
+    }
+  }
+}

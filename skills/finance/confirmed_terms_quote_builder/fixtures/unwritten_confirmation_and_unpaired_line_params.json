@@ -1,0 +1,69 @@
+{
+  "action": "build_quote",
+  "opportunity_ref": "OPP-4471",
+  "account_ref": "ACC-2093",
+  "currency": "USD",
+  "price_list_version": "2026.2",
+  "issue_date": "2026-12-05",
+  "validity_days": 30,
+  "commission_percent": "5",
+  "floor_thresholds": {
+    "minimum_margin_percent": "35",
+    "minimum_commission_percent": "3"
+  },
+  "cost_sheet": {
+    "lines": [
+      {
+        "line_id": "CL-1",
+        "sku": "SVC-SETUP",
+        "description": "Initial setup",
+        "quantity": "1",
+        "unit_cost": "130.00"
+      },
+      {
+        "line_id": "CL-2",
+        "sku": "SVC-HOUR",
+        "description": "Consulting hours",
+        "quantity": "12",
+        "unit_cost": "62.00"
+      },
+      {
+        "line_id": "CL-3",
+        "sku": "SVC-SUPPORT",
+        "description": "Support retainer",
+        "quantity": "6",
+        "unit_cost": "19.00"
+      }
+    ]
+  },
+  "vendor_confirmation": {
+    "confirmation_ref": "VC-8812",
+    "written": false,
+    "valid_until": "2027-01-31",
+    "lines": [
+      {
+        "line_id": "CL-1",
+        "unit_price": "275.00",
+        "fulfillment_date": "2027-01-11"
+      },
+      {
+        "line_id": "CL-2",
+        "unit_price": "99.50",
+        "fulfillment_date": "2027-01-18"
+      }
+    ],
+    "credit_terms": {
+      "payment_due_days": 30,
+      "deposit_percent": "20"
+    },
+    "conditions": [
+      "Work is performed on weekdays during business hours.",
+      "Travel outside the metro area is billed separately."
+    ]
+  },
+  "operator_approval": {
+    "decision": "approved",
+    "approver_ref": "OPR-17",
+    "floor_override": false
+  }
+}

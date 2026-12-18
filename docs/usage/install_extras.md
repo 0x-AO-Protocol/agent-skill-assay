@@ -25,9 +25,10 @@ dependency.
 | `compliance` | `compliance/regulation_watch`, `compliance/scoped_risk_literature_scan` | *(none today)* |
 | `creative` | `creative/diagram_renderer` | *(none today)* |
 | `dev_tools` | `dev_tools/upgrade_gate` | *(none today)* |
-| `finance` | `finance/approved_financial_model_runner`, `finance/closing_statement_draft_package_assembler`, `finance/decision_risk_findings_draft_compiler`, `finance/forecast_output_conclusion_drafter`, `finance/investment_candidate_screening_shortlist`, `finance/period_close`, `finance/policy_bound_purchase_staging`, `finance/risk_position_board_report_drafter`, `finance/service_configuration_cost_sheet`, `finance/taxpayer_position_assessment_builder` | *(none today)* |
+| `finance` | `finance/approved_financial_model_runner`, `finance/closing_statement_draft_package_assembler`, `finance/confirmed_terms_quote_builder`, `finance/decision_risk_findings_draft_compiler`, `finance/forecast_output_conclusion_drafter`, `finance/investment_candidate_screening_shortlist`, `finance/period_close`, `finance/policy_bound_purchase_staging`, `finance/risk_position_board_report_drafter`, `finance/service_configuration_cost_sheet`, `finance/taxpayer_position_assessment_builder` | *(none today)* |
 | `monitoring` | `monitoring/business_diagnostic`, `monitoring/kpi_gate` | *(none today)* |
 | `office` | `office/docx_renderer`, `office/outreach_manager`, `office/underwriting_condition_reply_tracker` | *(none today)* |
+| `optimization` | `optimization/service_option_fit_value_comparison` | *(none today)* |
 | `security` | `security/prompt_injection_firewall` | *(none today)* |
 | `wellness` | `wellness/mental_coach` | `google-genai` |
 <!-- registry-sync:end category-extras -->
@@ -43,6 +44,7 @@ dependency.
 | `dev_tools_upgrade_gate` | `dev_tools/upgrade_gate` | *(none today)* |
 | `finance_approved_financial_model_runner` | `finance/approved_financial_model_runner` | *(none today)* |
 | `finance_closing_statement_draft_package_assembler` | `finance/closing_statement_draft_package_assembler` | *(none today)* |
+| `finance_confirmed_terms_quote_builder` | `finance/confirmed_terms_quote_builder` | *(none today)* |
 | `finance_decision_risk_findings_draft_compiler` | `finance/decision_risk_findings_draft_compiler` | *(none today)* |
 | `finance_forecast_output_conclusion_drafter` | `finance/forecast_output_conclusion_drafter` | *(none today)* |
 | `finance_investment_candidate_screening_shortlist` | `finance/investment_candidate_screening_shortlist` | *(none today)* |
@@ -56,6 +58,7 @@ dependency.
 | `office_docx_renderer` | `office/docx_renderer` | *(none today)* |
 | `office_outreach_manager` | `office/outreach_manager` | *(none today)* |
 | `office_underwriting_condition_reply_tracker` | `office/underwriting_condition_reply_tracker` | *(none today)* |
+| `optimization_service_option_fit_value_comparison` | `optimization/service_option_fit_value_comparison` | *(none today)* |
 | `security_prompt_injection_firewall` | `security/prompt_injection_firewall` | *(none today)* |
 | `wellness_mental_coach` | `wellness/mental_coach` | `google-genai` |
 <!-- registry-sync:end skill-extras -->

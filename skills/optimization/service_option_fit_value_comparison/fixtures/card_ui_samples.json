@@ -1,0 +1,93 @@
+{
+  "status": "completed",
+  "review_status": "pending_operator_review",
+  "recommended_option_id": "OPT-B",
+  "weights_applied": {
+    "fit": "0.6",
+    "value": "0.4"
+  },
+  "options_assessed": [
+    {
+      "option_id": "OPT-A",
+      "label": "Standard plan",
+      "currency": "USD",
+      "price": "10000.00",
+      "total_cost": "8000.00",
+      "margin_percent": "20.00",
+      "below_minimum_margin": true,
+      "fit_score": "35.71",
+      "value_score": "100.00",
+      "overall_score": "61.43",
+      "rank": 3,
+      "requirement_mapping": [
+        {
+          "requirement_id": "R1",
+          "status": "missed"
+        },
+        {
+          "requirement_id": "R2",
+          "status": "partial"
+        },
+        {
+          "requirement_id": "R3",
+          "status": "met"
+        }
+      ]
+    },
+    {
+      "option_id": "OPT-B",
+      "label": "Premium plan",
+      "currency": "USD",
+      "price": "15000.00",
+      "total_cost": "11700.00",
+      "margin_percent": "22.00",
+      "below_minimum_margin": false,
+      "fit_score": "100.00",
+      "value_score": "66.67",
+      "overall_score": "86.67",
+      "rank": 1,
+      "requirement_mapping": [
+        {
+          "requirement_id": "R1",
+          "status": "met"
+        },
+        {
+          "requirement_id": "R2",
+          "status": "met"
+        },
+        {
+          "requirement_id": "R3",
+          "status": "met"
+        }
+      ]
+    },
+    {
+      "option_id": "OPT-C",
+      "label": "Hybrid plan",
+      "currency": "USD",
+      "price": "12500.00",
+      "total_cost": "9100.00",
+      "margin_percent": "27.20",
+      "below_minimum_margin": false,
+      "fit_score": "50.00",
+      "value_score": "80.00",
+      "overall_score": "62.00",
+      "rank": 2,
+      "requirement_mapping": [
+        {
+          "requirement_id": "R1",
+          "status": "partial"
+        },
+        {
+          "requirement_id": "R2",
+          "status": "partial"
+        },
+        {
+          "requirement_id": "R3",
+          "status": "partial"
+        }
+      ]
+    }
+  ],
+  "summary": "3 options compared against 3 requirements. Suggested option OPT-B: overall 86.67, fit 100.00, value 66.67. Below the minimum margin: OPT-A. Pending operator review."
+}

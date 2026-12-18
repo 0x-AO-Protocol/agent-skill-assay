@@ -1,0 +1,9 @@
+{
+  "status": "error",
+  "error": {
+    "code": "ZERO_TOTAL",
+    "detail": {
+      "reason": "zero_total"
+    }
+  }
+}

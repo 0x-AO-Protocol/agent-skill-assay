@@ -1,0 +1,94 @@
+{
+  "action": "compare_options",
+  "feature_catalog": [
+    {
+      "feature_id": "F-TRAIN",
+      "label": "Staff training"
+    },
+    {
+      "feature_id": "F-MIGR",
+      "label": "Data migration"
+    },
+    {
+      "feature_id": "F-HOST",
+      "label": "Managed hosting"
+    }
+  ],
+  "customer_requirements": [
+    {
+      "requirement_id": "Q1",
+      "text": "Training for the support team.",
+      "priority": "high",
+      "feature_refs": [
+        "F-TRAIN"
+      ]
+    },
+    {
+      "requirement_id": "Q2",
+      "text": "Existing records are moved to the new system.",
+      "priority": "medium",
+      "feature_refs": [
+        "F-MIGR"
+      ]
+    },
+    {
+      "requirement_id": "Q3",
+      "text": "The provider runs the hosting.",
+      "priority": "medium",
+      "feature_refs": [
+        "F-HOST"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "option_id": "OPT-1",
+      "label": "Package one",
+      "features": [
+        {
+          "feature_id": "F-TRAIN",
+          "coverage": "full"
+        },
+        {
+          "feature_id": "F-MIGR",
+          "coverage": "full"
+        },
+        {
+          "feature_id": "F-HOST",
+          "coverage": "full"
+        }
+      ],
+      "cost_sheet": {
+        "total_cost": "15000.00",
+        "price": "20000.00",
+        "margin_percent": "25.00",
+        "currency": "EUR"
+      }
+    },
+    {
+      "option_id": "OPT-2",
+      "label": "Package two",
+      "features": [
+        {
+          "feature_id": "F-TRAIN",
+          "coverage": "full"
+        },
+        {
+          "feature_id": "F-MIGR",
+          "coverage": "partial"
+        }
+      ],
+      "cost_sheet": {
+        "total_cost": "9370.96",
+        "price": "11428.00",
+        "margin_percent": "18.00",
+        "currency": "EUR"
+      }
+    }
+  ],
+  "minimum_margin_percent": "15",
+  "weights": {
+    "fit": "0.5",
+    "value": "0.5"
+  }
+}

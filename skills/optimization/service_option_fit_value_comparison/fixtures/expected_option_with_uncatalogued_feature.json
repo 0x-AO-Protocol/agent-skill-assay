@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_FEATURE",
+    "detail": {
+      "reason": "not_in_catalog",
+      "path": "options[1].features[1].feature_id"
+    }
+  }
+}

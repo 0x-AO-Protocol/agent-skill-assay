@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "PRIOR_QUOTE_ACCEPTED",
+    "detail": {
+      "reason": "prior_accepted",
+      "path": "prior_quote.accepted"
+    }
+  }
+}
