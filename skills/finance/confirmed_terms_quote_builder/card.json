@@ -1,0 +1,45 @@
+{
+  "name": "Confirmed Terms Quote Builder",
+  "description": "Builds a sales quote from an opportunity's cost lines and the vendor's written confirmation of prices, dates and terms, with its status, a correction notice and an account log entry.",
+  "issuer": {
+    "name": "Masa",
+    "email": "masa88keith@gmail.com",
+    "github": "mrmasa88",
+    "org": "AO"
+  },
+  "icon": "file-text",
+  "color": "#7c3aed",
+  "ui_schema": {
+    "type": "card",
+    "fields": [
+      {
+        "key": "quote_status",
+        "label": "Quote status"
+      },
+      {
+        "key": "quote.quote_ref",
+        "label": "Quote"
+      },
+      {
+        "key": "quote.total",
+        "label": "Total"
+      },
+      {
+        "key": "quote.margin_percent",
+        "label": "Margin (%)"
+      },
+      {
+        "key": "quote.commission_amount",
+        "label": "Commission"
+      },
+      {
+        "key": "quote.valid_until",
+        "label": "Valid until"
+      },
+      {
+        "key": "correction_notice.prior_superseded",
+        "label": "Supersedes earlier draft"
+      }
+    ]
+  }
+}

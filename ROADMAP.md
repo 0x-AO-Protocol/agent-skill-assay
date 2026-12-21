@@ -35,6 +35,8 @@ The v0.1 registry contains four AO-authored skills:
 | `finance/policy_bound_purchase_staging` | v0.1.7 | Registered |
 | `finance/risk_position_board_report_drafter` | v0.1.7 | Registered |
 | `finance/service_configuration_cost_sheet` | v0.1.7 | Registered |
+| `finance/confirmed_terms_quote_builder` | v0.1.8 | Registered |
+| `optimization/service_option_fit_value_comparison` | v0.1.8 | Registered |
 <!-- registry-sync:end releases -->
 
 ## Planned skills

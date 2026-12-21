@@ -1,0 +1,67 @@
+{
+  "status": "completed",
+  "quote_status": "released",
+  "blocking_reasons": [],
+  "quote": {
+    "quote_ref": "OPP-4471-R1",
+    "revision": 1,
+    "opportunity_ref": "OPP-4471",
+    "account_ref": "ACC-2093",
+    "currency": "USD",
+    "price_list_version": "2026.2",
+    "confirmation_ref": "VC-8812",
+    "issue_date": "2026-12-05",
+    "validity_days": 30,
+    "valid_until": "2027-01-04",
+    "lines": [
+      {
+        "line_id": "CL-1",
+        "sku": "SVC-SETUP",
+        "description": "Initial setup",
+        "quantity": "1",
+        "unit_price": "275.00",
+        "line_total": "275.00",
+        "fulfillment_date": "2027-01-11"
+      },
+      {
+        "line_id": "CL-2",
+        "sku": "SVC-HOUR",
+        "description": "Consulting hours",
+        "quantity": "12",
+        "unit_price": "99.50",
+        "line_total": "1194.00",
+        "fulfillment_date": "2027-01-18"
+      }
+    ],
+    "total": "1469.00",
+    "total_cost": "874.00",
+    "margin_amount": "595.00",
+    "margin_percent": "40.50",
+    "commission_percent": "5",
+    "commission_amount": "73.45",
+    "credit_terms": {
+      "payment_due_days": 30,
+      "deposit_percent": "20"
+    },
+    "conditions": [
+      "Work is performed on weekdays during business hours.",
+      "Travel outside the metro area is billed separately."
+    ]
+  },
+  "correction_notice": {
+    "prior_quote_ref": null,
+    "prior_superseded": false,
+    "changed_fields": []
+  },
+  "account_log_entry": {
+    "account_ref": "ACC-2093",
+    "entry_date": "2026-12-05",
+    "event": "quote_released",
+    "quote_ref": "OPP-4471-R1",
+    "opportunity_ref": "OPP-4471",
+    "total": "1469.00",
+    "currency": "USD",
+    "valid_until": "2027-01-04",
+    "approver_ref": "OPR-17"
+  }
+}

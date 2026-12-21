@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "CONFIRMATION_NOT_WRITTEN",
+    "detail": {
+      "reason": "not_written",
+      "path": "vendor_confirmation.written"
+    }
+  }
+}

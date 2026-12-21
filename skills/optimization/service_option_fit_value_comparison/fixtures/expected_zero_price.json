@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "INVALID_AMOUNT",
+    "detail": {
+      "reason": "not_above_zero",
+      "path": "options[0].cost_sheet.price"
+    }
+  }
+}
