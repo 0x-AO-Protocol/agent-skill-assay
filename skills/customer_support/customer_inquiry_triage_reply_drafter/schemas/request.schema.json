@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_support/customer_inquiry_triage_reply_drafter request",
+  "description": "the request and result shapes, for documentation; the checks, their order and their errors are those stated in `instructions.md`, and a request that the request schema accepts can still be refused.",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "triage",
+        "check_draft"
+      ]
+    },
+    "contact_ref": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 32,
+      "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+    },
+    "account_reference": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 32,
+      "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "call_transcript",
+        "email",
+        "secure_message",
+        "web_form"
+      ]
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000,
+      "pattern": "^[^\\u0000-\\u0009\\u000b-\\u001f\\u007f-\\u009f\\ud800-\\udfff]+(?![\\s\\S])"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 3,
+      "pattern": "^[a-z]{2,3}(?![\\s\\S])"
+    },
+    "default_reply_language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 3,
+      "pattern": "^[a-z]{2,3}(?![\\s\\S])"
+    },
+    "prior_case_reference": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 48,
+      "pattern": "^[A-Z0-9][A-Z0-9-]{2,47}(?![\\s\\S])"
+    },
+    "received_at": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 20,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"
+    },
+    "logged_at": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 20,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"
+    },
+    "reported_discrepancy": {
+      "type": "object",
+      "properties": {
+        "expected_amount": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 15,
+          "pattern": "^(0|[1-9][0-9]{0,11})\\.[0-9]{2}(?![\\s\\S])"
+        },
+        "observed_amount": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 15,
+          "pattern": "^(0|[1-9][0-9]{0,11})\\.[0-9]{2}(?![\\s\\S])"
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 3,
+          "pattern": "^[A-Z]{3}(?![\\s\\S])"
+        },
+        "transaction_date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"
+        },
+        "settled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "expected_amount",
+        "observed_amount",
+        "currency",
+        "transaction_date",
+        "settled"
+      ],
+      "additionalProperties": false
+    },
+    "contact_kind": {
+      "type": "string",
+      "enum": [
+        "question",
+        "complaint"
+      ]
+    },
+    "requires_legal_interpretation": {
+      "type": "boolean"
+    },
+    "legal_referral_ref": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 32,
+      "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+    },
+    "draft": {
+      "type": "object",
+      "properties": {
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\ud800-\\udfff]+(?![\\s\\S])"
+          }
+        }
+      },
+      "required": [
+        "paragraphs"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "reviewer_ref": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "decision"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "action",
+    "contact_ref",
+    "channel",
+    "content",
+    "language",
+    "received_at",
+    "logged_at",
+    "contact_kind",
+    "requires_legal_interpretation",
+    "legal_referral_ref"
+  ],
+  "additionalProperties": false
+}

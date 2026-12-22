@@ -1,0 +1,40 @@
+{
+  "name": "Regulated Technical Reply Drafter",
+  "description": "Build the scaffold of a technical reply to a customer question from declared supplier notes, regulatory references and authorized commercial wording, check the statements that the caller's agent writes into it, and assemble the reply for the operator's approval.",
+  "icon": "list",
+  "issuer": {
+    "name": "Masa",
+    "email": "masa88keith@gmail.com",
+    "github": "mrmasa88",
+    "org": "AO"
+  },
+  "ui_schema": {
+    "type": "card",
+    "fields": [
+      {
+        "key": "status",
+        "label": "Status"
+      },
+      {
+        "key": "action",
+        "label": "Action"
+      },
+      {
+        "key": "request_type",
+        "label": "Request type"
+      },
+      {
+        "key": "question_id",
+        "label": "Question"
+      },
+      {
+        "key": "draft_reference",
+        "label": "Draft reference"
+      },
+      {
+        "key": "approval_state",
+        "label": "Approval state"
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+    "status": "completed",
+    "ticket_status": "awaiting_justification",
+    "next_step": "supply_justification",
+    "ticket": null,
+    "validation": {
+        "checks": [
+            {
+                "check": "request_fields",
+                "result": "passed"
+            },
+            {
+                "check": "dates",
+                "result": "passed"
+            },
+            {
+                "check": "order_fields",
+                "result": "passed"
+            }
+        ]
+    },
+    "retention": null,
+    "justification_scaffold": {
+        "paragraph_count": {
+            "min": 1,
+            "max": 4
+        },
+        "paragraph_max_code_points": 1000,
+        "required_citations": [
+            {
+                "point": "conduct_standard",
+                "value": "suitability"
+            },
+            {
+                "point": "investment_objective",
+                "value": "growth"
+            },
+            {
+                "point": "risk_tolerance",
+                "value": "moderate"
+            },
+            {
+                "point": "time_horizon",
+                "value": "long"
+            },
+            {
+                "point": "liquidity_need",
+                "value": "low"
+            },
+            {
+                "point": "investment_experience",
+                "value": "limited"
+            }
+        ],
+        "bracketable_references": [
+            "CL-2041",
+            "ACCT-7782",
+            "ADV-115",
+            "RQ-90311",
+            "SYN-GROWTH-A"
+        ],
+        "admitted_figures": [
+            "250",
+            "41.20"
+        ]
+    }
+}

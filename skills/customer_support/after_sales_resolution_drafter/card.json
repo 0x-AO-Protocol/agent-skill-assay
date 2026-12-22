@@ -1,0 +1,37 @@
+{
+    "name": "After Sales Resolution Drafter",
+    "description": "Routes a client's after-sales issue by topic and checks the citations, caveats and figures of the reply that the caller's agent writes.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "life-buoy",
+    "color": "#305f8d",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {
+                "key": "routing_action",
+                "label": "Routing action"
+            },
+            {
+                "key": "within_response_window",
+                "label": "Within response window"
+            },
+            {
+                "key": "issue_tracking.state_on_release",
+                "label": "State on release"
+            },
+            {
+                "key": "escalation.required",
+                "label": "Escalation required"
+            },
+            {
+                "key": "expansion_lead.flagged",
+                "label": "Expansion lead flagged"
+            }
+        ]
+    }
+}

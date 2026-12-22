@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "CITATION_NOT_ALLOWED",
+    "detail": {
+      "reason": "source_not_allowed",
+      "path": "draft.sections[1].statements[0].cites[0]"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "ISSUE_ALREADY_CLOSED",
+        "detail": {
+            "reason": "issue_closed",
+            "path": "issue.status"
+        }
+    }
+}

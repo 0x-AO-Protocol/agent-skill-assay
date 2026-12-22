@@ -1,0 +1,20 @@
+{
+    "action": "triage",
+    "contact_ref": "CT-5521",
+    "account_reference": "ACC-3390",
+    "channel": "secure_message",
+    "content": "El cargo de mi compra fue mayor de lo que esperaba.",
+    "language": "es",
+    "received_at": "2026-11-20T09:14:00Z",
+    "logged_at": "2026-11-20T09:20:00Z",
+    "reported_discrepancy": {
+        "expected_amount": "120.00",
+        "observed_amount": "120.00",
+        "currency": "USD",
+        "transaction_date": "2026-11-03",
+        "settled": false
+    },
+    "contact_kind": "question",
+    "requires_legal_interpretation": false,
+    "legal_referral_ref": "LEG-02"
+}

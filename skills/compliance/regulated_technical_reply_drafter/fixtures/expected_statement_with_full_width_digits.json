@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNSUPPORTED_FIGURE",
+    "detail": {
+      "reason": "non_ascii_digit",
+      "path": "draft.sections[1].statements[0].text"
+    }
+  }
+}

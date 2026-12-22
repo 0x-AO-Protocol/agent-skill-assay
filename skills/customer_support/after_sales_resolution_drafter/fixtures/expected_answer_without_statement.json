@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "DRAFT_STRUCTURE_MISMATCH",
+        "detail": {
+            "reason": "statement_count",
+            "path": "draft.statements"
+        }
+    }
+}

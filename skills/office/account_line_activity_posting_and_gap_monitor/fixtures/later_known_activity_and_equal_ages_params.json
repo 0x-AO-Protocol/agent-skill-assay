@@ -1,0 +1,45 @@
+{
+  "action": "post_activity",
+  "run_date": "2027-04-30",
+  "period": "2027-04",
+  "gap_window_days": 7,
+  "accounts": [
+    {
+      "account_id": "ACC-1",
+      "lines": [
+        {
+          "line_id": "SUP-NORTH",
+          "currency": "EUR",
+          "last_known_activity": "2027-04-25"
+        },
+        {
+          "line_id": "SUP-WEST",
+          "currency": "EUR",
+          "last_known_activity": "2027-04-20"
+        }
+      ]
+    },
+    {
+      "account_id": "ACC-2",
+      "lines": [
+        {
+          "line_id": "SUP-NORTH",
+          "currency": "USD",
+          "last_known_activity": "2027-04-20"
+        }
+      ]
+    }
+  ],
+  "visit_notes": [],
+  "quotes": [
+    {
+      "quote_id": "QT-7",
+      "account_id": "ACC-1",
+      "line_id": "SUP-NORTH",
+      "activity_date": "2027-04-10",
+      "value": "300.00",
+      "currency": "EUR"
+    }
+  ],
+  "orders": []
+}

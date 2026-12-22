@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "ORDER_FIELDS_INCONSISTENT",
+        "detail": {
+            "reason": "price_absent",
+            "path": "request.limit_price"
+        }
+    }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Scheduled Literature Sample Dispatch",
+  "description": "Prepare a batch of planned literature and sample dispatches under an exclusion rule and a sample budget, and release its dispatch instructions and log entries on a recorded approval of that exact batch.",
+  "icon": "list",
+  "issuer": {
+    "name": "Masa",
+    "email": "masa88keith@gmail.com",
+    "github": "mrmasa88",
+    "org": "AO"
+  },
+  "ui_schema": {
+    "type": "card",
+    "fields": [
+      {
+        "key": "status",
+        "label": "Status"
+      },
+      {
+        "key": "batch_status",
+        "label": "Batch status"
+      },
+      {
+        "key": "batch_reference",
+        "label": "Batch reference"
+      },
+      {
+        "key": "dispatch_date",
+        "label": "Dispatch date"
+      },
+      {
+        "key": "budget_remaining_after",
+        "label": "Budget remaining"
+      },
+      {
+        "key": "record_count",
+        "label": "Log entries to write"
+      }
+    ]
+  }
+}

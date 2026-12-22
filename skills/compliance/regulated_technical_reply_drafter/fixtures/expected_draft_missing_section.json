@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "DRAFT_STRUCTURE_MISMATCH",
+    "detail": {
+      "reason": "section_mismatch",
+      "path": "draft.sections"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Account Line Activity Posting and Gap Monitor",
+  "description": "Build the account-line updates, the period's sales totals and the activity gaps from one day's visit notes, quotations and purchase orders, for the caller to post as one unit.",
+  "icon": "list",
+  "issuer": {
+    "name": "Masa",
+    "email": "masa88keith@gmail.com",
+    "github": "mrmasa88",
+    "org": "AO"
+  },
+  "ui_schema": {
+    "type": "card",
+    "fields": [
+      {
+        "key": "status",
+        "label": "Status"
+      },
+      {
+        "key": "run_date",
+        "label": "Run date"
+      },
+      {
+        "key": "period",
+        "label": "Period"
+      },
+      {
+        "key": "period_start",
+        "label": "Period start"
+      },
+      {
+        "key": "period_end",
+        "label": "Period end"
+      }
+    ]
+  }
+}

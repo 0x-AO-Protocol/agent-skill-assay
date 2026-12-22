@@ -1,0 +1,73 @@
+{
+  "status": "completed",
+  "run_date": "2027-05-03",
+  "period": "2027-Q2",
+  "period_start": "2027-04-01",
+  "period_end": "2027-06-30",
+  "account_updates": [],
+  "sales_totals": [
+    {
+      "account_id": "ACC-1",
+      "line_id": "SUP-NORTH",
+      "currency": "EUR",
+      "opening_total": "0.00",
+      "period_orders": "0.00",
+      "closing_total": "0.00"
+    },
+    {
+      "account_id": "ACC-1",
+      "line_id": "SUP-WEST",
+      "currency": "EUR",
+      "opening_total": "0.00",
+      "period_orders": "0.00",
+      "closing_total": "0.00"
+    },
+    {
+      "account_id": "ACC-2",
+      "line_id": "SUP-NORTH",
+      "currency": "USD",
+      "opening_total": "0.00",
+      "period_orders": "0.00",
+      "closing_total": "0.00"
+    },
+    {
+      "account_id": "ACC-2",
+      "line_id": "SUP-EAST",
+      "currency": "USD",
+      "opening_total": "0.00",
+      "period_orders": "0.00",
+      "closing_total": "0.00"
+    }
+  ],
+  "activity_gaps": [
+    {
+      "account_id": "ACC-2",
+      "line_id": "SUP-NORTH",
+      "reason": "no_recorded_activity",
+      "last_activity": null,
+      "age_days": null
+    },
+    {
+      "account_id": "ACC-2",
+      "line_id": "SUP-EAST",
+      "reason": "no_activity_within_window",
+      "last_activity": "2027-03-10",
+      "age_days": 54
+    },
+    {
+      "account_id": "ACC-1",
+      "line_id": "SUP-WEST",
+      "reason": "no_activity_within_window",
+      "last_activity": "2027-04-18",
+      "age_days": 15
+    }
+  ],
+  "summary": {
+    "accounts_updated": 0,
+    "lines_updated": 0,
+    "note_count": 0,
+    "quote_count": 0,
+    "order_count": 0,
+    "gaps_found": 3
+  }
+}

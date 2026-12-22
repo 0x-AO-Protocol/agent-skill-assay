@@ -1,0 +1,106 @@
+{
+    "status": "completed",
+    "ticket_status": "staged_for_review",
+    "next_step": "await_review",
+    "ticket": {
+        "ticket_ref": "TKT-RQ-90488",
+        "client_reference": "CL-3307",
+        "account_reference": "ACCT-1204",
+        "advisor_reference": "ADV-115",
+        "conduct_standard": "best_interest",
+        "request": {
+            "request_ref": "RQ-90488",
+            "instrument": "SYN-EQ-B",
+            "asset_class": "equity",
+            "side": "sell",
+            "quantity": "1200",
+            "order_type": "stop_limit",
+            "limit_price": "18.40",
+            "stop_price": "18.75",
+            "time_in_force": "good_till_cancelled",
+            "currency": "USD",
+            "received_at": "2028-02-29T15:30:00Z",
+            "solicitation": "solicited"
+        },
+        "client_profile": {
+            "investment_objective": "capital_preservation",
+            "risk_tolerance": "low",
+            "time_horizon": "medium",
+            "liquidity_need": "moderate",
+            "investment_experience": "good",
+            "post_trade_concentration_percent": "8.5"
+        },
+        "justification": "Under [conduct_standard=best_interest], selling 1,200 shares of [SYN-EQ-B] leaves the position at [post_trade_concentration_percent=8.5] percent of the account, in line with [investment_objective=capital_preservation] and [risk_tolerance=low] risk.\n\nThe stop at 18.75 and the limit at 18.40 protect against a fall over the [time_horizon=medium] horizon, given a [liquidity_need=moderate] liquidity need and [investment_experience=good] experience.",
+        "cited_points": [
+            {
+                "point": "conduct_standard",
+                "value": "best_interest"
+            },
+            {
+                "point": "investment_objective",
+                "value": "capital_preservation"
+            },
+            {
+                "point": "risk_tolerance",
+                "value": "low"
+            },
+            {
+                "point": "time_horizon",
+                "value": "medium"
+            },
+            {
+                "point": "liquidity_need",
+                "value": "moderate"
+            },
+            {
+                "point": "investment_experience",
+                "value": "good"
+            },
+            {
+                "point": "post_trade_concentration_percent",
+                "value": "8.5"
+            }
+        ],
+        "advisor_notes": null,
+        "staged_on": "2028-02-29"
+    },
+    "validation": {
+        "checks": [
+            {
+                "check": "request_fields",
+                "result": "passed"
+            },
+            {
+                "check": "dates",
+                "result": "passed"
+            },
+            {
+                "check": "order_fields",
+                "result": "passed"
+            },
+            {
+                "check": "justification_references",
+                "result": "passed"
+            },
+            {
+                "check": "justification_agreement",
+                "result": "passed"
+            },
+            {
+                "check": "justification_coverage",
+                "result": "passed"
+            },
+            {
+                "check": "justification_figures",
+                "result": "passed"
+            }
+        ]
+    },
+    "retention": {
+        "storage_location": "order-tickets/review",
+        "retention_years": 5,
+        "retention_start": "2028-02-29",
+        "retention_end": "2033-02-28"
+    },
+    "justification_scaffold": null
+}

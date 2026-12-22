@@ -1,0 +1,125 @@
+name: customer_support/after_sales_resolution_drafter
+version: 0.1.0
+description: |-
+  The skill takes a client's open issue, the client account with its prior resolutions, the documentation excerpts that the caller selected, the topics the operator answers, the topics reserved for the vendor and the response window. It returns the routing of the issue, whether the response window was kept, the issue's tracking, an escalation block and an expansion-lead block. With `scaffold` it also returns the structure the reply must follow; with `check_draft` it checks the structure, references, citations, caveats and figures of the reply written by the caller's agent, reads the person's recorded decision, and returns the checked reply, its citations, the approval status and the account log entries for the caller to store.
+short_description: |-
+  Routes a client's after-sales issue by topic and checks the citations, caveats and figures of the reply that the caller's agent writes.
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: 'c9fe1d13cd1e7f77440ffbe17614100e6cc2641def682c717dbd897da4414fe0'
+  authored_on: '2026-12-14'
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: '31.0'
+  ids:
+  - 4.A.4.b.6.b.3
+category: customer_support
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum:
+      - scaffold
+      - check_draft
+      description: |-
+        required; `scaffold` or `check_draft`.
+    as_of_date:
+      type: string
+      description: |-
+        required date of this run; every log entry carries it, and no `resolved_on` may be after it.
+    account:
+      type: object
+      description: |-
+        required object with exactly the keys `account_ref` (reference) and `prior_resolutions`, an array of 0 to 100 objects, each with exactly the keys `resolution_ref` (reference, unique among them), `issue_ref` (reference), `topic_id` (topic identifier) and `resolved_on` (date).
+    authority_scope:
+      type: object
+      description: |-
+        required object with exactly the keys `operator_topics` (1 to 100 unique topic identifiers: the topics the operator answers), `vendor_topics` (0 to 100 unique topic identifiers: the topics reserved for the vendor) and `vendor_ref` (reference of the vendor an escalation goes to).
+    issue:
+      type: object
+      description: |-
+        required object with exactly the keys `issue_ref` (reference), `topic_id` (topic identifier), `status` (`new`, `acknowledged`, `in_progress`, `escalated`, `resolved` or `closed`), `elapsed_hours` (hours since the client raised the issue) and `expansion_signal` (`none`, `upgrade_inquiry` or `additional_service_inquiry`, as the caller declares it).
+    response_window_hours:
+      type: integer
+      description: |-
+        required JSON integer from 1 to 720, written without a fraction or an exponent.
+    vendor_documentation:
+      type: array
+      description: |-
+        required array of 1 to 50 excerpts, each an object with exactly the keys `section_ref` (section reference, unique, and equal to neither `issue_ref` nor `account_ref`) and `text` (one-line text of 1 to 2,000 code points).
+    draft:
+      type: object
+      description: |-
+        the caller's reply, required with `check_draft` and refused with `scaffold`: an object with exactly the keys `opening` (one-line text of 0 to 300 code points), `statements` (an array of 0 to 12 strings, each one-line text of 1 to 600 code points) and `closing` (one-line text of 1 to 600 code points).
+    approval:
+      type: object
+      description: |-
+        the person's recorded decision, required with `check_draft` and refused with `scaffold`: an object with the key `decision` (`pending`, `approved` or `rejected`) and the key `approver_ref` (reference), which is required with `approved` or `rejected` and refused with `pending`.
+  required:
+  - action
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: |-
+      `completed` for a result, or `error` for an error envelope with `error.code` and `error.detail`.
+  routing_action:
+    type: string
+    description: |-
+      `answer`, `escalate_to_vendor` or `decline_out_of_scope`, by the routing rules.
+  approval_status:
+    type: string
+    description: |-
+      `check_draft` only; `awaiting_approval` for the decision `pending`, `approved` for `approved` and `rejected` for `rejected`.
+  within_response_window:
+    type: boolean
+    description: |-
+      true when `elapsed_hours` is at most `response_window_hours`, the window being inclusive, and false otherwise; the comparison is exact.
+  issue_tracking:
+    type: object
+    description: |-
+      `issue_ref`, `topic_id`, `current_state` (the supplied `status`), `state_on_release` (the state the issue takes when the approved reply goes out), `closure_on_release` (true when that state is `resolved` or `closed`) and `related_prior_resolutions` (the `resolution_ref` of every prior resolution with the issue's `topic_id`, in input order, or an empty array).
+  escalation:
+    type: object
+    description: |-
+      with `escalate_to_vendor`, `required` true, `vendor_ref` from `authority_scope` and `summary` from the escalation template; with the other routings, `required` false, `vendor_ref` null and `summary` null.
+  expansion_lead:
+    type: object
+    description: |-
+      with `expansion_signal` `none`, `flagged` false, `signal` `none` and `summary` null; otherwise `flagged` true, `signal` the declared code and `summary` from the expansion template.
+  reply_scaffold:
+    type: object
+    description: |-
+      `scaffold` only; in this order, `statement_count` (`{"min": 1, "max": 12}` with `answer`, `{"min": 0, "max": 0}` otherwise), `opening_max_code_points` 300, `statement_max_code_points` 600, `closing_max_code_points` 600, `citable_sections` (every supplied `section_ref` in input order with `answer`, an empty array otherwise), `bracketable_references` (`issue_ref`, then `account_ref`) and `required_caveats` (objects with `caveat_id` and `text`, in the order of the caveat list).
+  documentation_citations:
+    type: array
+    description: |-
+      `check_draft` only; each supplied `section_ref` bracketed in the statements, once, in order of first appearance (statement order, then position in the statement), or an empty array when the reply holds no statement.
+  draft_response:
+    type: string
+    description: |-
+      `check_draft` only; the opening when it is not empty, the statements joined with one space when there are any, and the closing, these parts joined with two line feeds and none of their characters changed.
+  account_log_entries:
+    type: array
+    description: |-
+      `check_draft` only; one entry for each account log row whose condition holds, in row order.
+constitution: |
+  1. It reads only the request and never changes it; it sends, delivers and stores nothing, and it does not wait for the person's decision, which it takes as an input.
+  2. It returns either a result or an error envelope with one code from a closed registry; an unexpected fault returns `INTERNAL_ERROR` instead of raising an exception.
+  3. It returns every checked reply for a person's decision and reports that decision in `approval_status`; a reply that fails a check returns an error, never a result.
+presentation:
+  icon: life-buoy
+  color: '#305f8d'

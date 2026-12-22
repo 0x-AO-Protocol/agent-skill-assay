@@ -1,0 +1,51 @@
+{
+  "status": "completed",
+  "action": "check_draft",
+  "request_type": "efficiency_explanation",
+  "question_id": "Q-7790",
+  "applicable_references": [
+    "RG-ECO-1"
+  ],
+  "recommended_products": [],
+  "excluded_products": [],
+  "escalation": {
+    "required": true,
+    "reason": "question_depth_above_operator_level",
+    "question_depth": "expert",
+    "operator_max_depth": "advanced",
+    "specialist_ref": "SPEC-3"
+  },
+  "cited_sources": [
+    {
+      "source_id": "SN-3",
+      "source_type": "supplier_note",
+      "title": "Circulator A40 energy and footprint declaration",
+      "supports": [
+        "answer/1",
+        "environmental_footprint/1"
+      ]
+    },
+    {
+      "source_id": "SN-1",
+      "source_type": "supplier_note",
+      "title": "Circulator A40 data sheet",
+      "supports": [
+        "energy_performance/1"
+      ]
+    },
+    {
+      "source_id": "RG-ECO-1",
+      "source_type": "regulatory_reference",
+      "title": "Circulator efficiency rule, synthetic edition",
+      "supports": [
+        "energy_performance/1"
+      ]
+    }
+  ],
+  "selected_terms": [],
+  "draft_text": "Question Q-7790\nRequest type: efficiency_explanation\nProduct: PMP-A40\n\nAnswer\n- The A40 uses 131 kWh in a typical year of operation. [src:SN-3]\n\nEnergy performance\n- Its efficiency index of 0.20 is below the limit of 0.23 set by rule RG-ECO-1. [src:SN-1] [src:RG-ECO-1]\n\nEnvironmental footprint\n- Its declared footprint is 48.5 kg of carbon dioxide equivalent per year. [src:SN-3]\n\nNotes\n- Each recognized number in a statement matches a figure value or a number in a title from a source cited for that statement. Recognized number words match words in those titles. Under the figure rule, mixed tokens containing digits may match a cited title or an eligible identifier supplied in the request. The operator reviews attribution, accuracy, units and meaning before sending.\n- A specialist will follow up on the technical depth of this question.",
+  "draft_reference": "RD-dab6e2d010f0bd84",
+  "approval_state": "pending_operator_approval",
+  "approver_ref": null,
+  "send_ready": false
+}

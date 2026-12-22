@@ -1,0 +1,128 @@
+{
+  "status": "completed",
+  "action": "scaffold",
+  "request_type": "efficiency_explanation",
+  "question_id": "Q-7790",
+  "applicable_references": [
+    "RG-ECO-1"
+  ],
+  "recommended_products": [],
+  "excluded_products": [],
+  "escalation": {
+    "required": true,
+    "reason": "question_depth_above_operator_level",
+    "question_depth": "expert",
+    "operator_max_depth": "advanced",
+    "specialist_ref": "SPEC-3"
+  },
+  "scaffold": {
+    "sections": [
+      {
+        "section_id": "answer",
+        "heading": "Answer",
+        "min_statements": 1,
+        "max_statements": 3,
+        "allowed_sources": [
+          "SN-1",
+          "SN-3",
+          "RG-ECO-1"
+        ]
+      },
+      {
+        "section_id": "energy_performance",
+        "heading": "Energy performance",
+        "min_statements": 1,
+        "max_statements": 6,
+        "allowed_sources": [
+          "SN-1",
+          "SN-3",
+          "RG-ECO-1"
+        ]
+      },
+      {
+        "section_id": "environmental_footprint",
+        "heading": "Environmental footprint",
+        "min_statements": 1,
+        "max_statements": 6,
+        "allowed_sources": [
+          "SN-1",
+          "SN-3",
+          "RG-ECO-1"
+        ]
+      }
+    ],
+    "caps": {
+      "statement_text": 300,
+      "cites_per_statement": 6,
+      "term_ids": 6,
+      "identifier_length": 64
+    },
+    "sources": [
+      {
+        "source_id": "SN-1",
+        "source_type": "supplier_note",
+        "product_id": "PMP-A40",
+        "title": "Circulator A40 data sheet",
+        "figures": [
+          {
+            "figure_id": "F-1",
+            "value": "0.20",
+            "unit": "index"
+          },
+          {
+            "figure_id": "F-2",
+            "value": "45",
+            "unit": "W"
+          },
+          {
+            "figure_id": "F-3",
+            "value": "32",
+            "unit": "dB"
+          }
+        ]
+      },
+      {
+        "source_id": "SN-3",
+        "source_type": "supplier_note",
+        "product_id": "PMP-A40",
+        "title": "Circulator A40 energy and footprint declaration",
+        "figures": [
+          {
+            "figure_id": "F-1",
+            "value": "131",
+            "unit": "kWh_per_year"
+          },
+          {
+            "figure_id": "F-2",
+            "value": "48.5",
+            "unit": "kg_co2e_per_year"
+          }
+        ]
+      },
+      {
+        "source_id": "RG-ECO-1",
+        "source_type": "regulatory_reference",
+        "product_id": null,
+        "title": "Circulator efficiency rule, synthetic edition",
+        "figures": [
+          {
+            "figure_id": "F-1",
+            "value": "0.23",
+            "unit": "index"
+          }
+        ]
+      }
+    ],
+    "term_options": [
+      {
+        "term_id": "TM-A40-LIST",
+        "product_id": "PMP-A40",
+        "wording": "Circulator A40 is offered at the list price of the current supplier catalogue, with delivery terms as agreed in the framework contract."
+      }
+    ],
+    "required_caveats": [
+      "Each recognized number in a statement matches a figure value or a number in a title from a source cited for that statement. Recognized number words match words in those titles. Under the figure rule, mixed tokens containing digits may match a cited title or an eligible identifier supplied in the request. The operator reviews attribution, accuracy, units and meaning before sending.",
+      "A specialist will follow up on the technical depth of this question."
+    ]
+  }
+}

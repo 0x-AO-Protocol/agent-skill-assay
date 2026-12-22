@@ -1,0 +1,115 @@
+name: office/account_line_activity_posting_and_gap_monitor
+version: 0.1.0
+description: >-
+  Build the account-line updates, the period's sales totals and the activity gaps from one day's visit notes, quotations and purchase orders, for the caller to post as one unit. The skill takes a run date, a sales period, a gap window, the known accounts with their supplier lines, and one day's visit notes, quotations and purchase orders, with optional opening totals. It checks that every record names a known account and that each line it names is one of that account's own lines, that each quotation, order and opening total is in that line's currency, that each note, quotation and order has an activity date inside the period and not after the run date, and that no last known activity is after the run date. It returns one update entry per account line with activity in the batch, the sales total of every account line for the period, the lines with no activity within the gap window or none recorded, and a summary. The skill is deterministic and makes no model call. It posts nothing: the caller posts the returned updates and totals as one unit, and nothing when the skill returns an error.
+short_description: >-
+  Build the account-line updates, the period's sales totals and the activity gaps from one day's visit notes, quotations and purchase orders, for the caller to post as one unit.
+trust_tier: L0
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+provenance:
+  anchor: repository
+  content_sha256: d2941b7319ba39515a6966a4eee85c03c1478c1a54ae99d34a2dd9c660b73eca
+  authored_on: "2026-12-18"
+economic_effect:
+  claim: >-
+    Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption.
+  baseline_task: >-
+    The same task performed by an LLM agent without this skill (prompt-only).
+  metric: >-
+    LLM tokens (input + output) per task run.
+  method: >-
+    Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction.
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids: ["4.A.3.b.6.h.15"]
+category: office
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: ["post_activity"]
+      description: >-
+        Required; `post_activity`.
+    run_date:
+      type: string
+      description: >-
+        Required; the date of the run, a calendar date supplied by the caller.
+    period:
+      type: string
+      description: >-
+        Required; the sales period the totals belong to, a calendar month or a calendar quarter.
+    gap_window_days:
+      type: integer
+      description: >-
+        Required; the gap window in days, a JSON integer from 1 to 365, written without a fraction or an exponent.
+    accounts:
+      type: array
+      description: >-
+        Required; a list of 1 to 500 objects, each with exactly the keys `account_id` (an identifier, unique among the accounts) and `lines` (a list of 1 to 20 objects); each line has `line_id` (an identifier, unique within the account), `currency` (three uppercase ASCII letters: the currency of every value on the line) and, optionally, `last_known_activity` (a calendar date: the line's last activity before this batch), and no other key. Two accounts may each have a line of the same identifier, and they are two separate lines.
+    visit_notes:
+      type: array
+      description: >-
+        Required; a list of 0 to 1000 objects, each with exactly the keys `note_id` (an identifier, unique among the notes), `account_id` (an identifier), `line_ids` (a list of 1 to 20 identifiers, unique within the note: the lines discussed), `activity_date` (a calendar date), `outcome` (`interest_shown`, `follow_up_requested`, `no_interest` or `information_only`) and `text` (a note text).
+    quotes:
+      type: array
+      description: >-
+        Required; a list of 0 to 1000 objects, each with exactly the keys `quote_id` (an identifier, unique among the quotations), `account_id` and `line_id` (identifiers), `activity_date` (a calendar date), `value` (a value) and `currency` (three uppercase ASCII letters).
+    orders:
+      type: array
+      description: >-
+        Required; a list of 0 to 1000 purchase orders, each with exactly the keys `order_id` (an identifier, unique among the orders), `account_id` and `line_id` (identifiers), `activity_date` (a calendar date), `value` (a value) and `currency` (three uppercase ASCII letters).
+    opening_totals:
+      type: array
+      description: >-
+        Optional; a list of 0 to 10000 objects, each with exactly the keys `account_id` and `line_id` (identifiers), `value` (a value: the line's sales total at the start of this batch) and `currency` (three uppercase ASCII letters); one entry at most per account line.
+  required: [action]
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: >-
+      `completed`; an error envelope has `error` instead. An error envelope with a code from the error registry means the request did not meet the contract: correct the input rather than retry it unchanged. The fault code `INTERNAL_ERROR` is not a contract violation; its `detail` holds only `reason` and `exception`.
+  run_date:
+    type: string
+    description: >-
+      the run date, written as a calendar date.
+  period:
+    type: string
+    description: >-
+      the period, as supplied.
+  period_start:
+    type: string
+    description: >-
+      the first day of the period, written as a calendar date.
+  period_end:
+    type: string
+    description: >-
+      the last day of the period, written as a calendar date.
+  account_updates:
+    type: array
+    description: >-
+      the update entries, in account-line order.
+  sales_totals:
+    type: array
+    description: >-
+      the sales totals, in account-line order.
+  activity_gaps:
+    type: array
+    description: >-
+      the gap entries, in the order stated under The gap rule.
+  summary:
+    type: object
+    description: >-
+      an object with `accounts_updated` (the number of distinct accounts in `account_updates`), `lines_updated` (the number of entries of `account_updates`), `note_count`, `quote_count` and `order_count` (the numbers of notes, quotations and orders in the batch) and `gaps_found` (the number of entries of `activity_gaps`).
+constitution: |
+  1. Each record stays with its own account line: no value of one line is added to another line, of the same account or of another.
+  2. A request with any fault returns an error with no update, no total and no gap entry, so the caller can post the whole batch or none of it.
+  3. The note text is checked against its rule and is not read for meaning; each note's outcome is the value the caller supplies.
+  4. Quotations are offers: they are reported in the update entries and do not enter a sales total.

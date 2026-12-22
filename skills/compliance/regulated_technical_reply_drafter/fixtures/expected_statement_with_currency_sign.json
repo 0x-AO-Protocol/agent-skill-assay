@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNAUTHORIZED_TERM",
+    "detail": {
+      "reason": "currency_sign",
+      "path": "draft.sections[1].statements[0].text"
+    }
+  }
+}

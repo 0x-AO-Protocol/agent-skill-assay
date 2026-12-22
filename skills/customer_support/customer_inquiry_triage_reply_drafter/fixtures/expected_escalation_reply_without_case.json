@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "DRAFT_CASE_REFERENCE_MISSING",
+        "detail": {
+            "reason": "case_reference_missing",
+            "path": "draft.paragraphs"
+        }
+    }
+}

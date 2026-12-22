@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "INVALID_DATE",
+        "detail": {
+            "reason": "before_arrival",
+            "path": "logged_at"
+        }
+    }
+}

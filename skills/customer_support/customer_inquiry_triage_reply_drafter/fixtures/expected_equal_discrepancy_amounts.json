@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "INVALID_DISCREPANCY",
+        "detail": {
+            "reason": "equal_amounts",
+            "path": "reported_discrepancy.observed_amount"
+        }
+    }
+}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-skill-assay"
-version = "0.1.8"
+version = "0.1.9"
 description = "AO registry and runtime for modular agent skills."
 readme = "README.md"
 authors = [
@@ -78,6 +78,8 @@ compliance = []
 
 creative = []
 
+customer_support = []
+
 dev_tools = []
 
 finance = []
@@ -94,11 +96,19 @@ wellness = [
     "google-genai",
 ]
 
+compliance_order_ticket_population_with_conduct_rationale = []
+
+compliance_regulated_technical_reply_drafter = []
+
 compliance_regulation_watch = []
 
 compliance_scoped_risk_literature_scan = []
 
 creative_diagram_renderer = []
+
+customer_support_after_sales_resolution_drafter = []
+
+customer_support_customer_inquiry_triage_reply_drafter = []
 
 dev_tools_upgrade_gate = []
 
@@ -128,9 +138,13 @@ monitoring_business_diagnostic = []
 
 monitoring_kpi_gate = []
 
+office_account_line_activity_posting_and_gap_monitor = []
+
 office_docx_renderer = []
 
 office_outreach_manager = []
+
+office_scheduled_literature_sample_dispatch = []
 
 office_underwriting_condition_reply_tracker = []
 

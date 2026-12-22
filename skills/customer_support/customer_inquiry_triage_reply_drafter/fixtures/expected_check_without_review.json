@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "INVALID_REQUEST",
+        "detail": {
+            "reason": "missing_key",
+            "path": "review"
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "INVALID_DATE",
+        "detail": {
+            "reason": "before_receipt",
+            "path": "staged_on"
+        }
+    }
+}

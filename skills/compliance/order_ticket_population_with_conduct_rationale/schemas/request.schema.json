@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "compliance/order_ticket_population_with_conduct_rationale request",
+  "description": "the request and result shapes, for documentation; the checks, their order and their errors are those stated in `instructions.md`, and a request that the request schema accepts can still be refused.",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "scaffold",
+        "stage_ticket"
+      ]
+    },
+    "client_reference": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 32,
+      "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+    },
+    "account_reference": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 32,
+      "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+    },
+    "advisor_reference": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 32,
+      "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+    },
+    "conduct_standard": {
+      "type": "string"
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "request_ref": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+        },
+        "instrument": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9][A-Z0-9.-]{0,23}(?![\\s\\S])"
+        },
+        "asset_class": {
+          "type": "string"
+        },
+        "side": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 19,
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,6})?(?![\\s\\S])"
+        },
+        "order_type": {
+          "type": "string"
+        },
+        "limit_price": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 21,
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,8})?(?![\\s\\S])"
+        },
+        "stop_price": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 21,
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,8})?(?![\\s\\S])"
+        },
+        "time_in_force": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 3,
+          "pattern": "^[A-Z]{3}(?![\\s\\S])"
+        },
+        "received_at": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"
+        },
+        "solicitation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_ref",
+        "instrument",
+        "asset_class",
+        "side",
+        "quantity",
+        "order_type",
+        "time_in_force",
+        "currency",
+        "received_at",
+        "solicitation"
+      ],
+      "additionalProperties": false
+    },
+    "client_profile": {
+      "type": "object",
+      "properties": {
+        "investment_objective": {
+          "type": "string"
+        },
+        "risk_tolerance": {
+          "type": "string"
+        },
+        "time_horizon": {
+          "type": "string"
+        },
+        "liquidity_need": {
+          "type": "string"
+        },
+        "investment_experience": {
+          "type": "string"
+        },
+        "post_trade_concentration_percent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6,
+          "pattern": "^(100(\\.0{1,2})?|[1-9]?[0-9](\\.[0-9]{1,2})?)(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "investment_objective",
+        "risk_tolerance",
+        "time_horizon",
+        "liquidity_need",
+        "investment_experience"
+      ],
+      "additionalProperties": false
+    },
+    "advisor_notes": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "^[^\\u0000-\\u0009\\u000b-\\u001f\\u007f-\\u009f\\ud800-\\udfff]+(?![\\s\\S])"
+    },
+    "staged_on": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 10,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"
+    },
+    "retention_years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+    },
+    "storage_location": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}(?![\\s\\S])"
+    },
+    "justification": {
+      "type": "object",
+      "properties": {
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\ud800-\\udfff]+(?![\\s\\S])"
+          }
+        }
+      },
+      "required": [
+        "paragraphs"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "action",
+    "client_reference",
+    "account_reference",
+    "advisor_reference",
+    "conduct_standard",
+    "request",
+    "client_profile"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "action": {
+        "const": "stage_ticket"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "staged_on",
+      "retention_years",
+      "storage_location",
+      "justification"
+    ]
+  },
+  "else": {
+    "properties": {
+      "staged_on": false,
+      "retention_years": false,
+      "storage_location": false,
+      "justification": false
+    }
+  }
+}

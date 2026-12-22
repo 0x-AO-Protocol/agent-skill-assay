@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "DUPLICATE_IDENTIFIER",
+    "detail": {
+      "reason": "duplicate_id",
+      "path": "quotes[1].quote_id"
+    }
+  }
+}

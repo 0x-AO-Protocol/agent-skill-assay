@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "EXCLUSION_ATTRIBUTE_MISSING",
+    "detail": {
+      "reason": "attribute_missing",
+      "path": "recipients[1].attributes"
+    }
+  }
+}

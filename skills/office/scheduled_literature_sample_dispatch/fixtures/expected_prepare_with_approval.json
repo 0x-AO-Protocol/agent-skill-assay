@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "INVALID_REQUEST",
+    "detail": {
+      "reason": "field_not_allowed",
+      "path": "approval"
+    }
+  }
+}

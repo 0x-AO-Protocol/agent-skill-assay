@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_ITEM",
+    "detail": {
+      "reason": "unknown_item",
+      "path": "planned_dispatches[1].item_id"
+    }
+  }
+}

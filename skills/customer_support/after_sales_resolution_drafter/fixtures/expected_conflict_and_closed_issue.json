@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "AUTHORITY_CONFLICT",
+        "detail": {
+            "reason": "topic_on_both_lists",
+            "path": "authority_scope.operator_topics[1]"
+        }
+    }
+}

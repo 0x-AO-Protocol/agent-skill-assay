@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "INVALID_REQUEST",
+    "detail": {
+      "reason": "invalid_value",
+      "path": "visit_notes[0].outcome"
+    }
+  }
+}

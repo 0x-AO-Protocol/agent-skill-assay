@@ -1,0 +1,97 @@
+{
+  "action": "check_draft",
+  "request_type": "efficiency_explanation",
+  "customer_question": {
+    "question_id": "Q-7795",
+    "text": "How much energy does the A40 use?",
+    "depth": "basic"
+  },
+  "vertical": "VT-RESIDENTIAL",
+  "product_id": "PMP-A40",
+  "operator_profile": {
+    "operator_id": "OP-12",
+    "max_depth": "advanced"
+  },
+  "product_notes": [
+    {
+      "note_id": "SN-3",
+      "product_id": "PMP-A40",
+      "title": "Circulator A40 energy and footprint declaration",
+      "use_cases": [
+        "UC-HEAT-LOOP"
+      ],
+      "complies_with": [
+        "RG-NOISE-2"
+      ],
+      "figures": [
+        {
+          "figure_id": "F-1",
+          "value": "131",
+          "unit": "kWh_per_year"
+        },
+        {
+          "figure_id": "F-2",
+          "value": "48.5",
+          "unit": "kg_co2e_per_year"
+        }
+      ]
+    }
+  ],
+  "compliance_references": [
+    {
+      "reference_id": "RG-NOISE-2",
+      "title": "Office noise rule, synthetic edition",
+      "use_cases": [
+        "UC-HEAT-LOOP"
+      ],
+      "verticals": [
+        "VT-COMMERCIAL"
+      ],
+      "figures": [
+        {
+          "figure_id": "F-1",
+          "value": "35",
+          "unit": "dB"
+        }
+      ]
+    }
+  ],
+  "authorized_terms": [],
+  "draft": {
+    "sections": [
+      {
+        "section_id": "answer",
+        "statements": [
+          {
+            "text": "The A40 uses 131 kWh in a typical year.",
+            "cites": [
+              "SN-3"
+            ]
+          }
+        ]
+      },
+      {
+        "section_id": "energy_performance",
+        "statements": [
+          {
+            "text": "It stays below the noise limit of 35 dB.",
+            "cites": [
+              "RG-NOISE-2"
+            ]
+          }
+        ]
+      },
+      {
+        "section_id": "environmental_footprint",
+        "statements": [
+          {
+            "text": "Its footprint is 48.5 kg of carbon dioxide equivalent per year.",
+            "cites": [
+              "SN-3"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

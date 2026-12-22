@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_SUPPLIER_LINE",
+    "detail": {
+      "reason": "unknown_line",
+      "path": "orders[0].line_id"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+    "action": "check_draft",
+    "contact_ref": "CT-5521",
+    "account_reference": "ACC-3390",
+    "channel": "email",
+    "content": "Can I change the name shown on my debit card?",
+    "language": "en",
+    "received_at": "2026-11-20T09:14:00Z",
+    "logged_at": "2026-11-20T09:20:00Z",
+    "contact_kind": "question",
+    "requires_legal_interpretation": false,
+    "legal_referral_ref": "LEG-02",
+    "draft": {
+        "paragraphs": [
+            "You can ask for a new card with a changed name at any branch."
+        ]
+    }
+}

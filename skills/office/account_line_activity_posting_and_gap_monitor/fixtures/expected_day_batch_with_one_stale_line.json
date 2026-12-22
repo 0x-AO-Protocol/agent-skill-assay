@@ -1,0 +1,123 @@
+{
+  "status": "completed",
+  "run_date": "2027-04-30",
+  "period": "2027-04",
+  "period_start": "2027-04-01",
+  "period_end": "2027-04-30",
+  "account_updates": [
+    {
+      "account_id": "ACC-1",
+      "line_id": "SUP-NORTH",
+      "currency": "EUR",
+      "contact_count": 1,
+      "quote_count": 1,
+      "quoted_value": "1200.00",
+      "order_count": 0,
+      "ordered_value": "0.00",
+      "note_outcomes": [
+        {
+          "note_id": "N-1",
+          "outcome": "interest_shown"
+        }
+      ],
+      "quote_ids": [
+        "QT-1"
+      ],
+      "order_ids": [],
+      "last_activity_in_batch": "2027-04-29"
+    },
+    {
+      "account_id": "ACC-1",
+      "line_id": "SUP-WEST",
+      "currency": "EUR",
+      "contact_count": 1,
+      "quote_count": 0,
+      "quoted_value": "0.00",
+      "order_count": 1,
+      "ordered_value": "860.50",
+      "note_outcomes": [
+        {
+          "note_id": "N-1",
+          "outcome": "interest_shown"
+        }
+      ],
+      "quote_ids": [],
+      "order_ids": [
+        "OR-1"
+      ],
+      "last_activity_in_batch": "2027-04-29"
+    },
+    {
+      "account_id": "ACC-2",
+      "line_id": "SUP-NORTH",
+      "currency": "USD",
+      "contact_count": 1,
+      "quote_count": 0,
+      "quoted_value": "0.00",
+      "order_count": 1,
+      "ordered_value": "430.00",
+      "note_outcomes": [
+        {
+          "note_id": "N-2",
+          "outcome": "information_only"
+        }
+      ],
+      "quote_ids": [],
+      "order_ids": [
+        "OR-2"
+      ],
+      "last_activity_in_batch": "2027-04-28"
+    }
+  ],
+  "sales_totals": [
+    {
+      "account_id": "ACC-1",
+      "line_id": "SUP-NORTH",
+      "currency": "EUR",
+      "opening_total": "5000.00",
+      "period_orders": "0.00",
+      "closing_total": "5000.00"
+    },
+    {
+      "account_id": "ACC-1",
+      "line_id": "SUP-WEST",
+      "currency": "EUR",
+      "opening_total": "2140.00",
+      "period_orders": "860.50",
+      "closing_total": "3000.50"
+    },
+    {
+      "account_id": "ACC-2",
+      "line_id": "SUP-NORTH",
+      "currency": "USD",
+      "opening_total": "980.00",
+      "period_orders": "430.00",
+      "closing_total": "1410.00"
+    },
+    {
+      "account_id": "ACC-2",
+      "line_id": "SUP-EAST",
+      "currency": "USD",
+      "opening_total": "0.00",
+      "period_orders": "0.00",
+      "closing_total": "0.00"
+    }
+  ],
+  "activity_gaps": [
+    {
+      "account_id": "ACC-2",
+      "line_id": "SUP-EAST",
+      "reason": "no_activity_within_window",
+      "last_activity": "2027-03-10",
+      "age_days": 51
+    }
+  ],
+  "summary": {
+    "accounts_updated": 2,
+    "lines_updated": 3,
+    "note_count": 2,
+    "quote_count": 1,
+    "order_count": 2,
+    "gaps_found": 1
+  }
+}

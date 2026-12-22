@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "APPROVAL_MISMATCH",
+    "detail": {
+      "reason": "reference_mismatch",
+      "path": "approval.batch_reference"
+    }
+  }
+}

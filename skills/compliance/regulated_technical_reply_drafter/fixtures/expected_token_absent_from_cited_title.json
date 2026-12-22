@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNSUPPORTED_FIGURE",
+    "detail": {
+      "reason": "unsupported_token",
+      "path": "draft.sections[0].statements[0].text"
+    }
+  }
+}

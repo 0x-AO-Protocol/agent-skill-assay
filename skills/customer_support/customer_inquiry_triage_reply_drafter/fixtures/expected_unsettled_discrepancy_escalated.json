@@ -1,0 +1,26 @@
+{
+    "status": "completed",
+    "classification": "unresolved_discrepancy",
+    "handling_action": "escalate_with_case",
+    "drafting_permitted": true,
+    "case_reference": "CASE-20261120-CT-5521",
+    "referral_to": null,
+    "reply_language": "es",
+    "review_state": "awaiting_review",
+    "draft_reply": "Hemos registrado una diferencia de 12.50 USD en la operación del 2026-11-03 y abierto el caso [CASE-20261120-CT-5521].\n\nUn empleado revisará el caso y le responderá por este medio.",
+    "reply_scaffold": null,
+    "log_entry": {
+        "entry_ref": "CT-5521-E3",
+        "contact_ref": "CT-5521",
+        "account_reference": "ACC-3390",
+        "channel": "secure_message",
+        "received_at": "2026-11-20T09:14:00Z",
+        "logged_at": "2026-11-20T09:20:00Z",
+        "classification": "unresolved_discrepancy",
+        "handling_action": "escalate_with_case",
+        "complaint": false,
+        "case_reference": "CASE-20261120-CT-5521",
+        "outcome": "awaiting_review",
+        "reviewer_ref": null
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "status": "completed",
+    "classification": "legal_interpretation",
+    "handling_action": "refer_to_legal",
+    "drafting_permitted": false,
+    "case_reference": null,
+    "referral_to": "LEG-02",
+    "reply_language": "en",
+    "review_state": "no_draft",
+    "draft_reply": "",
+    "reply_scaffold": null,
+    "log_entry": {
+        "entry_ref": "CT-5522-E1",
+        "contact_ref": "CT-5522",
+        "account_reference": null,
+        "channel": "call_transcript",
+        "received_at": "2026-11-20T10:02:00Z",
+        "logged_at": "2026-11-20T10:05:30Z",
+        "classification": "legal_interpretation",
+        "handling_action": "refer_to_legal",
+        "complaint": true,
+        "case_reference": null,
+        "outcome": "referred_to_legal",
+        "reviewer_ref": null
+    }
+}

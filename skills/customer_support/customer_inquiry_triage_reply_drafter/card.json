@@ -1,0 +1,37 @@
+{
+    "name": "Customer Inquiry Triage Reply Drafter",
+    "description": "Classifies a customer contact by fixed rules, derives its handling, case reference and reply language, and checks the references and figures of the reply that the caller's agent writes.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "messages-square",
+    "color": "#145b94",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {
+                "key": "classification",
+                "label": "Classification"
+            },
+            {
+                "key": "handling_action",
+                "label": "Handling action"
+            },
+            {
+                "key": "drafting_permitted",
+                "label": "Drafting permitted"
+            },
+            {
+                "key": "reply_language",
+                "label": "Reply language"
+            },
+            {
+                "key": "review_state",
+                "label": "Review state"
+            }
+        ]
+    }
+}

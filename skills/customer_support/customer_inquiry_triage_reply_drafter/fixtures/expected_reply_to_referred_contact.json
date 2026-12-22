@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "DRAFT_NOT_PERMITTED",
+        "detail": {
+            "reason": "draft_not_permitted",
+            "path": "draft"
+        }
+    }
+}

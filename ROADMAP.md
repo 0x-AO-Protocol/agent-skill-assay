@@ -37,6 +37,12 @@ The v0.1 registry contains four AO-authored skills:
 | `finance/service_configuration_cost_sheet` | v0.1.7 | Registered |
 | `finance/confirmed_terms_quote_builder` | v0.1.8 | Registered |
 | `optimization/service_option_fit_value_comparison` | v0.1.8 | Registered |
+| `compliance/order_ticket_population_with_conduct_rationale` | v0.1.9 | Registered |
+| `compliance/regulated_technical_reply_drafter` | v0.1.9 | Registered |
+| `customer_support/after_sales_resolution_drafter` | v0.1.9 | Registered |
+| `customer_support/customer_inquiry_triage_reply_drafter` | v0.1.9 | Registered |
+| `office/account_line_activity_posting_and_gap_monitor` | v0.1.9 | Registered |
+| `office/scheduled_literature_sample_dispatch` | v0.1.9 | Registered |
 <!-- registry-sync:end releases -->
 
 ## Planned skills

@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "INVALID_REQUEST",
+    "detail": {
+      "reason": "unknown_key",
+      "path": "product_notes[0].commission"
+    }
+  }
+}

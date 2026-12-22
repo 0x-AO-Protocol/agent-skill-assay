@@ -1,0 +1,741 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "compliance/order_ticket_population_with_conduct_rationale output",
+  "description": "the request and result shapes, for documentation; the checks, their order and their errors are those stated in `instructions.md`, and a request that the request schema accepts can still be refused.",
+  "type": "object",
+  "$defs": {
+    "citations": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 7,
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {
+            "point": {
+              "const": "conduct_standard"
+            },
+            "value": {
+              "type": "string",
+              "enum": [
+                "best_interest",
+                "suitability",
+                "fiduciary"
+              ]
+            }
+          },
+          "required": [
+            "point",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "point": {
+              "const": "investment_objective"
+            },
+            "value": {
+              "type": "string",
+              "enum": [
+                "capital_preservation",
+                "income",
+                "growth",
+                "speculation"
+              ]
+            }
+          },
+          "required": [
+            "point",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "point": {
+              "const": "risk_tolerance"
+            },
+            "value": {
+              "type": "string",
+              "enum": [
+                "low",
+                "moderate",
+                "high"
+              ]
+            }
+          },
+          "required": [
+            "point",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "point": {
+              "const": "time_horizon"
+            },
+            "value": {
+              "type": "string",
+              "enum": [
+                "short",
+                "medium",
+                "long"
+              ]
+            }
+          },
+          "required": [
+            "point",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "point": {
+              "const": "liquidity_need"
+            },
+            "value": {
+              "type": "string",
+              "enum": [
+                "low",
+                "moderate",
+                "high"
+              ]
+            }
+          },
+          "required": [
+            "point",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "point": {
+              "const": "investment_experience"
+            },
+            "value": {
+              "type": "string",
+              "enum": [
+                "none",
+                "limited",
+                "good",
+                "extensive"
+              ]
+            }
+          },
+          "required": [
+            "point",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "point": {
+              "const": "post_trade_concentration_percent"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6,
+              "pattern": "^(100(\\.0{1,2})?|[1-9]?[0-9](\\.[0-9]{1,2})?)(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "point",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "items": false
+    },
+    "ticket": {
+      "type": "object",
+      "properties": {
+        "ticket_ref": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 36,
+          "pattern": "^TKT-[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+        },
+        "client_reference": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+        },
+        "account_reference": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+        },
+        "advisor_reference": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+        },
+        "conduct_standard": {
+          "type": "string",
+          "enum": [
+            "best_interest",
+            "suitability",
+            "fiduciary"
+          ]
+        },
+        "request": {
+          "type": "object",
+          "properties": {
+            "request_ref": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 32,
+              "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+            },
+            "instrument": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24,
+              "pattern": "^[A-Z0-9][A-Z0-9.-]{0,23}(?![\\s\\S])"
+            },
+            "asset_class": {
+              "type": "string",
+              "enum": [
+                "equity",
+                "bond",
+                "fund",
+                "option"
+              ]
+            },
+            "side": {
+              "type": "string",
+              "enum": [
+                "buy",
+                "sell"
+              ]
+            },
+            "quantity": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 19,
+              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,6})?(?![\\s\\S])"
+            },
+            "order_type": {
+              "type": "string",
+              "enum": [
+                "market",
+                "limit",
+                "stop",
+                "stop_limit"
+              ]
+            },
+            "limit_price": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 21,
+                  "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,8})?(?![\\s\\S])"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "stop_price": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 21,
+                  "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,8})?(?![\\s\\S])"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "time_in_force": {
+              "type": "string",
+              "enum": [
+                "day",
+                "good_till_cancelled",
+                "immediate_or_cancel",
+                "fill_or_kill"
+              ]
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3,
+              "pattern": "^[A-Z]{3}(?![\\s\\S])"
+            },
+            "received_at": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 20,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"
+            },
+            "solicitation": {
+              "type": "string",
+              "enum": [
+                "solicited",
+                "unsolicited"
+              ]
+            }
+          },
+          "required": [
+            "request_ref",
+            "instrument",
+            "asset_class",
+            "side",
+            "quantity",
+            "order_type",
+            "limit_price",
+            "stop_price",
+            "time_in_force",
+            "currency",
+            "received_at",
+            "solicitation"
+          ],
+          "additionalProperties": false
+        },
+        "client_profile": {
+          "type": "object",
+          "properties": {
+            "investment_objective": {
+              "type": "string",
+              "enum": [
+                "capital_preservation",
+                "income",
+                "growth",
+                "speculation"
+              ]
+            },
+            "risk_tolerance": {
+              "type": "string",
+              "enum": [
+                "low",
+                "moderate",
+                "high"
+              ]
+            },
+            "time_horizon": {
+              "type": "string",
+              "enum": [
+                "short",
+                "medium",
+                "long"
+              ]
+            },
+            "liquidity_need": {
+              "type": "string",
+              "enum": [
+                "low",
+                "moderate",
+                "high"
+              ]
+            },
+            "investment_experience": {
+              "type": "string",
+              "enum": [
+                "none",
+                "limited",
+                "good",
+                "extensive"
+              ]
+            },
+            "post_trade_concentration_percent": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 6,
+                  "pattern": "^(100(\\.0{1,2})?|[1-9]?[0-9](\\.[0-9]{1,2})?)(?![\\s\\S])"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "investment_objective",
+            "risk_tolerance",
+            "time_horizon",
+            "liquidity_need",
+            "investment_experience",
+            "post_trade_concentration_percent"
+          ],
+          "additionalProperties": false
+        },
+        "justification": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4006
+        },
+        "cited_points": {
+          "$ref": "#/$defs/citations"
+        },
+        "advisor_notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "pattern": "^[^\\u0000-\\u0009\\u000b-\\u001f\\u007f-\\u009f\\ud800-\\udfff]+(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "staged_on": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "ticket_ref",
+        "client_reference",
+        "account_reference",
+        "advisor_reference",
+        "conduct_standard",
+        "request",
+        "client_profile",
+        "justification",
+        "cited_points",
+        "advisor_notes",
+        "staged_on"
+      ],
+      "additionalProperties": false
+    },
+    "scaffold": {
+      "type": "object",
+      "properties": {
+        "paragraph_count": {
+          "const": {
+            "min": 1,
+            "max": 4
+          }
+        },
+        "paragraph_max_code_points": {
+          "const": 1000
+        },
+        "required_citations": {
+          "$ref": "#/$defs/citations"
+        },
+        "bracketable_references": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 32,
+                "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 24,
+                "pattern": "^[A-Z0-9][A-Z0-9.-]{0,23}(?![\\s\\S])"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "admitted_figures": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 21,
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,8})?(?![\\s\\S])"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "paragraph_count",
+        "paragraph_max_code_points",
+        "required_citations",
+        "bracketable_references",
+        "admitted_figures"
+      ],
+      "additionalProperties": false
+    },
+    "retention": {
+      "type": "object",
+      "properties": {
+        "storage_location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}(?![\\s\\S])"
+        },
+        "retention_years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "retention_start": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"
+        },
+        "retention_end": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "storage_location",
+        "retention_years",
+        "retention_start",
+        "retention_end"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "completed"
+        },
+        "ticket_status": {
+          "const": "awaiting_justification"
+        },
+        "next_step": {
+          "const": "supply_justification"
+        },
+        "ticket": {
+          "type": "null"
+        },
+        "validation": {
+          "type": "object",
+          "properties": {
+            "checks": {
+              "const": [
+                {
+                  "check": "request_fields",
+                  "result": "passed"
+                },
+                {
+                  "check": "dates",
+                  "result": "passed"
+                },
+                {
+                  "check": "order_fields",
+                  "result": "passed"
+                }
+              ]
+            }
+          },
+          "required": [
+            "checks"
+          ],
+          "additionalProperties": false
+        },
+        "retention": {
+          "type": "null"
+        },
+        "justification_scaffold": {
+          "$ref": "#/$defs/scaffold"
+        }
+      },
+      "required": [
+        "status",
+        "ticket_status",
+        "next_step",
+        "ticket",
+        "validation",
+        "retention",
+        "justification_scaffold"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "completed"
+        },
+        "ticket_status": {
+          "const": "staged_for_review"
+        },
+        "next_step": {
+          "const": "await_review"
+        },
+        "ticket": {
+          "$ref": "#/$defs/ticket"
+        },
+        "validation": {
+          "type": "object",
+          "properties": {
+            "checks": {
+              "const": [
+                {
+                  "check": "request_fields",
+                  "result": "passed"
+                },
+                {
+                  "check": "dates",
+                  "result": "passed"
+                },
+                {
+                  "check": "order_fields",
+                  "result": "passed"
+                },
+                {
+                  "check": "justification_references",
+                  "result": "passed"
+                },
+                {
+                  "check": "justification_agreement",
+                  "result": "passed"
+                },
+                {
+                  "check": "justification_coverage",
+                  "result": "passed"
+                },
+                {
+                  "check": "justification_figures",
+                  "result": "passed"
+                }
+              ]
+            }
+          },
+          "required": [
+            "checks"
+          ],
+          "additionalProperties": false
+        },
+        "retention": {
+          "$ref": "#/$defs/retention"
+        },
+        "justification_scaffold": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "status",
+        "ticket_status",
+        "next_step",
+        "ticket",
+        "validation",
+        "retention",
+        "justification_scaffold"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "INVALID_REQUEST",
+                    "INVALID_DATE",
+                    "ORDER_FIELDS_INCONSISTENT",
+                    "JUSTIFICATION_UNKNOWN_REFERENCE",
+                    "JUSTIFICATION_CONTRADICTS_PROFILE",
+                    "JUSTIFICATION_POINT_MISSING",
+                    "JUSTIFICATION_UNSUPPORTED_FIGURE"
+                  ]
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*$"
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "INTERNAL_ERROR"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "internal_error"
+                    },
+                    "exception": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "exception"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

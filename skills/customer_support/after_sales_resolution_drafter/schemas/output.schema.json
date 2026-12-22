@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_support/after_sales_resolution_drafter output",
+  "description": "the request and result shapes, for documentation; the checks, their order and their errors are those stated in `instructions.md`, and a request that the request schema accepts can still be refused.",
+  "type": "object",
+  "$defs": {
+    "issue_tracking": {
+      "type": "object",
+      "properties": {
+        "issue_ref": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+        },
+        "topic_id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-z][a-z0-9_]{1,39}(?![\\s\\S])"
+        },
+        "current_state": {
+          "type": "string",
+          "enum": [
+            "new",
+            "acknowledged",
+            "in_progress",
+            "escalated"
+          ]
+        },
+        "state_on_release": {
+          "type": "string",
+          "enum": [
+            "resolved",
+            "escalated",
+            "closed"
+          ]
+        },
+        "closure_on_release": {
+          "type": "boolean"
+        },
+        "related_prior_resolutions": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 32,
+            "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "issue_ref",
+        "topic_id",
+        "current_state",
+        "state_on_release",
+        "closure_on_release",
+        "related_prior_resolutions"
+      ],
+      "additionalProperties": false
+    },
+    "escalation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "required": {
+              "const": true
+            },
+            "vendor_ref": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 32,
+              "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "required",
+            "vendor_ref",
+            "summary"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "required": {
+              "const": false
+            },
+            "vendor_ref": {
+              "type": "null"
+            },
+            "summary": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "required",
+            "vendor_ref",
+            "summary"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "expansion_lead": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "flagged": {
+              "const": true
+            },
+            "signal": {
+              "type": "string",
+              "enum": [
+                "upgrade_inquiry",
+                "additional_service_inquiry"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "flagged",
+            "signal",
+            "summary"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "flagged": {
+              "const": false
+            },
+            "signal": {
+              "const": "none"
+            },
+            "summary": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "flagged",
+            "signal",
+            "summary"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "completed"
+        },
+        "routing_action": {
+          "type": "string",
+          "enum": [
+            "answer",
+            "escalate_to_vendor",
+            "decline_out_of_scope"
+          ]
+        },
+        "within_response_window": {
+          "type": "boolean"
+        },
+        "issue_tracking": {
+          "$ref": "#/$defs/issue_tracking"
+        },
+        "escalation": {
+          "$ref": "#/$defs/escalation"
+        },
+        "expansion_lead": {
+          "$ref": "#/$defs/expansion_lead"
+        },
+        "reply_scaffold": {
+          "type": "object",
+          "properties": {
+            "statement_count": {
+              "enum": [
+                {
+                  "min": 1,
+                  "max": 12
+                },
+                {
+                  "min": 0,
+                  "max": 0
+                }
+              ]
+            },
+            "opening_max_code_points": {
+              "const": 300
+            },
+            "statement_max_code_points": {
+              "const": 600
+            },
+            "closing_max_code_points": {
+              "const": 600
+            },
+            "citable_sections": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 50,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}(?![\\s\\S])"
+              },
+              "uniqueItems": true
+            },
+            "bracketable_references": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 32,
+                "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+              }
+            },
+            "required_caveats": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "caveat_id": {
+                    "type": "string",
+                    "enum": [
+                      "documentation_scope",
+                      "vendor_referral",
+                      "outside_scope",
+                      "late_acknowledgement"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "caveat_id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "statement_count",
+            "opening_max_code_points",
+            "statement_max_code_points",
+            "closing_max_code_points",
+            "citable_sections",
+            "bracketable_references",
+            "required_caveats"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "routing_action",
+        "within_response_window",
+        "issue_tracking",
+        "escalation",
+        "expansion_lead",
+        "reply_scaffold"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "completed"
+        },
+        "routing_action": {
+          "type": "string",
+          "enum": [
+            "answer",
+            "escalate_to_vendor",
+            "decline_out_of_scope"
+          ]
+        },
+        "approval_status": {
+          "type": "string",
+          "enum": [
+            "awaiting_approval",
+            "approved",
+            "rejected"
+          ]
+        },
+        "within_response_window": {
+          "type": "boolean"
+        },
+        "issue_tracking": {
+          "$ref": "#/$defs/issue_tracking"
+        },
+        "escalation": {
+          "$ref": "#/$defs/escalation"
+        },
+        "expansion_lead": {
+          "$ref": "#/$defs/expansion_lead"
+        },
+        "documentation_citations": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}(?![\\s\\S])"
+          },
+          "uniqueItems": true
+        },
+        "draft_response": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8115
+        },
+        "account_log_entries": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "properties": {
+              "entry_ref": {
+                "type": "string",
+                "minLength": 6,
+                "maxLength": 35,
+                "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}-L[1-6](?![\\s\\S])"
+              },
+              "entry_date": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 10,
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"
+              },
+              "account_ref": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 32,
+                "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+              },
+              "issue_ref": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 32,
+                "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+              },
+              "entry_type": {
+                "type": "string",
+                "enum": [
+                  "reply_awaiting_approval",
+                  "reply_approved",
+                  "reply_rejected",
+                  "resolution_recorded",
+                  "vendor_escalation_recorded",
+                  "expansion_lead_recorded"
+                ]
+              },
+              "routing_action": {
+                "type": "string",
+                "enum": [
+                  "answer",
+                  "escalate_to_vendor",
+                  "decline_out_of_scope"
+                ]
+              },
+              "approver_ref": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 32,
+                    "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "entry_ref",
+              "entry_date",
+              "account_ref",
+              "issue_ref",
+              "entry_type",
+              "routing_action",
+              "approver_ref"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "status",
+        "routing_action",
+        "approval_status",
+        "within_response_window",
+        "issue_tracking",
+        "escalation",
+        "expansion_lead",
+        "documentation_citations",
+        "draft_response",
+        "account_log_entries"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "INVALID_REQUEST",
+                    "INVALID_DATE",
+                    "DUPLICATE_IDENTIFIER",
+                    "AUTHORITY_CONFLICT",
+                    "ISSUE_ALREADY_CLOSED",
+                    "DRAFT_STRUCTURE_MISMATCH",
+                    "DRAFT_UNKNOWN_REFERENCE",
+                    "DRAFT_CITATION_MISSING",
+                    "DRAFT_CAVEAT_MISSING",
+                    "DRAFT_UNSUPPORTED_FIGURE"
+                  ]
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*$"
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "INTERNAL_ERROR"
+                },
+                "detail": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "const": "internal_error"
+                    },
+                    "exception": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "exception"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
