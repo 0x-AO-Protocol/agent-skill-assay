@@ -1,0 +1,37 @@
+{
+    "name": "Order Ticket Population With Conduct Rationale",
+    "description": "Checks a client's order against an order-type table, checks the citations and figures of the justification that the caller's agent writes, and stages the populated order ticket with its retention record for review.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "clipboard-check",
+    "color": "#175e64",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {
+                "key": "ticket_status",
+                "label": "Ticket status"
+            },
+            {
+                "key": "next_step",
+                "label": "Next step"
+            },
+            {
+                "key": "validation.checks",
+                "label": "Checks passed"
+            },
+            {
+                "key": "justification_scaffold.required_citations",
+                "label": "Points to cite"
+            },
+            {
+                "key": "justification_scaffold.admitted_figures",
+                "label": "Admitted figures"
+            }
+        ]
+    }
+}

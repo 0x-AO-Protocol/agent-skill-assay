@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "JUSTIFICATION_POINT_MISSING",
+        "detail": {
+            "reason": "point_missing",
+            "path": "justification.paragraphs"
+        }
+    }
+}

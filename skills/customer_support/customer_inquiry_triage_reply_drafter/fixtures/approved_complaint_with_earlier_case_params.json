@@ -1,0 +1,24 @@
+{
+    "action": "check_draft",
+    "contact_ref": "CT-5530",
+    "account_reference": "ACC-3390",
+    "channel": "web_form",
+    "content": "I was told my replacement card would arrive last week and it has not.",
+    "language": "en",
+    "prior_case_reference": "CASE-20261102-CT-5107",
+    "received_at": "2026-11-21T08:00:00Z",
+    "logged_at": "2026-11-21T08:45:00Z",
+    "contact_kind": "complaint",
+    "requires_legal_interpretation": false,
+    "legal_referral_ref": "LEG-02",
+    "draft": {
+        "paragraphs": [
+            "We are sorry that your replacement card has not arrived, and we have recorded your complaint under [CT-5530].",
+            "Our team will review the delivery noted in [CASE-20261102-CT-5107] and contact you with an update."
+        ]
+    },
+    "review": {
+        "decision": "approved",
+        "reviewer_ref": "REV-08"
+    }
+}

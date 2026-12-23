@@ -1,0 +1,27 @@
+{
+    "action": "scaffold",
+    "client_reference": "CL-2041",
+    "account_reference": "ACCT-7782",
+    "advisor_reference": "ADV-115",
+    "conduct_standard": "suitability",
+    "request": {
+        "request_ref": "RQ-90311",
+        "instrument": "SYN-GROWTH-A",
+        "asset_class": "fund",
+        "side": "buy",
+        "quantity": "250",
+        "order_type": "limit",
+        "limit_price": "41.20",
+        "time_in_force": "good_till_date",
+        "currency": "USD",
+        "received_at": "2026-11-24T14:05:00Z",
+        "solicitation": "unsolicited"
+    },
+    "client_profile": {
+        "investment_objective": "growth",
+        "risk_tolerance": "moderate",
+        "time_horizon": "long",
+        "liquidity_need": "low",
+        "investment_experience": "limited"
+    }
+}

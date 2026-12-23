@@ -95,6 +95,11 @@
         "description": "Registry skill category — creative (`skills/creative/`)."
     },
     {
+        "name": "cat: customer_support",
+        "color": "E6D9F5",
+        "description": "Registry skill category — customer_support (`skills/customer_support/`)."
+    },
+    {
         "name": "cat: data_engineering",
         "color": "E6D9F5",
         "description": "Registry skill category — data_engineering (`skills/data_engineering/`)."

@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "INVALID_REQUEST",
+        "detail": {
+            "reason": "invalid_value",
+            "path": "request.time_in_force"
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "INVALID_AMOUNT",
+    "detail": {
+      "reason": "out_of_range",
+      "path": "budget.planned_share_percent"
+    }
+  }
+}

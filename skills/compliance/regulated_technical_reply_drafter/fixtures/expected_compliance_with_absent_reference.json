@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_IDENTIFIER",
+    "detail": {
+      "reason": "unknown_reference",
+      "path": "product_notes[0].complies_with[0]"
+    }
+  }
+}

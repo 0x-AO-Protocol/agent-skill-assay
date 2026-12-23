@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "NOTHING_TO_DISPATCH",
+    "detail": {
+      "reason": "nothing_to_dispatch",
+      "path": "planned_dispatches"
+    }
+  }
+}

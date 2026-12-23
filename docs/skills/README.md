@@ -9,6 +9,8 @@ The tables below are generated from the bundle manifests by `python scripts/regi
 
 | Skill | ID | Version | Issuer | Description |
 | :--- | :--- | :--- | :--- | :--- |
+| [Order Ticket Population With Conduct Rationale](order_ticket_population_with_conduct_rationale.md) | `compliance/order_ticket_population_with_conduct_rationale` | `0.1.0` | AO | Checks a client's order against an order-type table, checks the citations and figures of the justification that the caller's agent writes, and stages the populated order ticket with its retention record for review. |
+| [Regulated Technical Reply Drafter](regulated_technical_reply_drafter.md) | `compliance/regulated_technical_reply_drafter` | `0.1.0` | AO | Build the scaffold of a technical reply to a customer question from declared supplier notes, regulatory references and authorized commercial wording, check the statements that the caller's agent writes into it, and assemble the reply for the operator's approval. |
 | [Regulation Watch](regulation_watch.md) | `compliance/regulation_watch` | `0.1.0` | AO | Watch regulation pages for text changes and build a calendar of effective dates. |
 | [Scoped Risk Literature Scan](scoped_risk_literature_scan.md) | `compliance/scoped_risk_literature_scan` | `0.1.0` | AO | Screen a reported collection of publications by window, scope and cap, then check the caller's annotations before review. |
 
@@ -17,6 +19,13 @@ The tables below are generated from the bundle manifests by `python scripts/regi
 | Skill | ID | Version | Issuer | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | [Diagram Renderer](diagram_renderer.md) | `creative/diagram_renderer` | `0.1.0` | AO | Render a typed diagram spec to SVG text. |
+
+## Customer Support
+
+| Skill | ID | Version | Issuer | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| [After Sales Resolution Drafter](after_sales_resolution_drafter.md) | `customer_support/after_sales_resolution_drafter` | `0.1.0` | AO | Routes a client's after-sales issue by topic and checks the citations, caveats and figures of the reply that the caller's agent writes. |
+| [Customer Inquiry Triage Reply Drafter](customer_inquiry_triage_reply_drafter.md) | `customer_support/customer_inquiry_triage_reply_drafter` | `0.1.0` | AO | Classifies a customer contact by fixed rules, derives its handling, case reference and reply language, and checks the references and figures of the reply that the caller's agent writes. |
 
 ## Dev Tools
 
@@ -51,8 +60,10 @@ The tables below are generated from the bundle manifests by `python scripts/regi
 
 | Skill | ID | Version | Issuer | Description |
 | :--- | :--- | :--- | :--- | :--- |
+| [Account Line Activity Posting and Gap Monitor](account_line_activity_posting_and_gap_monitor.md) | `office/account_line_activity_posting_and_gap_monitor` | `0.1.0` | AO | Build the account-line updates, the period's sales totals and the activity gaps from one day's visit notes, quotations and purchase orders, for the caller to post as one unit. |
 | [Docx Renderer](docx_renderer.md) | `office/docx_renderer` | `0.1.0` | AO | Render a JSON document model to a Word file, returned as base64 text. |
 | [Outreach Manager](outreach_manager.md) | `office/outreach_manager` | `0.1.0` | AO | Plans partitioned platform searches and scores exported lead rows. |
+| [Scheduled Literature Sample Dispatch](scheduled_literature_sample_dispatch.md) | `office/scheduled_literature_sample_dispatch` | `0.1.0` | AO | Prepare a batch of planned literature and sample dispatches under an exclusion rule and a sample budget, and release its dispatch instructions and log entries on a recorded approval of that exact batch. |
 | [Underwriting Condition Reply Tracker](underwriting_condition_reply_tracker.md) | `office/underwriting_condition_reply_tracker` | `0.1.0` | AO | Track underwriting conditions against the closing date and check reply drafts against the verified file, held for operator review. |
 
 ## Optimization

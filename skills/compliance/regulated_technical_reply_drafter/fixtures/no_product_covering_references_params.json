@@ -1,0 +1,70 @@
+{
+  "action": "scaffold",
+  "request_type": "product_recommendation",
+  "customer_question": {
+    "question_id": "Q-7781",
+    "text": "Which circulator suits a closed heating loop in an office building?",
+    "depth": "intermediate"
+  },
+  "use_case": "UC-HEAT-LOOP",
+  "vertical": "VT-COMMERCIAL",
+  "operator_profile": {
+    "operator_id": "OP-12",
+    "max_depth": "advanced"
+  },
+  "product_notes": [
+    {
+      "note_id": "SN-2",
+      "product_id": "PMP-B25",
+      "title": "Circulator B25 data sheet",
+      "use_cases": [
+        "UC-HEAT-LOOP"
+      ],
+      "complies_with": [
+        "RG-ECO-1"
+      ],
+      "figures": [
+        {
+          "figure_id": "F-1",
+          "value": "0.23",
+          "unit": "index"
+        }
+      ]
+    }
+  ],
+  "compliance_references": [
+    {
+      "reference_id": "RG-ECO-1",
+      "title": "Circulator efficiency rule, synthetic edition",
+      "use_cases": [
+        "UC-HEAT-LOOP"
+      ],
+      "verticals": [],
+      "figures": [
+        {
+          "figure_id": "F-1",
+          "value": "0.23",
+          "unit": "index"
+        }
+      ]
+    },
+    {
+      "reference_id": "RG-NOISE-2",
+      "title": "Office noise rule, synthetic edition",
+      "use_cases": [
+        "UC-HEAT-LOOP"
+      ],
+      "verticals": [
+        "VT-COMMERCIAL"
+      ],
+      "figures": [
+        {
+          "figure_id": "F-1",
+          "value": "35",
+          "unit": "dB"
+        }
+      ]
+    }
+  ],
+  "authorized_terms": []
+}

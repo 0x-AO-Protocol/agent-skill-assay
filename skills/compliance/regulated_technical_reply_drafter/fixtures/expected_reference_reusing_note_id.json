@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "DUPLICATE_IDENTIFIER",
+    "detail": {
+      "reason": "duplicate_id",
+      "path": "compliance_references[0].reference_id"
+    }
+  }
+}

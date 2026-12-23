@@ -1,0 +1,12 @@
+{
+    "action": "triage",
+    "contact_ref": "CT-5522",
+    "channel": "call_transcript",
+    "content": "The caller asks whether the account terms allow the account to be closed without notice, and is unhappy about a letter received.",
+    "language": "en",
+    "received_at": "2026-11-20T10:02:00Z",
+    "logged_at": "2026-11-20T10:05:30Z",
+    "contact_kind": "complaint",
+    "requires_legal_interpretation": true,
+    "legal_referral_ref": "LEG-02"
+}

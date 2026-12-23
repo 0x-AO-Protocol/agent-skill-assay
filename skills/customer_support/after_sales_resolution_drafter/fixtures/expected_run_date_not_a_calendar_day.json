@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "INVALID_DATE",
+        "detail": {
+            "reason": "invalid_date",
+            "path": "as_of_date"
+        }
+    }
+}

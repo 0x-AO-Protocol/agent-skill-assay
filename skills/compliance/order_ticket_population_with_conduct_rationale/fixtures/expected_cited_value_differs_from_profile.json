@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "JUSTIFICATION_CONTRADICTS_PROFILE",
+        "detail": {
+            "reason": "value_differs",
+            "path": "justification.paragraphs[1]"
+        }
+    }
+}

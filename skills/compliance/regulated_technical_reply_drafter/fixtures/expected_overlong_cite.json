@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "DRAFT_TOO_LARGE",
+    "detail": {
+      "reason": "cite_too_long",
+      "path": "draft.sections[0].statements[0].cites[0]"
+    }
+  }
+}

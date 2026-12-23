@@ -1,0 +1,111 @@
+{
+  "action": "scaffold",
+  "request_type": "product_recommendation",
+  "customer_question": {
+    "question_id": "Q-7781",
+    "text": "Which circulator suits a closed heating loop in an office building?",
+    "depth": "intermediate"
+  },
+  "use_case": "UC-HEAT-LOOP",
+  "vertical": "VT-COMMERCIAL",
+  "operator_profile": {
+    "operator_id": "OP-12",
+    "max_depth": "advanced",
+    "specialist_ref": "SPEC-3"
+  },
+  "product_notes": [
+    {
+      "note_id": "SN-1",
+      "product_id": "PMP-A40",
+      "title": "Circulator A40 data sheet",
+      "use_cases": [
+        "UC-HEAT-LOOP"
+      ],
+      "complies_with": [
+        "RG-ECO-1",
+        "RG-NOISE-2"
+      ],
+      "figures": [
+        {
+          "figure_id": "F-1",
+          "value": "0.20",
+          "unit": "index"
+        },
+        {
+          "figure_id": "F-2",
+          "value": "45",
+          "unit": "W"
+        },
+        {
+          "figure_id": "F-3",
+          "value": "32",
+          "unit": "dB"
+        }
+      ]
+    },
+    {
+      "note_id": "SN-2",
+      "product_id": "PMP-B25",
+      "title": "Circulator B25 data sheet",
+      "use_cases": [
+        "UC-HEAT-LOOP"
+      ],
+      "complies_with": [
+        "RG-ECO-1"
+      ],
+      "figures": [
+        {
+          "figure_id": "F-1",
+          "value": "0.23",
+          "unit": "index"
+        }
+      ]
+    }
+  ],
+  "compliance_references": [
+    {
+      "reference_id": "RG-ECO-1",
+      "title": "Circulator efficiency rule, synthetic edition",
+      "use_cases": [
+        "UC-HEAT-LOOP"
+      ],
+      "verticals": [],
+      "figures": [
+        {
+          "figure_id": "F-1",
+          "value": "0.23",
+          "unit": "index"
+        }
+      ]
+    },
+    {
+      "reference_id": "RG-NOISE-2",
+      "title": "Office noise rule, synthetic edition",
+      "use_cases": [
+        "UC-HEAT-LOOP"
+      ],
+      "verticals": [
+        "VT-COMMERCIAL"
+      ],
+      "figures": [
+        {
+          "figure_id": "F-1",
+          "value": "35",
+          "unit": "dB"
+        }
+      ]
+    }
+  ],
+  "authorized_terms": [
+    {
+      "term_id": "TM-A40-LIST",
+      "product_id": "PMP-A40",
+      "wording": "Circulator A40 is offered at the list price of the current supplier catalogue, with delivery terms as agreed in the framework contract."
+    },
+    {
+      "term_id": "TM-B25-LIST",
+      "product_id": "PMP-B25",
+      "wording": "Circulator B25 is offered at the list price of the current supplier catalogue."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+    "status": "completed",
+    "ticket_status": "staged_for_review",
+    "next_step": "await_review",
+    "ticket": {
+        "ticket_ref": "TKT-RQ-90311",
+        "client_reference": "CL-2041",
+        "account_reference": "ACCT-7782",
+        "advisor_reference": "ADV-115",
+        "conduct_standard": "suitability",
+        "request": {
+            "request_ref": "RQ-90311",
+            "instrument": "SYN-GROWTH-A",
+            "asset_class": "fund",
+            "side": "buy",
+            "quantity": "250",
+            "order_type": "limit",
+            "limit_price": "41.20",
+            "stop_price": null,
+            "time_in_force": "day",
+            "currency": "USD",
+            "received_at": "2026-11-24T14:05:00Z",
+            "solicitation": "unsolicited"
+        },
+        "client_profile": {
+            "investment_objective": "growth",
+            "risk_tolerance": "moderate",
+            "time_horizon": "long",
+            "liquidity_need": "low",
+            "investment_experience": "limited",
+            "post_trade_concentration_percent": null
+        },
+        "justification": "Under [conduct_standard=suitability], the purchase of 250 units of [SYN-GROWTH-A] fits a client whose objective is [investment_objective=growth] with a [time_horizon=long] horizon.\n\nThe client reports [risk_tolerance=moderate] risk tolerance, [liquidity_need=low] liquidity need and [investment_experience=limited] experience, and the limit of 41.20 caps the price paid.",
+        "cited_points": [
+            {
+                "point": "conduct_standard",
+                "value": "suitability"
+            },
+            {
+                "point": "investment_objective",
+                "value": "growth"
+            },
+            {
+                "point": "risk_tolerance",
+                "value": "moderate"
+            },
+            {
+                "point": "time_horizon",
+                "value": "long"
+            },
+            {
+                "point": "liquidity_need",
+                "value": "low"
+            },
+            {
+                "point": "investment_experience",
+                "value": "limited"
+            }
+        ],
+        "advisor_notes": "Client called to add to an existing fund position.",
+        "staged_on": "2026-11-24"
+    },
+    "validation": {
+        "checks": [
+            {
+                "check": "request_fields",
+                "result": "passed"
+            },
+            {
+                "check": "dates",
+                "result": "passed"
+            },
+            {
+                "check": "order_fields",
+                "result": "passed"
+            },
+            {
+                "check": "justification_references",
+                "result": "passed"
+            },
+            {
+                "check": "justification_agreement",
+                "result": "passed"
+            },
+            {
+                "check": "justification_coverage",
+                "result": "passed"
+            },
+            {
+                "check": "justification_figures",
+                "result": "passed"
+            }
+        ]
+    },
+    "retention": {
+        "storage_location": "order-tickets/review",
+        "retention_years": 7,
+        "retention_start": "2026-11-24",
+        "retention_end": "2033-11-24"
+    },
+    "justification_scaffold": null
+}

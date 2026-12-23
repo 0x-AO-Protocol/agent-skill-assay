@@ -1,0 +1,122 @@
+name: compliance/order_ticket_population_with_conduct_rationale
+version: 0.1.0
+description: |-
+  The skill takes one client instruction to buy or sell an instrument, the client's profile, the declared standard of conduct, the client, account and advisor references and, when present, advisor notes; to stage a ticket it also takes the staging date, the retention period, the storage location and the justification written by the caller's agent. With `scaffold` it checks the order fields and returns the structure a justification must follow: the points to cite with their supplied values, the references that may be bracketed and the admitted figures. With `stage_ticket` it also checks the justification's citations, their agreement with the profile, their coverage of the points and its figures, and returns the populated ticket, its validation block, its retention record and the next step.
+short_description: |-
+  Checks a client's order against an order-type table, checks the citations and figures of the justification that the caller's agent writes, and stages the populated order ticket with its retention record for review.
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: 'eabf1c28f15ece8c7a404a281e886e34059f260735b820dc8da6bbf3387ec3f0'
+  authored_on: '2026-12-14'
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: '31.0'
+  ids:
+  - 4.A.3.b.6.m.1
+category: compliance
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum:
+      - scaffold
+      - stage_ticket
+      description: |-
+        required; `scaffold` or `stage_ticket`.
+    client_reference:
+      type: string
+      description: |-
+        required reference of the client.
+    account_reference:
+      type: string
+      description: |-
+        required reference of the client's account.
+    advisor_reference:
+      type: string
+      description: |-
+        required reference of the advisor.
+    conduct_standard:
+      type: string
+      description: |-
+        required; `best_interest`, `suitability` or `fiduciary`, as the caller declares it.
+    request:
+      type: object
+      description: |-
+        required object with the client's instruction, with the keys `request_ref`, `instrument`, `asset_class`, `side`, `quantity`, `order_type`, `limit_price`, `stop_price`, `time_in_force`, `currency`, `received_at` and `solicitation`, each a string; every key is required except `limit_price` and `stop_price`, whose presence the order-type table rules.
+    client_profile:
+      type: object
+      description: |-
+        required object with the client's profile, with the keys `investment_objective`, `risk_tolerance`, `time_horizon`, `liquidity_need`, `investment_experience` and `post_trade_concentration_percent`, each a string; every key is required except `post_trade_concentration_percent`.
+    advisor_notes:
+      type: string
+      description: |-
+        optional note text; it is checked against its rule, read by no other rule and copied into the ticket unchanged.
+    staged_on:
+      type: string
+      description: |-
+        the staging date, required with `stage_ticket` and refused with `scaffold`; not earlier than the date of `request.received_at`.
+    retention_years:
+      type: integer
+      description: |-
+        the retention period in years, required with `stage_ticket` and refused with `scaffold`: an integer from 1 to 30, written without a fraction or an exponent, with no default.
+    storage_location:
+      type: string
+      description: |-
+        the location where the caller stores the ticket, required with `stage_ticket` and refused with `scaffold`; it is checked against its pattern, returned in the retention record and never opened.
+    justification:
+      type: object
+      description: |-
+        the caller's justification, required with `stage_ticket` and refused with `scaffold`: an object with exactly the key `paragraphs`, an array of 1 to 4 one-line texts.
+  required:
+  - action
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: |-
+      `completed` for a result, or `error` for an error envelope with `error.code` and `error.detail`.
+  ticket_status:
+    type: string
+    description: |-
+      `awaiting_justification` with `scaffold`, and `staged_for_review` with `stage_ticket`.
+  next_step:
+    type: string
+    description: |-
+      `supply_justification` with `scaffold`, and `await_review` with `stage_ticket`.
+  ticket:
+    type: object
+    description: |-
+      with `stage_ticket`, the staged ticket, by the ticket fields; null with `scaffold`.
+  validation:
+    type: object
+    description: |-
+      an object with the key `checks`, the checks that ran, in the check order, each as `{"check": NAME, "result": "passed"}`: the first three with `scaffold` and all seven with `stage_ticket`.
+  retention:
+    type: object
+    description: |-
+      with `stage_ticket`, the retention record, by the retention fields; null with `scaffold`.
+  justification_scaffold:
+    type: object
+    description: |-
+      with `scaffold`, and null with `stage_ticket`; in this order, `paragraph_count` (`{"min": 1, "max": 4}`), `paragraph_max_code_points` 1000, `required_citations` (one object `{"point", "value"}` per citable point, in the fixed order, with its supplied value), `bracketable_references` (`client_reference`, `account_reference`, `advisor_reference`, `request.request_ref` and `request.instrument`, in that order) and `admitted_figures` (the admitted figures, in their order); in both lists a value equal to an earlier entry is listed once.
+constitution: |
+  1. It reads only the request and never changes it; it sends, submits and stores nothing, and it does not wait for the review of the staged ticket.
+  2. It returns either a result or an error envelope with one code from a closed registry; an unexpected fault returns `INTERNAL_ERROR` instead of raising an exception.
+  3. It returns a ticket only when every check has passed, with the instrument, side, quantity and prices exactly as received.
+  4. It refuses a justification that cites a value other than the supplied one, leaves a citable point uncited, or breaks the figure rule.
+presentation:
+  icon: clipboard-check
+  color: '#175e64'

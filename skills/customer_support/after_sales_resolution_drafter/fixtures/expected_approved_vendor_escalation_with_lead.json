@@ -1,0 +1,55 @@
+{
+    "status": "completed",
+    "routing_action": "escalate_to_vendor",
+    "approval_status": "approved",
+    "within_response_window": true,
+    "issue_tracking": {
+        "issue_ref": "ISS-2041",
+        "topic_id": "billing_terms",
+        "current_state": "in_progress",
+        "state_on_release": "escalated",
+        "closure_on_release": false,
+        "related_prior_resolutions": []
+    },
+    "escalation": {
+        "required": true,
+        "vendor_ref": "VEN-22",
+        "summary": "Issue ISS-2041 on account ACC-7710 concerns topic billing_terms, which is reserved for vendor VEN-22, and is escalated for the vendor's answer."
+    },
+    "expansion_lead": {
+        "flagged": true,
+        "signal": "upgrade_inquiry",
+        "summary": "Account ACC-7710 raised an upgrade inquiry in issue ISS-2041."
+    },
+    "documentation_citations": [],
+    "draft_response": "Thank you for contacting us about [ISS-2041].\n\nYour question concerns a matter reserved for the vendor and has been passed to the vendor for an answer.",
+    "account_log_entries": [
+        {
+            "entry_ref": "ISS-2041-L2",
+            "entry_date": "2026-11-20",
+            "account_ref": "ACC-7710",
+            "issue_ref": "ISS-2041",
+            "entry_type": "reply_approved",
+            "routing_action": "escalate_to_vendor",
+            "approver_ref": "OPR-17"
+        },
+        {
+            "entry_ref": "ISS-2041-L5",
+            "entry_date": "2026-11-20",
+            "account_ref": "ACC-7710",
+            "issue_ref": "ISS-2041",
+            "entry_type": "vendor_escalation_recorded",
+            "routing_action": "escalate_to_vendor",
+            "approver_ref": "OPR-17"
+        },
+        {
+            "entry_ref": "ISS-2041-L6",
+            "entry_date": "2026-11-20",
+            "account_ref": "ACC-7710",
+            "issue_ref": "ISS-2041",
+            "entry_type": "expansion_lead_recorded",
+            "routing_action": "escalate_to_vendor",
+            "approver_ref": "OPR-17"
+        }
+    ]
+}

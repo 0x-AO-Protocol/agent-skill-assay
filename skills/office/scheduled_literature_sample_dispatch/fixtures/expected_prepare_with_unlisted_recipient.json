@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_RECIPIENT",
+    "detail": {
+      "reason": "unknown_recipient",
+      "path": "planned_dispatches[1].recipient_id"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+    "status": "completed",
+    "routing_action": "answer",
+    "approval_status": "awaiting_approval",
+    "within_response_window": true,
+    "issue_tracking": {
+        "issue_ref": "ISS-2041",
+        "topic_id": "data_export",
+        "current_state": "acknowledged",
+        "state_on_release": "resolved",
+        "closure_on_release": true,
+        "related_prior_resolutions": [
+            "RES-301"
+        ]
+    },
+    "escalation": {
+        "required": false,
+        "vendor_ref": null,
+        "summary": null
+    },
+    "expansion_lead": {
+        "flagged": false,
+        "signal": "none",
+        "summary": null
+    },
+    "documentation_citations": [
+        "DOC-3.1",
+        "DOC-3.4"
+    ],
+    "draft_response": "Thank you for your question on [ISS-2041] about data exports.\n\nExports run nightly and include the records changed in the last 24 hours [DOC-3.1]. Each export stays available for 7 days [DOC-3.4].\n\nThis reply is limited to the documentation sections cited above. Please write back if anything is unclear.",
+    "account_log_entries": [
+        {
+            "entry_ref": "ISS-2041-L1",
+            "entry_date": "2026-11-20",
+            "account_ref": "ACC-7710",
+            "issue_ref": "ISS-2041",
+            "entry_type": "reply_awaiting_approval",
+            "routing_action": "answer",
+            "approver_ref": null
+        }
+    ]
+}

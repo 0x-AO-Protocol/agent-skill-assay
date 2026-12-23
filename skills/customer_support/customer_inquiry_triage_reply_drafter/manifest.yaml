@@ -1,0 +1,154 @@
+name: customer_support/customer_inquiry_triage_reply_drafter
+version: 0.1.0
+description: |-
+  The skill takes one customer contact (its reference, channel, text, language and arrival time and, when present, the account reference, an earlier case reference and a reported amount discrepancy), the caller's declarations about it, the designated party for legal questions and the log time. It returns the contact's classification and handling, whether a reply may be drafted, the case reference of an escalation, the referral, the reply language, the review state and a log entry. With `triage` it also returns the structure a reply must follow when drafting is permitted; with `check_draft` it checks the references, the case reference and the figures of the reply written by the caller's agent, reads the reviewer's recorded decision, and returns the checked reply.
+short_description: |-
+  Classifies a customer contact by fixed rules, derives its handling, case reference and reply language, and checks the references and figures of the reply that the caller's agent writes.
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+provenance:
+  anchor: repository
+  content_sha256: '7fa1cb3997545888e4cecfc5181db5db1d196a442616657f80a881935213c04b'
+  authored_on: '2026-12-14'
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: '31.0'
+  ids:
+  - 4.A.4.a.8.c.3
+category: customer_support
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum:
+      - triage
+      - check_draft
+      description: |-
+        required; `triage` or `check_draft`.
+    contact_ref:
+      type: string
+      description: |-
+        required reference of this contact.
+    account_reference:
+      type: string
+      description: |-
+        optional reference of the customer's account.
+    channel:
+      type: string
+      description: |-
+        required; `call_transcript`, `email`, `secure_message` or `web_form`.
+    content:
+      type: string
+      description: |-
+        required contact text; it is checked against its rule, read by no other rule and never returned.
+    language:
+      type: string
+      description: |-
+        required language code; a supported code, or `und` when the contact gives no usable language hint.
+    default_reply_language:
+      type: string
+      description: |-
+        optional language code, used when `language` is `und`.
+    prior_case_reference:
+      type: string
+      description: |-
+        optional case reference of an earlier case that the contact refers to.
+    received_at:
+      type: string
+      description: |-
+        required timestamp of the contact's arrival.
+    logged_at:
+      type: string
+      description: |-
+        required timestamp of the log entry, not earlier than `received_at`.
+    reported_discrepancy:
+      type: object
+      description: |-
+        optional object with exactly the keys `expected_amount` (amount), `observed_amount` (amount, different from `expected_amount` as a decimal value), `currency` (currency), `transaction_date` (date, not after the date of `received_at`) and `settled` (boolean, true when the mismatch has already been settled).
+    contact_kind:
+      type: string
+      description: |-
+        required; `question` or `complaint`, as the caller declares it.
+    requires_legal_interpretation:
+      type: boolean
+      description: |-
+        required boolean, as the caller declares it.
+    legal_referral_ref:
+      type: string
+      description: |-
+        required reference of the designated party for legal questions.
+    draft:
+      type: object
+      description: |-
+        the caller's reply, required with `check_draft` and refused with `triage`: an object with exactly the key `paragraphs`, an array of 1 to 6 one-line texts.
+    review:
+      type: object
+      description: |-
+        the reviewer's recorded decision, required with `check_draft` and refused with `triage`: an object with the key `decision` (`pending`, `approved` or `rejected`) and the key `reviewer_ref` (reference), which is required with `approved` or `rejected` and refused with `pending`.
+  required:
+  - action
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: |-
+      `completed` for a result, or `error` for an error envelope with `error.code` and `error.detail`.
+  classification:
+    type: string
+    description: |-
+      `legal_interpretation`, `unresolved_discrepancy`, `complaint`, `settled_discrepancy`, `case_follow_up` or `general_inquiry`, by the classification rows.
+  handling_action:
+    type: string
+    description: |-
+      `refer_to_legal`, `escalate_with_case` or `draft_reply`, by the classification rows.
+  drafting_permitted:
+    type: boolean
+    description: |-
+      false for `legal_interpretation` and true for every other classification.
+  case_reference:
+    type: string
+    description: |-
+      with `escalate_with_case`, `CASE-`, the eight digits of the date of `received_at` (year, month and day), a hyphen and `contact_ref`, such as `CASE-20261120-CT-5521`; null with every other handling.
+  referral_to:
+    type: string
+    description: |-
+      `legal_referral_ref` with `refer_to_legal`, and null with every other handling.
+  reply_language:
+    type: string
+    description: |-
+      a supported code, by the language rule.
+  review_state:
+    type: string
+    description: |-
+      `no_draft` with `triage`; with `check_draft`, `awaiting_review` for the decision `pending`, `approved` for `approved` and `rejected` for `rejected`.
+  draft_reply:
+    type: string
+    description: |-
+      `""` in every `triage` result; with `check_draft`, the paragraphs in order, joined with two line feeds and none of their characters changed.
+  reply_scaffold:
+    type: object
+    description: |-
+      with `triage` when drafting is permitted, and null in every other result; in this order, `paragraph_count` (`{"min": 1, "max": 6}`), `paragraph_max_code_points` 1000, `bracketable_references` (`contact_ref`, then `account_reference`, `prior_case_reference` and `case_reference`, each when present), `required_references` (`[case_reference]` with `escalate_with_case`, an empty array otherwise), `admitted_figures` (`expected_amount`, `observed_amount` and the difference when a discrepancy is reported, an empty array otherwise) and `admitted_dates` (`[transaction_date]` when a discrepancy is reported, an empty array otherwise).
+  log_entry:
+    type: object
+    description: |-
+      one entry with every completed result, by the log rows.
+constitution: |
+  1. It reads only the request and never changes it; it sends, forwards and stores nothing, and it does not wait for the reviewer's decision, which it takes as an input.
+  2. It returns either a result or an error envelope with one code from a closed registry; an unexpected fault returns `INTERNAL_ERROR` instead of raising an exception.
+  3. It refers a contact that needs legal interpretation to the designated party and refuses a check of any reply to such a contact.
+  4. It returns every checked reply with the reviewer's recorded decision in `review_state`; a reply that fails a check returns an error, never a result.
+presentation:
+  icon: messages-square
+  color: '#145b94'

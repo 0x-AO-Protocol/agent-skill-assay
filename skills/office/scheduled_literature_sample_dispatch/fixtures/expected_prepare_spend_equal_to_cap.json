@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "batch_status": "awaiting_approval",
+  "awaiting_approval": true,
+  "batch_reference": "SDB-6a010d5cffc53b11",
+  "dispatch_date": "2027-03-08",
+  "currency": "USD",
+  "dispatch_list": [
+    {
+      "line_id": "PL-1",
+      "recipient_id": "R-101",
+      "item_id": "LIT-PRT-1",
+      "kind": "printed_literature",
+      "quantity": 2,
+      "unit_cost": "4.50",
+      "line_cost": "9.00"
+    },
+    {
+      "line_id": "PL-2",
+      "recipient_id": "R-101",
+      "item_id": "SMP-KIT-1",
+      "kind": "sample",
+      "quantity": 1,
+      "unit_cost": "62.00",
+      "line_cost": "62.00"
+    },
+    {
+      "line_id": "PL-4",
+      "recipient_id": "R-103",
+      "item_id": "LIT-DIG-1",
+      "kind": "digital_literature",
+      "quantity": 1,
+      "unit_cost": "0.00",
+      "line_cost": "0.00"
+    },
+    {
+      "line_id": "PL-5",
+      "recipient_id": "R-103",
+      "item_id": "SMP-KIT-1",
+      "kind": "sample",
+      "quantity": 3,
+      "unit_cost": "62.00",
+      "line_cost": "186.00"
+    }
+  ],
+  "excluded_count": 1,
+  "excluded_recipient_ids": [
+    "R-102"
+  ],
+  "sample_cost_total": "248.00",
+  "literature_cost_total": "9.00",
+  "budget_cap": "3750.00",
+  "budget_remaining_after": "0.00",
+  "dispatch_instructions": [],
+  "dispatch_log": [],
+  "record_count": 0
+}

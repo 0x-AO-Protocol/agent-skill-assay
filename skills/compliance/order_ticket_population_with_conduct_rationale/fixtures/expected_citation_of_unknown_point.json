@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "JUSTIFICATION_UNKNOWN_REFERENCE",
+        "detail": {
+            "reason": "unknown_point",
+            "path": "justification.paragraphs[1]"
+        }
+    }
+}

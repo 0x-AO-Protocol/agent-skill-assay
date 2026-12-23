@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "DUPLICATE_IDENTIFIER",
+        "detail": {
+            "reason": "duplicate_section_ref",
+            "path": "vendor_documentation[1].section_ref"
+        }
+    }
+}

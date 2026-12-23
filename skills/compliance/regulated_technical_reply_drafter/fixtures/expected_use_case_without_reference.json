@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "REFERENCE_MISSING",
+    "detail": {
+      "reason": "no_applicable_reference",
+      "path": "use_case"
+    }
+  }
+}

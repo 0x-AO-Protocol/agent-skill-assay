@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "NO_COMPLIANT_PRODUCT",
+    "detail": {
+      "reason": "no_compliant_product",
+      "path": "use_case"
+    }
+  }
+}

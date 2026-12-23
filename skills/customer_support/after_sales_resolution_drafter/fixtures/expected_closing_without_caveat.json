@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "DRAFT_CAVEAT_MISSING",
+        "detail": {
+            "reason": "caveat_missing",
+            "path": "draft.closing"
+        }
+    }
+}

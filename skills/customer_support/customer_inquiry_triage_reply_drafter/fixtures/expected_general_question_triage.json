@@ -1,0 +1,39 @@
+{
+    "status": "completed",
+    "classification": "general_inquiry",
+    "handling_action": "draft_reply",
+    "drafting_permitted": true,
+    "case_reference": null,
+    "referral_to": null,
+    "reply_language": "en",
+    "review_state": "no_draft",
+    "draft_reply": "",
+    "reply_scaffold": {
+        "paragraph_count": {
+            "min": 1,
+            "max": 6
+        },
+        "paragraph_max_code_points": 1000,
+        "bracketable_references": [
+            "CT-5521",
+            "ACC-3390"
+        ],
+        "required_references": [],
+        "admitted_figures": [],
+        "admitted_dates": []
+    },
+    "log_entry": {
+        "entry_ref": "CT-5521-E2",
+        "contact_ref": "CT-5521",
+        "account_reference": "ACC-3390",
+        "channel": "email",
+        "received_at": "2026-11-20T09:14:00Z",
+        "logged_at": "2026-11-20T09:20:00Z",
+        "classification": "general_inquiry",
+        "handling_action": "draft_reply",
+        "complaint": false,
+        "case_reference": null,
+        "outcome": "awaiting_draft",
+        "reviewer_ref": null
+    }
+}

@@ -1,0 +1,54 @@
+{
+    "action": "check_draft",
+    "as_of_date": "2026-11-20",
+    "account": {
+        "account_ref": "ACC-7710",
+        "prior_resolutions": [
+            {
+                "resolution_ref": "RES-301",
+                "issue_ref": "ISS-1988",
+                "topic_id": "data_export",
+                "resolved_on": "2026-09-14"
+            }
+        ]
+    },
+    "authority_scope": {
+        "operator_topics": [
+            "data_export",
+            "user_access"
+        ],
+        "vendor_topics": [
+            "billing_terms"
+        ],
+        "vendor_ref": "VEN-22"
+    },
+    "issue": {
+        "issue_ref": "ISS-2041",
+        "topic_id": "data_export",
+        "status": "acknowledged",
+        "elapsed_hours": "6.5",
+        "expansion_signal": "none"
+    },
+    "response_window_hours": 24,
+    "vendor_documentation": [
+        {
+            "section_ref": "DOC-3.1",
+            "text": "Exports run nightly and include the records changed in the last 24 hours."
+        },
+        {
+            "section_ref": "DOC-3.4",
+            "text": "Each export stays available for 7 days and is then removed."
+        }
+    ],
+    "draft": {
+        "opening": "Thank you for your question on [ISS-2041] about data exports.",
+        "statements": [
+            "Exports run nightly and include the records changed in the last 24 hours [DOC-3.1].",
+            "Each export stays available for 7 days [DOC-3.4]."
+        ],
+        "closing": "Please write back if anything is unclear."
+    },
+    "approval": {
+        "decision": "pending"
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_ACCOUNT",
+    "detail": {
+      "reason": "unknown_account",
+      "path": "quotes[0].account_id"
+    }
+  }
+}

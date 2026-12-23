@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "UNAUTHORIZED_TERM",
+    "detail": {
+      "reason": "term_not_admitted",
+      "path": "draft.term_ids[0]"
+    }
+  }
+}

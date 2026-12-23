@@ -1,0 +1,95 @@
+{
+  "action": "release",
+  "dispatch_date": "2027-03-08",
+  "budget": {
+    "income_base": "250000.00",
+    "planned_share_percent": "1.5",
+    "spend_to_date": "3420.00",
+    "currency": "USD"
+  },
+  "exclusion_rule": {
+    "attribute": "contact_preference",
+    "disqualifying_values": [
+      "do not contact",
+      "opted out"
+    ]
+  },
+  "recipients": [
+    {
+      "recipient_id": "R-101",
+      "attributes": {
+        "contact_preference": "post",
+        "region": "north"
+      }
+    },
+    {
+      "recipient_id": "R-102",
+      "attributes": {
+        "contact_preference": " Do Not Contact",
+        "region": "south"
+      }
+    },
+    {
+      "recipient_id": "R-103",
+      "attributes": {
+        "contact_preference": "email",
+        "region": "north"
+      }
+    }
+  ],
+  "items": [
+    {
+      "item_id": "LIT-PRT-1",
+      "kind": "printed_literature",
+      "unit_cost": "4.50"
+    },
+    {
+      "item_id": "LIT-DIG-1",
+      "kind": "digital_literature",
+      "unit_cost": "0.00"
+    },
+    {
+      "item_id": "SMP-KIT-1",
+      "kind": "sample",
+      "unit_cost": "62.00"
+    }
+  ],
+  "planned_dispatches": [
+    {
+      "line_id": "PL-1",
+      "recipient_id": "R-101",
+      "item_id": "LIT-PRT-1",
+      "quantity": 2
+    },
+    {
+      "line_id": "PL-2",
+      "recipient_id": "R-101",
+      "item_id": "SMP-KIT-1",
+      "quantity": 1
+    },
+    {
+      "line_id": "PL-3",
+      "recipient_id": "R-102",
+      "item_id": "SMP-KIT-1",
+      "quantity": 2
+    },
+    {
+      "line_id": "PL-4",
+      "recipient_id": "R-103",
+      "item_id": "LIT-DIG-1",
+      "quantity": 1
+    },
+    {
+      "line_id": "PL-5",
+      "recipient_id": "R-103",
+      "item_id": "SMP-KIT-1",
+      "quantity": 3
+    }
+  ],
+  "approval": {
+    "batch_reference": "SDB-6a010d5cffc53b11",
+    "decision": "rejected",
+    "approver_ref": "OPR-9"
+  },
+  "release_timestamp": "2027-03-08T10:15:00Z"
+}

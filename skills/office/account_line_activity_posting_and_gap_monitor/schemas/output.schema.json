@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Account line activity posting and gap monitor result",
+  "description": "JSON Schemas of the request and the result, for reference; the skill applies the rules of `instructions.md` in its own code.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "completed"
+        },
+        "run_date": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2})(?![\\s\\S])",
+          "format": "date"
+        },
+        "period": {
+          "type": "string",
+          "pattern": "^(?:(?!0000)[0-9]{4}-(0[1-9]|1[0-2]|Q[1-4]))(?![\\s\\S])"
+        },
+        "period_start": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2})(?![\\s\\S])",
+          "format": "date"
+        },
+        "period_end": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2})(?![\\s\\S])",
+          "format": "date"
+        },
+        "account_updates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "account_id": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]{0,39})(?![\\s\\S])"
+              },
+              "line_id": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]{0,39})(?![\\s\\S])"
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^(?:[A-Z]{3})(?![\\s\\S])"
+              },
+              "contact_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "quote_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "quoted_value": {
+                "type": "string",
+                "pattern": "^(?:(0|[1-9][0-9]*)\\.[0-9]{2})(?![\\s\\S])"
+              },
+              "order_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "ordered_value": {
+                "type": "string",
+                "pattern": "^(?:(0|[1-9][0-9]*)\\.[0-9]{2})(?![\\s\\S])"
+              },
+              "note_outcomes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "note_id": {
+                      "type": "string",
+                      "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]{0,39})(?![\\s\\S])"
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "interest_shown",
+                        "follow_up_requested",
+                        "no_interest",
+                        "information_only"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "note_id",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 1000
+              },
+              "quote_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]{0,39})(?![\\s\\S])"
+                },
+                "minItems": 0,
+                "maxItems": 1000,
+                "uniqueItems": true
+              },
+              "order_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]{0,39})(?![\\s\\S])"
+                },
+                "minItems": 0,
+                "maxItems": 1000,
+                "uniqueItems": true
+              },
+              "last_activity_in_batch": {
+                "type": "string",
+                "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2})(?![\\s\\S])",
+                "format": "date"
+              }
+            },
+            "required": [
+              "account_id",
+              "line_id",
+              "currency",
+              "contact_count",
+              "quote_count",
+              "quoted_value",
+              "order_count",
+              "ordered_value",
+              "note_outcomes",
+              "quote_ids",
+              "order_ids",
+              "last_activity_in_batch"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "sales_totals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "account_id": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]{0,39})(?![\\s\\S])"
+              },
+              "line_id": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]{0,39})(?![\\s\\S])"
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^(?:[A-Z]{3})(?![\\s\\S])"
+              },
+              "opening_total": {
+                "type": "string",
+                "pattern": "^(?:(0|[1-9][0-9]*)\\.[0-9]{2})(?![\\s\\S])"
+              },
+              "period_orders": {
+                "type": "string",
+                "pattern": "^(?:(0|[1-9][0-9]*)\\.[0-9]{2})(?![\\s\\S])"
+              },
+              "closing_total": {
+                "type": "string",
+                "pattern": "^(?:(0|[1-9][0-9]*)\\.[0-9]{2})(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "account_id",
+              "line_id",
+              "currency",
+              "opening_total",
+              "period_orders",
+              "closing_total"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "activity_gaps": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "account_id": {
+                    "type": "string",
+                    "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]{0,39})(?![\\s\\S])"
+                  },
+                  "line_id": {
+                    "type": "string",
+                    "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]{0,39})(?![\\s\\S])"
+                  },
+                  "reason": {
+                    "const": "no_recorded_activity"
+                  },
+                  "last_activity": {
+                    "const": null
+                  },
+                  "age_days": {
+                    "const": null
+                  }
+                },
+                "required": [
+                  "account_id",
+                  "line_id",
+                  "reason",
+                  "last_activity",
+                  "age_days"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "account_id": {
+                    "type": "string",
+                    "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]{0,39})(?![\\s\\S])"
+                  },
+                  "line_id": {
+                    "type": "string",
+                    "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]{0,39})(?![\\s\\S])"
+                  },
+                  "reason": {
+                    "const": "no_activity_within_window"
+                  },
+                  "last_activity": {
+                    "type": "string",
+                    "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2})(?![\\s\\S])",
+                    "format": "date"
+                  },
+                  "age_days": {
+                    "type": "integer",
+                    "minimum": 2
+                  }
+                },
+                "required": [
+                  "account_id",
+                  "line_id",
+                  "reason",
+                  "last_activity",
+                  "age_days"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "accounts_updated": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lines_updated": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "note_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "quote_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "order_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gaps_found": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "accounts_updated",
+            "lines_updated",
+            "note_count",
+            "quote_count",
+            "order_count",
+            "gaps_found"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "run_date",
+        "period",
+        "period_start",
+        "period_end",
+        "account_updates",
+        "sales_totals",
+        "activity_gaps",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "INVALID_REQUEST",
+                "INVALID_DATE",
+                "INVALID_AMOUNT",
+                "DUPLICATE_IDENTIFIER",
+                "UNKNOWN_ACCOUNT",
+                "UNKNOWN_SUPPLIER_LINE",
+                "CURRENCY_MISMATCH",
+                "ACTIVITY_DATE_OUT_OF_RANGE"
+              ]
+            },
+            "detail": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "pattern": "^(?:[a-z]+(_[a-z]+)*)(?![\\s\\S])"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "code",
+            "detail"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "INTERNAL_ERROR"
+            },
+            "detail": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "const": "internal_error"
+                },
+                "exception": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "reason",
+                "exception"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "code",
+            "detail"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+    "status": "completed",
+    "routing_action": "answer",
+    "within_response_window": true,
+    "issue_tracking": {
+        "issue_ref": "ISS-2041",
+        "topic_id": "data_export",
+        "current_state": "acknowledged",
+        "state_on_release": "resolved",
+        "closure_on_release": true,
+        "related_prior_resolutions": [
+            "RES-301"
+        ]
+    },
+    "escalation": {
+        "required": false,
+        "vendor_ref": null,
+        "summary": null
+    },
+    "expansion_lead": {
+        "flagged": false,
+        "signal": "none",
+        "summary": null
+    },
+    "reply_scaffold": {
+        "statement_count": {
+            "min": 1,
+            "max": 12
+        },
+        "opening_max_code_points": 300,
+        "statement_max_code_points": 600,
+        "closing_max_code_points": 600,
+        "citable_sections": [
+            "DOC-3.1",
+            "DOC-3.4"
+        ],
+        "bracketable_references": [
+            "ISS-2041",
+            "ACC-7710"
+        ],
+        "required_caveats": [
+            {
+                "caveat_id": "documentation_scope",
+                "text": "This reply is limited to the documentation sections cited above."
+            }
+        ]
+    }
+}

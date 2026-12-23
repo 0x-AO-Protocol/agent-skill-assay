@@ -1,0 +1,37 @@
+{
+    "action": "stage_ticket",
+    "client_reference": "CL-2041",
+    "account_reference": "ACCT-7782",
+    "advisor_reference": "ADV-115",
+    "conduct_standard": "suitability",
+    "request": {
+        "request_ref": "RQ-90311",
+        "instrument": "SYN-GROWTH-A",
+        "asset_class": "fund",
+        "side": "buy",
+        "quantity": "250",
+        "order_type": "limit",
+        "limit_price": "41.20",
+        "time_in_force": "day",
+        "currency": "USD",
+        "received_at": "2026-11-24T14:05:00Z",
+        "solicitation": "unsolicited"
+    },
+    "client_profile": {
+        "investment_objective": "growth",
+        "risk_tolerance": "moderate",
+        "time_horizon": "long",
+        "liquidity_need": "low",
+        "investment_experience": "limited"
+    },
+    "advisor_notes": "Client called to add to an existing fund position.",
+    "staged_on": "2026-11-23",
+    "retention_years": 7,
+    "storage_location": "order-tickets/review",
+    "justification": {
+        "paragraphs": [
+            "Under [conduct_standard=suitability], the purchase of 250 units of [SYN-GROWTH-A] fits a client whose objective is [investment_objective=growth] with a [time_horizon=long] horizon.",
+            "The client reports [risk_tolerance=moderate] risk tolerance, [liquidity_need=low] liquidity need and [investment_experience=limited] experience, and the limit of 41.20 caps the price paid."
+        ]
+    }
+}

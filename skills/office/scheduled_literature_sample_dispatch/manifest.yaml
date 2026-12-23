@@ -1,0 +1,143 @@
+name: office/scheduled_literature_sample_dispatch
+version: 0.1.0
+description: >-
+  Prepare a batch of planned literature and sample dispatches under an exclusion rule and a sample budget, and release its dispatch instructions and log entries on a recorded approval of that exact batch. The skill takes a dispatch date, a sample budget, an exclusion rule, the recipients with their attributes, an item catalogue and the planned recipient-item lines. It drops the planned lines whose recipient the exclusion rule disqualifies, prices the remaining lines, checks the sample spend against the budget cap and binds the batch to a reference computed from its content. With `prepare` it returns the batch awaiting the operator's decision; with `release` it checks the operator's recorded decision against that reference and, on an approval, returns one dispatch instruction and one log entry per batch line. The skill is deterministic and makes no model call. It sends nothing, ships nothing and writes no record: the caller carries out each send and shipment and writes each log entry from the returned data.
+short_description: >-
+  Prepare a batch of planned literature and sample dispatches under an exclusion rule and a sample budget, and release its dispatch instructions and log entries on a recorded approval of that exact batch.
+trust_tier: L0
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+provenance:
+  anchor: repository
+  content_sha256: 859b7219edb934e8a991a452dfb927682e6baa77e787eadfbc59d7ee7c0ddb9d
+  authored_on: "2026-12-18"
+economic_effect:
+  claim: >-
+    Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption.
+  baseline_task: >-
+    The same task performed by an LLM agent without this skill (prompt-only).
+  metric: >-
+    LLM tokens (input + output) per task run.
+  method: >-
+    Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction.
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids: ["4.A.4.a.6.c.9"]
+category: office
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: ["prepare","release"]
+      description: >-
+        Required; `prepare` or `release`.
+    dispatch_date:
+      type: string
+      description: >-
+        Required; the scheduled date of the batch, a calendar date.
+    budget:
+      type: object
+      description: >-
+        Required; an object with exactly the keys `income_base` (a money amount above zero), `planned_share_percent` (a percentage), `spend_to_date` (a money amount: the sample spend already booked against this budget) and `currency` (three uppercase ASCII letters; every money amount of the request is in this currency).
+    exclusion_rule:
+      type: object
+      description: >-
+        Required; an object with exactly the keys `attribute` (an attribute name) and `disqualifying_values` (a list of 1 to 20 one-line texts).
+    recipients:
+      type: array
+      description: >-
+        Required; a list of 1 to 500 objects, each with exactly the keys `recipient_id` (an identifier, unique among the recipients) and `attributes` (an object of 0 to 20 entries, each key an attribute name and each value a one-line text).
+    items:
+      type: array
+      description: >-
+        Required; a list of 1 to 200 objects, each with exactly the keys `item_id` (an identifier, unique among the items), `kind` (`printed_literature`, `digital_literature` or `sample`) and `unit_cost` (a money amount).
+    planned_dispatches:
+      type: array
+      description: >-
+        Required; a list of 1 to 1000 objects, each with exactly the keys `line_id` (an identifier, unique among the planned lines), `recipient_id` and `item_id` (identifiers of a listed recipient and a listed item) and `quantity` (a JSON integer from 1 to 10000, written without a fraction or an exponent); the batch keeps this order.
+    approval:
+      type: object
+      description: >-
+        Required with `release` and refused with `prepare`; an object with exactly the keys `batch_reference` (a batch reference), `decision` (`approved` or `rejected`) and `approver_ref` (an identifier of the operator who decided).
+    release_timestamp:
+      type: string
+      description: >-
+        Required with `release` and refused with `prepare`; a UTC time stamp, copied to every log entry as supplied.
+  required: [action]
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: >-
+      `completed`; an error envelope has `error` instead. An error envelope with a code from the error registry means the request did not meet the contract: correct the input rather than retry it unchanged. The fault code `INTERNAL_ERROR` is not a contract violation; its `detail` holds only `reason` and `exception`.
+  batch_status:
+    type: string
+    description: >-
+      `awaiting_approval`, `released` or `rejected`, as stated under The decision.
+  awaiting_approval:
+    type: boolean
+    description: >-
+      true exactly when `batch_status` is `awaiting_approval`.
+  batch_reference:
+    type: string
+    description: >-
+      the batch reference, as computed under The batch reference.
+  dispatch_date:
+    type: string
+    description: >-
+      the dispatch date, written as a calendar date.
+  currency:
+    type: string
+    description: >-
+      the currency of every money figure, `budget.currency`.
+  dispatch_list:
+    type: array
+    description: >-
+      one object per batch line, in batch order, with `line_id`, `recipient_id`, `item_id`, `kind`, `quantity`, `unit_cost` (the supplied string, unchanged) and `line_cost`.
+  excluded_count:
+    type: integer
+    description: >-
+      the number of distinct recipients, named by planned lines, that the exclusion rule disqualifies.
+  excluded_recipient_ids:
+    type: array
+    description: >-
+      those recipients, in the order of their first planned line; an empty list when there is none.
+  sample_cost_total:
+    type: string
+    description: >-
+      the sample cost of the batch, as computed under Figures.
+  literature_cost_total:
+    type: string
+    description: >-
+      the literature cost of the batch, as computed under Figures.
+  budget_cap:
+    type: string
+    description: >-
+      the budget cap, as computed under Figures.
+  budget_remaining_after:
+    type: string
+    description: >-
+      the budget cap minus the cumulative sample spend; `0.00` when the two are equal.
+  dispatch_instructions:
+    type: array
+    description: >-
+      for a released batch, one object per batch line, in batch order, with `line_id`, `channel` (`send` for an item of kind `digital_literature`, `shipment` for `printed_literature` and `sample`), `recipient_id`, `item_id` and `quantity`; otherwise an empty list.
+  dispatch_log:
+    type: array
+    description: >-
+      for a released batch, one object per batch line, in batch order, with `record_key` (the batch reference, `/` and the `line_id`), `line_id`, `recipient_id`, `item_id`, `quantity`, `logged_at` (`release_timestamp` as supplied) and `approver_ref` (from `approval`); otherwise an empty list.
+  record_count:
+    type: integer
+    description: >-
+      the number of entries of `dispatch_log`, which the caller writes.
+constitution: |
+  1. Dispatch instructions and log entries are returned only for a `release` request whose approval names the batch's own reference and approves it.
+  2. The batch reference changes when the date, the currency, a batch line, an item's kind, a quantity or a line cost changes, so the approval of one batch does not match a changed batch.
+  3. A planned line whose recipient the exclusion rule disqualifies is left out of the batch.
+  4. A request whose cumulative sample spend would be greater than the budget cap fails, and no batch is returned.

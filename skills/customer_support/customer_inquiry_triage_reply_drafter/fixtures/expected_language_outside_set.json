@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "UNSUPPORTED_LANGUAGE",
+        "detail": {
+            "reason": "unsupported_language",
+            "path": "language"
+        }
+    }
+}

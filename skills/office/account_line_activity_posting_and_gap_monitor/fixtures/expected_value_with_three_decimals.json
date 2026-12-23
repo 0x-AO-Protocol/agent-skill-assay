@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "INVALID_AMOUNT",
+    "detail": {
+      "reason": "invalid_amount",
+      "path": "quotes[0].value"
+    }
+  }
+}

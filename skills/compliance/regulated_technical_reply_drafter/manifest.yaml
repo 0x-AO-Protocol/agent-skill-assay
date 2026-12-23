@@ -1,0 +1,155 @@
+name: compliance/regulated_technical_reply_drafter
+version: 0.1.0
+description: >-
+  Build the scaffold of a technical reply to a customer question from declared supplier notes, regulatory references and authorized commercial wording, check the statements that the caller's agent writes into it, and assemble the reply for the operator's approval. The skill takes a request type, a customer question with its declared depth, declared use case, vertical or product identifiers, an operator profile, supplier notes, regulatory references and authorized commercial wording. With `scaffold` it selects the applicable references and, with `product_recommendation`, the recommended and excluded products, then the sources each section may cite and the admitted wording, flags escalation when the question is deeper than the operator's level, and returns the scaffold that the caller's agent fills. With `check_draft` it checks the caller's draft against that scaffold, assembles the reply text by a fixed template, computes the reply's reference and reports whether the operator approved that exact text. The skill is deterministic and makes no model call. It writes no statement of the reply and sends nothing: the caller's agent writes every statement, and the caller sends the reply once the operator has approved it.
+short_description: >-
+  Build the scaffold of a technical reply to a customer question from declared supplier notes, regulatory references and authorized commercial wording, check the statements that the caller's agent writes into it, and assemble the reply for the operator's approval.
+trust_tier: L0
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+provenance:
+  anchor: repository
+  content_sha256: ed7febd7d4005174870189f64fe2334b6ed3ff7c1f59dc8f12543cb56a1a8e4a
+  authored_on: "2026-12-18"
+economic_effect:
+  claim: >-
+    Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption.
+  baseline_task: >-
+    The same task performed by an LLM agent without this skill (prompt-only).
+  metric: >-
+    LLM tokens (input + output) per task run.
+  method: >-
+    Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction.
+norm_version: norms-1.0.0
+origin: ao_standard
+serves_dwa:
+  onet_release: "31.0"
+  ids: ["4.A.4.a.1.a.5","4.A.4.b.6.b.4"]
+category: compliance
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: ["scaffold","check_draft"]
+      description: >-
+        Required; `scaffold` or `check_draft`.
+    request_type:
+      type: string
+      description: >-
+        Required; `product_recommendation` or `efficiency_explanation`.
+    customer_question:
+      type: object
+      description: >-
+        Required; an object with exactly the keys `question_id` (an identifier), `text` (a question text: checked, not read for meaning and not returned) and `depth` (a depth: the technical depth the question asks for).
+    use_case:
+      type: string
+      description: >-
+        Required with `product_recommendation` and optional with `efficiency_explanation`; an identifier of the declared use case.
+    vertical:
+      type: string
+      description: >-
+        Optional; an identifier of the declared vertical.
+    product_id:
+      type: string
+      description: >-
+        Required with `efficiency_explanation` and refused with `product_recommendation`; an identifier of the product to explain.
+    operator_profile:
+      type: object
+      description: >-
+        Required; an object with the keys `operator_id` (an identifier), `max_depth` (a depth: the operator's configured level) and, optionally, `specialist_ref` (an identifier of the specialist to involve on escalation), and no other key.
+    product_notes:
+      type: array
+      description: >-
+        Required; a list of 1 to 50 supplier notes, each with exactly the keys `note_id` (an identifier, unique among the notes and the references together), `product_id` (an identifier; several notes may describe one product), `title` (a title), `use_cases` (a list of 1 to 20 identifiers, unique within the list), `complies_with` (a list of 0 to 20 identifiers, unique within the list: the references with which the note declares compliance) and `figures` (a list of 0 to 20 figures).
+    compliance_references:
+      type: array
+      description: >-
+        Required; a list of 0 to 50 regulatory references, each with exactly the keys `reference_id` (an identifier, unique among the notes and the references together), `title` (a title), `use_cases` (a list of 1 to 20 identifiers, unique within the list), `verticals` (a list of 0 to 20 identifiers, unique within the list; an empty list means the reference applies in every vertical) and `figures` (a list of 0 to 20 figures).
+    authorized_terms:
+      type: array
+      description: >-
+        Required; a list of 0 to 50 items of authorized commercial wording, each with exactly the keys `term_id` (an identifier, unique among the terms), `product_id` (an identifier of the product of at least one note) and `wording` (a wording).
+    draft:
+      type: object
+      description: >-
+        Required with `check_draft` and refused with `scaffold`; the caller's draft, an object as stated under The draft.
+    approval:
+      type: object
+      description: >-
+        Optional with `check_draft` and refused with `scaffold`; an object with exactly the keys `draft_reference` (a draft reference), `decision` (`approve` or `reject`) and `approver_ref` (an identifier).
+  required: [action]
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: >-
+      `completed`; an error envelope has `error` instead. An error envelope with a code from the error registry means the request did not meet the contract: correct the input rather than retry it unchanged. The fault code `INTERNAL_ERROR` is not a contract violation; its `detail` holds only `reason` and `exception`.
+  action:
+    type: string
+    description: >-
+      the request's `action`.
+  request_type:
+    type: string
+    description: >-
+      the request's `request_type`.
+  question_id:
+    type: string
+    description: >-
+      `customer_question.question_id`.
+  applicable_references:
+    type: array
+    description: >-
+      the applicable references, in identifier order.
+  recommended_products:
+    type: array
+    description: >-
+      with `product_recommendation`, one object per recommended product, in product order, with `product_id`, `note_ids` (its fitting notes, in identifier order), `regulatory_basis` (the applicable references) and `fit_summary` (as under Templates); with `efficiency_explanation`, an empty list.
+  excluded_products:
+    type: array
+    description: >-
+      with `product_recommendation`, one object per excluded candidate, in product order, with `product_id` and `missing_references` (the applicable references it lacks, in identifier order); with `efficiency_explanation`, an empty list.
+  escalation:
+    type: object
+    description: >-
+      an object with `required` (true when the question is escalated, otherwise false), `reason` (`question_depth_above_operator_level` when required, otherwise null), `question_depth` (`customer_question.depth`), `operator_max_depth` (`operator_profile.max_depth`) and `specialist_ref` (the profile's value, or null when it is absent).
+  scaffold:
+    type: object
+    description: >-
+      with `scaffold` only; an object with `sections` (one object per section of the request type, in order, with `section_id`, `heading`, `min_statements`, `max_statements` and `allowed_sources`), `caps` (`statement_text` 300, `cites_per_statement` 6, `term_ids` 6 and `identifier_length` 64), `sources` (the allowed sources of the `answer` section, in its order, each with `source_id`, `source_type` (`supplier_note` or `regulatory_reference`), `product_id` (null for a reference), `title` and `figures` as supplied), `term_options` (the admitted terms, with `term_id`, `product_id` and `wording`) and `required_caveats` (the caveat texts that apply, in order).
+  cited_sources:
+    type: array
+    description: >-
+      with `check_draft` only; one object per source the draft cites, in order of first citation (sections, statements and cites in order), with `source_id`, `source_type`, `title` and `supports` (the locators of the statements that cite it, in reading order; a locator is the section identifier, `/` and the statement's position in its section, from 1).
+  selected_terms:
+    type: array
+    description: >-
+      with `check_draft` only; one object per `draft.term_ids` entry, in draft order, with `term_id` and `product_id`.
+  draft_text:
+    type: string
+    description: >-
+      with `check_draft` only; the reply text, as under Templates.
+  draft_reference:
+    type: string
+    description: >-
+      with `check_draft` only; `RD-` followed by the first 16 characters of the lowercase hexadecimal SHA-256 digest of `draft_text`, encoded as UTF-8.
+  approval_state:
+    type: string
+    description: >-
+      with `check_draft` only; `pending_operator_approval` without `approval`, otherwise `approved` or `rejected` by the approval's `decision`, as under The approval.
+  approver_ref:
+    type: string
+    description: >-
+      with `check_draft` only; the approval's `approver_ref`, or null without `approval`.
+  send_ready:
+    type: boolean
+    description: >-
+      with `check_draft` only; true when the approval's `decision` is `approve`, otherwise false.
+constitution: |
+  1. The caller's agent writes every factual statement of the reply; the skill checks each statement before it assembles the reply from the checked statements, the selected authorized wording and the required caveats by a fixed template.
+  2. A recognized number in a statement passes only when its value equals a figure value or a number in a title of a source cited for that statement.
+  3. Authorized commercial wording reaches the reply word for word and only for an admitted product, and a statement that holds one of the nine listed currency signs fails.
+  4. The reply is marked ready to send only when the operator's recorded approval names the reference of this exact reply text and approves it; the skill sends nothing.

@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_support/after_sales_resolution_drafter request",
+  "description": "the request and result shapes, for documentation; the checks, their order and their errors are those stated in `instructions.md`, and a request that the request schema accepts can still be refused.",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "scaffold",
+        "check_draft"
+      ]
+    },
+    "as_of_date": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 10,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"
+    },
+    "account": {
+      "type": "object",
+      "properties": {
+        "account_ref": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+        },
+        "prior_resolutions": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "properties": {
+              "resolution_ref": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 32,
+                "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+              },
+              "issue_ref": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 32,
+                "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+              },
+              "topic_id": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 40,
+                "pattern": "^[a-z][a-z0-9_]{1,39}(?![\\s\\S])"
+              },
+              "resolved_on": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 10,
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "resolution_ref",
+              "issue_ref",
+              "topic_id",
+              "resolved_on"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "account_ref",
+        "prior_resolutions"
+      ],
+      "additionalProperties": false
+    },
+    "authority_scope": {
+      "type": "object",
+      "properties": {
+        "operator_topics": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40,
+            "pattern": "^[a-z][a-z0-9_]{1,39}(?![\\s\\S])"
+          }
+        },
+        "vendor_topics": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40,
+            "pattern": "^[a-z][a-z0-9_]{1,39}(?![\\s\\S])"
+          }
+        },
+        "vendor_ref": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "operator_topics",
+        "vendor_topics",
+        "vendor_ref"
+      ],
+      "additionalProperties": false
+    },
+    "issue": {
+      "type": "object",
+      "properties": {
+        "issue_ref": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+        },
+        "topic_id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-z][a-z0-9_]{1,39}(?![\\s\\S])"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "new",
+            "acknowledged",
+            "in_progress",
+            "escalated",
+            "resolved",
+            "closed"
+          ]
+        },
+        "elapsed_hours": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8,
+          "pattern": "^(0|[1-9][0-9]{0,4})(\\.[0-9]{1,2})?(?![\\s\\S])"
+        },
+        "expansion_signal": {
+          "type": "string",
+          "enum": [
+            "none",
+            "upgrade_inquiry",
+            "additional_service_inquiry"
+          ]
+        }
+      },
+      "required": [
+        "issue_ref",
+        "topic_id",
+        "status",
+        "elapsed_hours",
+        "expansion_signal"
+      ],
+      "additionalProperties": false
+    },
+    "response_window_hours": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 720
+    },
+    "vendor_documentation": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "properties": {
+          "section_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}(?![\\s\\S])"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\ud800-\\udfff]*(?![\\s\\S])"
+          }
+        },
+        "required": [
+          "section_ref",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "draft": {
+      "type": "object",
+      "properties": {
+        "opening": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\ud800-\\udfff]*(?![\\s\\S])"
+        },
+        "statements": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600,
+            "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\ud800-\\udfff]*(?![\\s\\S])"
+          }
+        },
+        "closing": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\ud800-\\udfff]*(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "opening",
+        "statements",
+        "closing"
+      ],
+      "additionalProperties": false
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "approver_ref": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9][A-Z0-9-]{2,31}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "decision"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "action",
+    "as_of_date",
+    "account",
+    "authority_scope",
+    "issue",
+    "response_window_hours",
+    "vendor_documentation"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "action": {
+        "const": "check_draft"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "draft",
+      "approval"
+    ]
+  },
+  "else": {
+    "properties": {
+      "draft": false,
+      "approval": false
+    }
+  }
+}

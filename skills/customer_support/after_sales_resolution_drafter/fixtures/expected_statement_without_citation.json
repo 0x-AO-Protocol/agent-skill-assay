@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "DRAFT_CITATION_MISSING",
+        "detail": {
+            "reason": "citation_missing",
+            "path": "draft.statements[0]"
+        }
+    }
+}

@@ -1,0 +1,820 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Regulated technical reply drafter result",
+  "description": "JSON Schemas of the request and the result, for reference; the skill applies the rules of `instructions.md` in its own code.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "completed"
+        },
+        "action": {
+          "const": "scaffold"
+        },
+        "request_type": {
+          "type": "string",
+          "enum": [
+            "product_recommendation",
+            "efficiency_explanation"
+          ]
+        },
+        "question_id": {
+          "type": "string",
+          "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "applicable_references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 0,
+          "maxItems": 50,
+          "uniqueItems": true
+        },
+        "recommended_products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "note_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true
+              },
+              "regulatory_basis": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true
+              },
+              "fit_summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "product_id",
+              "note_ids",
+              "regulatory_basis",
+              "fit_summary"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "excluded_products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "missing_references": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "product_id",
+              "missing_references"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "escalation": {
+          "type": "object",
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "const": "question_depth_above_operator_level"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "question_depth": {
+              "type": "string",
+              "enum": [
+                "basic",
+                "intermediate",
+                "advanced",
+                "expert"
+              ]
+            },
+            "operator_max_depth": {
+              "type": "string",
+              "enum": [
+                "basic",
+                "intermediate",
+                "advanced",
+                "expert"
+              ]
+            },
+            "specialist_ref": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "required",
+            "reason",
+            "question_depth",
+            "operator_max_depth",
+            "specialist_ref"
+          ],
+          "additionalProperties": false
+        },
+        "scaffold": {
+          "type": "object",
+          "properties": {
+            "sections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "section_id": {
+                    "type": "string",
+                    "enum": [
+                      "answer",
+                      "product_facts",
+                      "regulatory_basis",
+                      "energy_performance",
+                      "environmental_footprint"
+                    ]
+                  },
+                  "heading": {
+                    "type": "string"
+                  },
+                  "min_statements": {
+                    "const": 1
+                  },
+                  "max_statements": {
+                    "enum": [
+                      3,
+                      6
+                    ]
+                  },
+                  "allowed_sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "section_id",
+                  "heading",
+                  "min_statements",
+                  "max_statements",
+                  "allowed_sources"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "caps": {
+              "type": "object",
+              "properties": {
+                "statement_text": {
+                  "const": 300
+                },
+                "cites_per_statement": {
+                  "const": 6
+                },
+                "term_ids": {
+                  "const": 6
+                },
+                "identifier_length": {
+                  "const": 64
+                }
+              },
+              "required": [
+                "statement_text",
+                "cites_per_statement",
+                "term_ids",
+                "identifier_length"
+              ],
+              "additionalProperties": false
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source_id": {
+                    "type": "string",
+                    "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "source_type": {
+                    "type": "string",
+                    "enum": [
+                      "supplier_note",
+                      "regulatory_reference"
+                    ]
+                  },
+                  "product_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "pattern": "^(?:(?=[\\s\\S]*[^ ])[^\\x00-\\x1f\\x7f-\\x9f\\ud800-\\udfff\\[\\]]+)(?![\\s\\S])",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "figures": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "figure_id": {
+                          "type": "string",
+                          "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "value": {
+                          "type": "string",
+                          "pattern": "^(?:(0|[1-9][0-9]{0,11})(\\.[0-9]{1,6})?)(?![\\s\\S])"
+                        },
+                        "unit": {
+                          "type": "string",
+                          "enum": [
+                            "W",
+                            "kW",
+                            "kWh",
+                            "kWh_per_year",
+                            "dB",
+                            "index",
+                            "percent",
+                            "kg",
+                            "kg_co2e",
+                            "kg_co2e_per_year",
+                            "m3_per_h",
+                            "bar",
+                            "degC",
+                            "years",
+                            "count"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "figure_id",
+                        "value",
+                        "unit"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 0,
+                    "maxItems": 20
+                  }
+                },
+                "required": [
+                  "source_id",
+                  "source_type",
+                  "product_id",
+                  "title",
+                  "figures"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "term_options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "term_id": {
+                    "type": "string",
+                    "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "product_id": {
+                    "type": "string",
+                    "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "wording": {
+                    "type": "string",
+                    "pattern": "^(?:(?=[\\s\\S]*[^ ])[^\\x00-\\x1f\\x7f-\\x9f\\ud800-\\udfff\\[\\]]+)(?![\\s\\S])",
+                    "minLength": 1,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "term_id",
+                  "product_id",
+                  "wording"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 50
+            },
+            "required_caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "sections",
+            "caps",
+            "sources",
+            "term_options",
+            "required_caveats"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "action",
+        "request_type",
+        "question_id",
+        "applicable_references",
+        "recommended_products",
+        "excluded_products",
+        "escalation",
+        "scaffold"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "completed"
+        },
+        "action": {
+          "const": "check_draft"
+        },
+        "request_type": {
+          "type": "string",
+          "enum": [
+            "product_recommendation",
+            "efficiency_explanation"
+          ]
+        },
+        "question_id": {
+          "type": "string",
+          "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "applicable_references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 0,
+          "maxItems": 50,
+          "uniqueItems": true
+        },
+        "recommended_products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "note_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true
+              },
+              "regulatory_basis": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true
+              },
+              "fit_summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "product_id",
+              "note_ids",
+              "regulatory_basis",
+              "fit_summary"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "excluded_products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "missing_references": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "product_id",
+              "missing_references"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "escalation": {
+          "type": "object",
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "const": "question_depth_above_operator_level"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "question_depth": {
+              "type": "string",
+              "enum": [
+                "basic",
+                "intermediate",
+                "advanced",
+                "expert"
+              ]
+            },
+            "operator_max_depth": {
+              "type": "string",
+              "enum": [
+                "basic",
+                "intermediate",
+                "advanced",
+                "expert"
+              ]
+            },
+            "specialist_ref": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "required",
+            "reason",
+            "question_depth",
+            "operator_max_depth",
+            "specialist_ref"
+          ],
+          "additionalProperties": false
+        },
+        "cited_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "source_type": {
+                "type": "string",
+                "enum": [
+                  "supplier_note",
+                  "regulatory_reference"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "pattern": "^(?:(?=[\\s\\S]*[^ ])[^\\x00-\\x1f\\x7f-\\x9f\\ud800-\\udfff\\[\\]]+)(?![\\s\\S])",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "supports": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[a-z_]+/[1-6])(?![\\s\\S])"
+                },
+                "minItems": 1,
+                "maxItems": 18,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "source_id",
+              "source_type",
+              "title",
+              "supports"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "selected_terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "term_id": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "product_id": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "term_id",
+              "product_id"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 6
+        },
+        "draft_text": {
+          "type": "string"
+        },
+        "draft_reference": {
+          "type": "string",
+          "pattern": "^(?:RD-[0-9a-f]{16})(?![\\s\\S])"
+        },
+        "approval_state": {
+          "type": "string",
+          "enum": [
+            "pending_operator_approval",
+            "approved",
+            "rejected"
+          ]
+        },
+        "approver_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)(?![\\s\\S])",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "send_ready": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "action",
+        "request_type",
+        "question_id",
+        "applicable_references",
+        "recommended_products",
+        "excluded_products",
+        "escalation",
+        "cited_sources",
+        "selected_terms",
+        "draft_text",
+        "draft_reference",
+        "approval_state",
+        "approver_ref",
+        "send_ready"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "INVALID_REQUEST",
+                "DUPLICATE_IDENTIFIER",
+                "UNKNOWN_IDENTIFIER",
+                "NOTE_MISSING",
+                "REFERENCE_MISSING",
+                "NO_COMPLIANT_PRODUCT",
+                "DRAFT_TOO_LARGE",
+                "DRAFT_STRUCTURE_MISMATCH",
+                "CITATION_NOT_ALLOWED",
+                "UNAUTHORIZED_TERM",
+                "UNSUPPORTED_FIGURE",
+                "APPROVAL_MISMATCH"
+              ]
+            },
+            "detail": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "pattern": "^(?:[a-z]+(_[a-z]+)*)(?![\\s\\S])"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "code",
+            "detail"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "INTERNAL_ERROR"
+            },
+            "detail": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "const": "internal_error"
+                },
+                "exception": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "reason",
+                "exception"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "code",
+            "detail"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "CURRENCY_MISMATCH",
+    "detail": {
+      "reason": "currency_mismatch",
+      "path": "quotes[0].currency"
+    }
+  }
+}

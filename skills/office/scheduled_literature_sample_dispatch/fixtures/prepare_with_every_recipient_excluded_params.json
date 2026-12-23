@@ -1,0 +1,48 @@
+{
+  "action": "prepare",
+  "dispatch_date": "2027-03-08",
+  "budget": {
+    "income_base": "250000.00",
+    "planned_share_percent": "1.5",
+    "spend_to_date": "3420.00",
+    "currency": "USD"
+  },
+  "exclusion_rule": {
+    "attribute": "contact_preference",
+    "disqualifying_values": [
+      "do not contact",
+      "opted out"
+    ]
+  },
+  "recipients": [
+    {
+      "recipient_id": "R-101",
+      "attributes": {
+        "contact_preference": "post",
+        "region": "north"
+      }
+    },
+    {
+      "recipient_id": "R-102",
+      "attributes": {
+        "contact_preference": " Do Not Contact",
+        "region": "south"
+      }
+    }
+  ],
+  "items": [
+    {
+      "item_id": "SMP-KIT-1",
+      "kind": "sample",
+      "unit_cost": "62.00"
+    }
+  ],
+  "planned_dispatches": [
+    {
+      "line_id": "PL-3",
+      "recipient_id": "R-102",
+      "item_id": "SMP-KIT-1",
+      "quantity": 2
+    }
+  ]
+}

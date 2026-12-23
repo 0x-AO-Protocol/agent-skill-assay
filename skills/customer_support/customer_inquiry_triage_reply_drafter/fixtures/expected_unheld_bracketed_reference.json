@@ -1,0 +1,10 @@
+{
+    "status": "error",
+    "error": {
+        "code": "DRAFT_UNKNOWN_REFERENCE",
+        "detail": {
+            "reason": "unknown_reference",
+            "path": "draft.paragraphs[1]"
+        }
+    }
+}

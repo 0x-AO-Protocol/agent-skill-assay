@@ -1,0 +1,108 @@
+{
+  "action": "post_activity",
+  "run_date": "2027-04-30",
+  "period": "2027-04",
+  "gap_window_days": 14,
+  "accounts": [
+    {
+      "account_id": "ACC-1",
+      "lines": [
+        {
+          "line_id": "SUP-NORTH",
+          "currency": "EUR",
+          "last_known_activity": "2027-04-02"
+        },
+        {
+          "line_id": "SUP-WEST",
+          "currency": "EUR",
+          "last_known_activity": "2027-04-20"
+        }
+      ]
+    },
+    {
+      "account_id": "ACC-2",
+      "lines": [
+        {
+          "line_id": "SUP-NORTH",
+          "currency": "USD"
+        },
+        {
+          "line_id": "SUP-EAST",
+          "currency": "USD",
+          "last_known_activity": "2027-03-10"
+        }
+      ]
+    }
+  ],
+  "visit_notes": [
+    {
+      "note_id": "N-1",
+      "account_id": "ACC-1",
+      "line_ids": [
+        "SUP-NORTH",
+        "SUP-WEST"
+      ],
+      "activity_date": "2027-04-29",
+      "outcome": "interest_shown",
+      "text": "Discussed reorder volumes for both lines and a site visit by the application engineer."
+    },
+    {
+      "note_id": "N-2",
+      "account_id": "ACC-2",
+      "line_ids": [
+        "SUP-NORTH"
+      ],
+      "activity_date": "2027-04-28",
+      "outcome": "information_only",
+      "text": "Left the updated product sheet with the buyer."
+    }
+  ],
+  "quotes": [
+    {
+      "quote_id": "QT-1",
+      "account_id": "ACC-1",
+      "line_id": "SUP-NORTH",
+      "activity_date": "2027-04-29",
+      "value": "1200.00",
+      "currency": "EUR"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "OR-1",
+      "account_id": "ACC-1",
+      "line_id": "SUP-WEST",
+      "activity_date": "2027-04-29",
+      "value": "860.50",
+      "currency": "EUR"
+    },
+    {
+      "order_id": "OR-2",
+      "account_id": "ACC-2",
+      "line_id": "SUP-NORTH",
+      "activity_date": "2027-04-28",
+      "value": "430.00",
+      "currency": "USD"
+    }
+  ],
+  "opening_totals": [
+    {
+      "account_id": "ACC-1",
+      "line_id": "SUP-NORTH",
+      "value": "5000.00",
+      "currency": "EUR"
+    },
+    {
+      "account_id": "ACC-1",
+      "line_id": "SUP-WEST",
+      "value": "2140.00",
+      "currency": "EUR"
+    },
+    {
+      "account_id": "ACC-2",
+      "line_id": "SUP-NORTH",
+      "value": "980.00",
+      "currency": "USD"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "ACTIVITY_DATE_OUT_OF_RANGE",
+    "detail": {
+      "reason": "before_period",
+      "path": "quotes[0].activity_date"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "action": "scaffold",
+  "request_type": "product_recommendation",
+  "customer_question": {
+    "question_id": "Q-7801",
+    "text": "Which pump suits a chilled water loop?",
+    "depth": "basic"
+  },
+  "use_case": "UC-COOLING",
+  "operator_profile": {
+    "operator_id": "OP-12",
+    "max_depth": "advanced"
+  },
+  "product_notes": [
+    {
+      "note_id": "SN-5",
+      "product_id": "PMP-C10",
+      "title": "Chiller pump C10 data sheet",
+      "use_cases": [
+        "UC-COOLING"
+      ],
+      "complies_with": [
+        "RG-ECO-1"
+      ],
+      "figures": [
+        {
+          "figure_id": "F-1",
+          "value": "0.21",
+          "unit": "index"
+        }
+      ]
+    }
+  ],
+  "compliance_references": [
+    {
+      "reference_id": "RG-ECO-1",
+      "title": "Circulator efficiency rule, synthetic edition",
+      "use_cases": [
+        "UC-HEAT-LOOP"
+      ],
+      "verticals": [],
+      "figures": [
+        {
+          "figure_id": "F-1",
+          "value": "0.23",
+          "unit": "index"
+        }
+      ]
+    }
+  ],
+  "authorized_terms": []
+}

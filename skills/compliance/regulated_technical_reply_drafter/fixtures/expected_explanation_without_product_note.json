@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "error": {
+    "code": "NOTE_MISSING",
+    "detail": {
+      "reason": "no_note_for_product",
+      "path": "product_id"
+    }
+  }
+}

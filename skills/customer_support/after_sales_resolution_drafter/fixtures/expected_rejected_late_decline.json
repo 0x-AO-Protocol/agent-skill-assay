@@ -1,0 +1,37 @@
+{
+    "status": "completed",
+    "routing_action": "decline_out_of_scope",
+    "approval_status": "rejected",
+    "within_response_window": false,
+    "issue_tracking": {
+        "issue_ref": "ISS-2041",
+        "topic_id": "api_limits",
+        "current_state": "new",
+        "state_on_release": "closed",
+        "closure_on_release": true,
+        "related_prior_resolutions": []
+    },
+    "escalation": {
+        "required": false,
+        "vendor_ref": null,
+        "summary": null
+    },
+    "expansion_lead": {
+        "flagged": false,
+        "signal": "none",
+        "summary": null
+    },
+    "documentation_citations": [],
+    "draft_response": "Your question is outside the support we provide, so we cannot answer it here. We are sorry that this acknowledgement reaches you after our response window.",
+    "account_log_entries": [
+        {
+            "entry_ref": "ISS-2041-L3",
+            "entry_date": "2026-11-20",
+            "account_ref": "ACC-7710",
+            "issue_ref": "ISS-2041",
+            "entry_type": "reply_rejected",
+            "routing_action": "decline_out_of_scope",
+            "approver_ref": "OPR-17"
+        }
+    ]
+}

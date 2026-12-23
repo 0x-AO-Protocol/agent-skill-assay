@@ -1,0 +1,30 @@
+{
+    "action": "check_draft",
+    "contact_ref": "CT-5521",
+    "account_reference": "ACC-3390",
+    "channel": "secure_message",
+    "content": "El cargo de mi compra fue mayor de lo que esperaba.",
+    "language": "und",
+    "default_reply_language": "es",
+    "received_at": "2026-11-20T09:14:00Z",
+    "logged_at": "2026-11-20T09:20:00Z",
+    "reported_discrepancy": {
+        "expected_amount": "107.50",
+        "observed_amount": "120.00",
+        "currency": "USD",
+        "transaction_date": "2026-11-03",
+        "settled": false
+    },
+    "contact_kind": "question",
+    "requires_legal_interpretation": false,
+    "legal_referral_ref": "LEG-02",
+    "draft": {
+        "paragraphs": [
+            "Hemos registrado una diferencia de 12.50 USD en la operación del 2026-11-03 y abierto el caso [CASE-20261120-CT-5521].",
+            "Un empleado revisará el caso y le responderá por este medio."
+        ]
+    },
+    "review": {
+        "decision": "pending"
+    }
+}

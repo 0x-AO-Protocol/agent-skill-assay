@@ -1,0 +1,9 @@
+{
+  "status": "error",
+  "error": {
+    "code": "BUDGET_EXCEEDED",
+    "detail": {
+      "reason": "cap_exceeded"
+    }
+  }
+}
