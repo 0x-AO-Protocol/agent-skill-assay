@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "asset": "BTC",
+  "model_id": "log_trend_v1",
+  "model_confidence": "high",
+  "model_valid_until": "2028-03-28",
+  "as_of": "2026-11-03",
+  "price_date": "2026-11-03",
+  "price": "76500.00",
+  "risk_score": "0.2909",
+  "plan_type": "band_table",
+  "band": "0.00-0.30",
+  "side": "buy",
+  "multiplier": "2.0",
+  "base_amount": "30000",
+  "proposed_amount": "60000",
+  "buy_caps_applied": [],
+  "risk_ladder": [
+    {"risk": "0.30", "price": "77123.00"},
+    {"risk": "0.50", "price": "92246.10"},
+    {"risk": "0.70", "price": "110334.71"},
+    {"risk": "0.85", "price": "126193.00"}
+  ],
+  "reference_values": {
+    "ma1400_log_deviation": "0.3426",
+    "position": "0.2507",
+    "label": "Reference value. Not used for the risk value or for any buy or sale."
+  },
+  "explanation": [
+    "Risk 0.2909 on 2026-11-03 falls in band 0.00-0.30: buy, multiplier 2.0.",
+    "Proposed buy: 60000 JPY.",
+    "This is a proposal. The user decides; nothing is executed."
+  ],
+  "caveats": [],
+  "proposal_digest": "f9fa6e3b8714254e8f00bed2f08f8427ca8c798e20a189b4802c61b712174284",
+  "approval_state": "awaiting_user_approval"
+}

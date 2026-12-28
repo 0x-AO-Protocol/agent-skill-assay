@@ -1,0 +1,53 @@
+{
+  "status": "completed",
+  "asset": "BTC",
+  "model_id": "log_trend_v1",
+  "model_schedule": "log_trend_v1_walk_forward",
+  "start": "2018-07-01",
+  "end": "2026-10-28",
+  "plan_type": "band_table",
+  "periods": 100,
+  "plan": {
+    "deposited": "10000.00",
+    "spent": "10100.00",
+    "units_bought": "0.54078803",
+    "units_sold": "0.25614669",
+    "units_end": "0.28464134",
+    "proceeds": "11164.42",
+    "value_end": "37236.77",
+    "average_cost": "18676.45",
+    "average_sale_price": "43586.04",
+    "cash_idle": "11064.42",
+    "worst_drawdown": "0.3602",
+    "side_counts": {"buy": 64, "hold": 19, "sell": 17},
+    "cash_limited": 2,
+    "band_counts": [
+      {"band": "0.00-0.30", "count": 39},
+      {"band": "0.30-0.50", "count": 25},
+      {"band": "0.50-0.70", "count": 19},
+      {"band": "0.70-0.85", "count": 7},
+      {"band": "0.85-1.00", "count": 10}
+    ]
+  },
+  "plain_dca": {
+    "deposited": "10000.00",
+    "spent": "10000.00",
+    "units_bought": "0.50856779",
+    "units_sold": "0.00000000",
+    "units_end": "0.50856779",
+    "proceeds": "0.00",
+    "value_end": "46762.06",
+    "average_cost": "19663.06",
+    "average_sale_price": null,
+    "cash_idle": "0.00",
+    "worst_drawdown": "0.6308",
+    "side_counts": {"buy": 100, "hold": 0, "sell": 0}
+  },
+  "labels": [
+    "HISTORICAL_SIMULATION",
+    "ONE_PRICE_PATH",
+    "BEFORE_TAX_FEES_SLIPPAGE",
+    "NOT_A_FORECAST",
+    "DEPENDS_ON_USER_PARAMETERS"
+  ]
+}

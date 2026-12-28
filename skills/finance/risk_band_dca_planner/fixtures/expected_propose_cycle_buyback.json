@@ -1,0 +1,50 @@
+{
+  "status": "completed",
+  "asset": "BTC",
+  "model_id": "log_trend_v1",
+  "model_confidence": "high",
+  "model_valid_until": "2028-03-28",
+  "as_of": "2027-06-16",
+  "price_date": "2027-06-16",
+  "price": "60000.00",
+  "risk_score": "0.0000",
+  "plan_type": "cycle_take_profit",
+  "side": "buy",
+  "round": {
+    "phase": "buying_back",
+    "progress": "buy-back 1 of 10",
+    "rules_applied": ["BUYBACK_BY_SIGNAL"],
+    "host_adds_sale_proceeds": false
+  },
+  "proposed_amount": "480000",
+  "base_amount": "30000",
+  "buyback_amount": "450000",
+  "next_cycle_state": {
+    "round_epoch": 4,
+    "phase": "buying_back",
+    "reference_holding": "0.60000000",
+    "sales_done": 10,
+    "last_sale_date": "2027-05-19",
+    "buyback_total": "4500000",
+    "buyback_waiting": "4050000",
+    "buybacks_done": 1
+  },
+  "risk_ladder": [
+    {"risk": "0.15", "price": "78507.74"},
+    {"risk": "0.85", "price": "137177.43"}
+  ],
+  "reference_values": {
+    "ma1400_log_deviation": "0.0999",
+    "position": "0.1701",
+    "label": "Reference value. Not used for the risk value or for any buy or sale."
+  },
+  "explanation": [
+    "Risk 0.0000 on 2027-06-16: cycle take-profit plan, phase buying_back.",
+    "Proposed buy: 480000 JPY.",
+    "Buy-back 1 of 10: 450000 JPY.",
+    "This is a proposal. The user decides; nothing is executed."
+  ],
+  "caveats": [],
+  "proposal_digest": "eb224347dbbfbfca55d69eaa43839b6287aa044ee27fe6d510c051e63a26b2dc",
+  "approval_state": "awaiting_user_approval"
+}

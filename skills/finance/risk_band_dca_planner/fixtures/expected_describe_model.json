@@ -1,0 +1,69 @@
+{
+  "status": "completed",
+  "model_id": "log_trend_v1",
+  "method": [
+    "t is the number of days from 2009-01-03 to the date of the close; ln is the natural logarithm.",
+    "Trend: T = c0 + c1 * ln(t) + c2 * ln(t) * ln(t).",
+    "Residual of a close P: r = ln(P) - T.",
+    "Upper bound: U = r_n - (r_1 - r_n) * (t - t_n) / (t_n - t_1), through the first and last counted tops.",
+    "Lower bound: L = -exp(a + b * ln(t)) in the power form, or the constant m.",
+    "Risk value: (r - L) / (U - L), clipped to [0, 1] and rounded half-even to 4 decimals.",
+    "valid_until: the first whole day on which U is not above 0.",
+    "Ladder price of an edge q: exp(T + L + q * (U - L)), rounded up to 0.01.",
+    "Reference value: x = ln(P / M), M the mean of the last 1400 closes; position (x - lo) / (hi - lo)."
+  ],
+  "assets": {
+    "BTC": {
+      "c0": "-60.497151880",
+      "c1": "11.570034871",
+      "c2": "-0.381810969",
+      "t_1": 1796,
+      "r_1": "2.230468588",
+      "t_n": 6066,
+      "r_n": "0.408470739",
+      "lower_bound": {"form": "power", "a": "0.387185063", "b": "-0.088418109"},
+      "lo": "-0.412149272",
+      "hi": "2.598117608",
+      "valid_until": "2028-03-28",
+      "confidence": "high",
+      "min_history_days": 1400,
+      "quantity_decimals": 8,
+      "counted_tops": [
+        {"date": "2013-12-04", "confirmed_on": "2013-12-18"},
+        {"date": "2017-12-20", "confirmed_on": "2018-02-07"},
+        {"date": "2021-10-20", "confirmed_on": "2022-05-11"},
+        {"date": "2025-08-13", "confirmed_on": "2026-06-10"}
+      ],
+      "counted_bottoms": [
+        {"date": "2015-01-14", "confirmed_on": "2018-02-07"},
+        {"date": "2019-02-06", "confirmed_on": "2022-05-11"},
+        {"date": "2022-11-09", "confirmed_on": "2026-06-10"}
+      ],
+      "halvings": ["2012-11-28", "2016-07-09", "2020-05-11", "2024-04-20"],
+      "next_halving_estimate": "2028-04-15"
+    }
+  },
+  "band_table_bounds": {
+    "bands_min": 2,
+    "bands_max": 10,
+    "edge_decimals": 4,
+    "multiplier_max": "5",
+    "sell_fraction_max": "0.50"
+  },
+  "plan_bounds": {
+    "take_profit": {
+      "edge_decimals": 4,
+      "fraction_max": "1",
+      "parts_min": 1,
+      "parts_max": 52,
+      "min_days_between_sales_max": 365,
+      "deadline_weeks_before_halving_max": 104
+    }
+  },
+  "staleness_days": 1,
+  "risk_score_decimals": 4,
+  "research_record": {
+    "path": "docs/RESEARCH.md",
+    "sha256": "6b453ca841030af5a9e55bf7f483a0b636ee6ad6ef08dbb1a7e952a6c3ebcf51"
+  }
+}

@@ -43,6 +43,7 @@ The v0.1 registry contains four AO-authored skills:
 | `customer_support/customer_inquiry_triage_reply_drafter` | v0.1.9 | Registered |
 | `office/account_line_activity_posting_and_gap_monitor` | v0.1.9 | Registered |
 | `office/scheduled_literature_sample_dispatch` | v0.1.9 | Registered |
+| `finance/risk_band_dca_planner` | v0.1.10 | Registered |
 <!-- registry-sync:end releases -->
 
 ## Planned skills

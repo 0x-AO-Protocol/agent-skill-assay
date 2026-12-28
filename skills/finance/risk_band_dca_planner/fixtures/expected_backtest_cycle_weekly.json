@@ -1,0 +1,75 @@
+{
+  "status": "completed",
+  "asset": "BTC",
+  "model_id": "log_trend_v1",
+  "model_schedule": null,
+  "start": "2018-07-01",
+  "end": "2026-10-28",
+  "plan_type": "cycle_take_profit",
+  "periods": 435,
+  "plan": {
+    "deposited": "43500.00",
+    "spent": "66940.31",
+    "units_bought": "3.37281446",
+    "units_sold": "1.11883611",
+    "units_end": "2.25397835",
+    "proceeds": "76897.88",
+    "value_end": "260707.57",
+    "average_cost": "19847.02",
+    "average_sale_price": "68730.25",
+    "cash_idle": "53457.57",
+    "worst_drawdown": "0.5609",
+    "side_counts": {"buy": 423, "hold": 0, "sell": 12},
+    "cash_limited": 0,
+    "rounds": [
+      {
+        "epoch": 2,
+        "sales": 3,
+        "units_sold": "0.12290754",
+        "proceeds": "3118.31",
+        "buybacks": 26,
+        "units_bought_back": "0.44631013",
+        "waiting_at_end": "0.00"
+      },
+      {
+        "epoch": 3,
+        "sales": 5,
+        "units_sold": "0.46014705",
+        "proceeds": "20722.00",
+        "buybacks": 29,
+        "units_bought_back": "0.72236152",
+        "waiting_at_end": "0.00"
+      },
+      {
+        "epoch": 4,
+        "sales": 4,
+        "units_sold": "0.53578152",
+        "proceeds": "53057.57",
+        "buybacks": 0,
+        "units_bought_back": "0.00000000",
+        "waiting_at_end": "53457.57"
+      }
+    ]
+  },
+  "plain_dca": {
+    "deposited": "43500.00",
+    "spent": "43500.00",
+    "units_bought": "2.23121190",
+    "units_sold": "0.00000000",
+    "units_end": "2.23121190",
+    "proceeds": "0.00",
+    "value_end": "205156.65",
+    "average_cost": "19496.13",
+    "average_sale_price": null,
+    "cash_idle": "0.00",
+    "worst_drawdown": "0.6732",
+    "side_counts": {"buy": 435, "hold": 0, "sell": 0}
+  },
+  "labels": [
+    "HISTORICAL_SIMULATION",
+    "ONE_PRICE_PATH",
+    "BEFORE_TAX_FEES_SLIPPAGE",
+    "NOT_A_FORECAST",
+    "DEPENDS_ON_USER_PARAMETERS"
+  ]
+}

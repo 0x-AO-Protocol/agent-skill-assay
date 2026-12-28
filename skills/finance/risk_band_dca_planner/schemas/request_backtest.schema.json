@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "backtest request",
+  "description": "The keys of a backtest request, their JSON types, the patterns of their strings and their listed values. Its patterns are anchored with ^ and $, and $ also matches before a final line feed; the skill checks more than this schema, for example real dates and the band table's coverage.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "const": "backtest"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "asset": {
+      "type": "string"
+    },
+    "prices": {
+      "type": "array",
+      "maxItems": 20000,
+      "description": "At most 20000 items, each with a date and a close.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "close": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,8})?$"
+          }
+        },
+        "required": [
+          "date",
+          "close"
+        ]
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "band_table",
+            "cycle_take_profit"
+          ]
+        },
+        "quote_currency": {
+          "enum": [
+            "AUD",
+            "CAD",
+            "CHF",
+            "CNY",
+            "EUR",
+            "GBP",
+            "HKD",
+            "JPY",
+            "KRW",
+            "NZD",
+            "SGD",
+            "USD"
+          ]
+        },
+        "base_amount": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,14})(\\.[0-9]{1,2})?$"
+        },
+        "cadence": {
+          "enum": [
+            "daily",
+            "weekly",
+            "biweekly",
+            "monthly"
+          ]
+        },
+        "band_actions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^(0|1)(\\.[0-9]{1,4})?$"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^(0|1)(\\.[0-9]{1,4})?$"
+              },
+              "side": {
+                "enum": [
+                  "buy",
+                  "hold",
+                  "sell"
+                ]
+              },
+              "multiplier": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]?)(\\.[0-9]{1,4})?$"
+              },
+              "fraction": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]?)(\\.[0-9]{1,4})?$"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "side"
+            ]
+          }
+        },
+        "buy_caps": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "per_period": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,14})(\\.[0-9]{1,2})?$"
+            },
+            "rolling_30d": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,14})(\\.[0-9]{1,2})?$"
+            },
+            "min_order": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,14})(\\.[0-9]{1,2})?$"
+            }
+          }
+        },
+        "sell_rules": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_fraction_per_period": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]?)(\\.[0-9]{1,4})?$"
+            },
+            "min_holding": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,9})(\\.[0-9]{1,8})?$"
+            },
+            "min_quantity": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,9})(\\.[0-9]{1,8})?$"
+            }
+          }
+        },
+        "take_profit": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sell_threshold": {
+              "type": "string",
+              "pattern": "^(0|1)(\\.[0-9]{1,4})?$"
+            },
+            "buy_threshold": {
+              "type": "string",
+              "pattern": "^(0|1)(\\.[0-9]{1,4})?$"
+            },
+            "fraction": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]?)(\\.[0-9]{1,4})?$"
+            },
+            "parts": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "The maximum number of sales in a new round and the divisor used to size each sale and a buy-back by signal. Sales can end early. A deadline buy-back uses the number of periods left, so the number of buy-backs can differ from parts. Supply a JSON integer written without a fraction or an exponent. The integer type of this schema also accepts a number such as 10.0, which the skill rejects.",
+              "maximum": 52
+            },
+            "min_days_between_sales": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The fewest days between two sales of a round, a JSON integer written without a fraction or an exponent; the integer type of this schema also accepts a number such as 10.0, which the skill rejects.",
+              "maximum": 365
+            },
+            "deadline_weeks_before_halving": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The weeks of the deadline window before the next halving, a JSON integer written without a fraction or an exponent; the integer type of this schema also accepts a number such as 10.0, which the skill rejects.",
+              "maximum": 104
+            }
+          },
+          "required": [
+            "sell_threshold",
+            "buy_threshold",
+            "fraction",
+            "parts",
+            "min_days_between_sales",
+            "deadline_weeks_before_halving"
+          ]
+        }
+      },
+      "required": [
+        "quote_currency",
+        "base_amount",
+        "cadence"
+      ]
+    },
+    "start": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "end": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "model_schedule": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "action",
+    "asset",
+    "prices",
+    "plan",
+    "start",
+    "end"
+  ]
+}

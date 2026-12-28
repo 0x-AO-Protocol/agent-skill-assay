@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "asset": "BTC",
+  "model_id": "log_trend_v1",
+  "model_confidence": "high",
+  "model_valid_until": "2028-03-28",
+  "as_of": "2026-11-03",
+  "price_date": "2026-11-03",
+  "price": "100000.00",
+  "risk_score": "0.5901",
+  "plan_type": "band_table",
+  "band": "0.50-0.70",
+  "side": "hold",
+  "risk_ladder": [
+    {"risk": "0.30", "price": "77123.00"},
+    {"risk": "0.50", "price": "92246.10"},
+    {"risk": "0.70", "price": "110334.71"},
+    {"risk": "0.85", "price": "126193.00"}
+  ],
+  "reference_values": {
+    "ma1400_log_deviation": "0.6102",
+    "position": "0.3396",
+    "label": "Reference value. Not used for the risk value or for any buy or sale."
+  },
+  "explanation": [
+    "Risk 0.5901 on 2026-11-03 falls in band 0.50-0.70: hold.",
+    "This is a proposal. The user decides; nothing is executed."
+  ],
+  "caveats": ["HOLD_BY_BAND"],
+  "proposal_digest": "c8798197ad8fd9ddf870d506c8ef42db05feda2a1c7a1576d9b49d22b5b0f52f",
+  "approval_state": "awaiting_user_approval"
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "confirm result",
+  "description": "The keys of a completed confirm record and their JSON types.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "const": "completed"
+    },
+    "approval_state": {
+      "enum": [
+        "approved_for_manual_execution",
+        "rejected"
+      ]
+    },
+    "side": {
+      "enum": [
+        "buy",
+        "hold",
+        "sell"
+      ]
+    },
+    "approval_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+    },
+    "proposal_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "proposed_amount": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "proposed_sell_quantity": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "user_amount": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,14})(\\.[0-9]{1,2})?$"
+    },
+    "user_quantity": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,9})(\\.[0-9]{1,8})?$"
+    },
+    "user_override": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "approval_state",
+    "side",
+    "approval_ref",
+    "proposal_digest",
+    "user_override"
+  ]
+}

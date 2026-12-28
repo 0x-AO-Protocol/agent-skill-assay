@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "backtest result",
+  "description": "The keys of a completed backtest result and their JSON types.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "const": "completed"
+    },
+    "asset": {
+      "const": "BTC"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "model_schedule": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "start": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "end": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "plan_type": {
+      "enum": [
+        "band_table",
+        "cycle_take_profit"
+      ]
+    },
+    "periods": {
+      "type": "integer"
+    },
+    "plan": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "deposited": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            "spent": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            "units_bought": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+            },
+            "units_sold": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+            },
+            "units_end": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+            },
+            "proceeds": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            "value_end": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            "average_cost": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "average_sale_price": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cash_idle": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            "worst_drawdown": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{4}$"
+            },
+            "side_counts": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "buy": {
+                  "type": "integer"
+                },
+                "hold": {
+                  "type": "integer"
+                },
+                "sell": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "buy",
+                "hold",
+                "sell"
+              ]
+            },
+            "cash_limited": {
+              "type": "integer"
+            },
+            "band_counts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "band": {
+                    "type": "string"
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "band",
+                  "count"
+                ]
+              }
+            }
+          },
+          "required": [
+            "deposited",
+            "spent",
+            "units_bought",
+            "units_sold",
+            "units_end",
+            "proceeds",
+            "value_end",
+            "average_cost",
+            "average_sale_price",
+            "cash_idle",
+            "worst_drawdown",
+            "side_counts",
+            "cash_limited",
+            "band_counts"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "deposited": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            "spent": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            "units_bought": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+            },
+            "units_sold": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+            },
+            "units_end": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+            },
+            "proceeds": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            "value_end": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            "average_cost": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "average_sale_price": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cash_idle": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            "worst_drawdown": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{4}$"
+            },
+            "side_counts": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "buy": {
+                  "type": "integer"
+                },
+                "hold": {
+                  "type": "integer"
+                },
+                "sell": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "buy",
+                "hold",
+                "sell"
+              ]
+            },
+            "cash_limited": {
+              "type": "integer"
+            },
+            "rounds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "epoch": {
+                    "type": "integer"
+                  },
+                  "sales": {
+                    "type": "integer"
+                  },
+                  "units_sold": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+                  },
+                  "proceeds": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+                  },
+                  "buybacks": {
+                    "type": "integer"
+                  },
+                  "units_bought_back": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+                  },
+                  "waiting_at_end": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+                  }
+                },
+                "required": [
+                  "epoch",
+                  "sales",
+                  "units_sold",
+                  "proceeds",
+                  "buybacks",
+                  "units_bought_back",
+                  "waiting_at_end"
+                ]
+              }
+            }
+          },
+          "required": [
+            "deposited",
+            "spent",
+            "units_bought",
+            "units_sold",
+            "units_end",
+            "proceeds",
+            "value_end",
+            "average_cost",
+            "average_sale_price",
+            "cash_idle",
+            "worst_drawdown",
+            "side_counts",
+            "cash_limited",
+            "rounds"
+          ]
+        }
+      ]
+    },
+    "plain_dca": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "deposited": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "spent": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "units_bought": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+        },
+        "units_sold": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+        },
+        "units_end": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+        },
+        "proceeds": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "value_end": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "average_cost": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "average_sale_price": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cash_idle": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "worst_drawdown": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{4}$"
+        },
+        "side_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "buy": {
+              "type": "integer"
+            },
+            "hold": {
+              "type": "integer"
+            },
+            "sell": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "buy",
+            "hold",
+            "sell"
+          ]
+        }
+      },
+      "required": [
+        "deposited",
+        "spent",
+        "units_bought",
+        "units_sold",
+        "units_end",
+        "proceeds",
+        "value_end",
+        "average_cost",
+        "average_sale_price",
+        "cash_idle",
+        "worst_drawdown",
+        "side_counts"
+      ]
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "HISTORICAL_SIMULATION",
+          "ONE_PRICE_PATH",
+          "BEFORE_TAX_FEES_SLIPPAGE",
+          "NOT_A_FORECAST",
+          "DEPENDS_ON_USER_PARAMETERS"
+        ]
+      }
+    }
+  },
+  "required": [
+    "status",
+    "asset",
+    "model_id",
+    "model_schedule",
+    "start",
+    "end",
+    "plan_type",
+    "periods",
+    "plan",
+    "plain_dca",
+    "labels"
+  ]
+}
