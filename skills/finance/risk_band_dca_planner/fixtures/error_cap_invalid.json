@@ -1,0 +1,37 @@
+{
+  "request": {
+    "action": "propose",
+    "asset": "BTC",
+    "as_of": "2026-11-03",
+    "prices": [
+      {"date": "2026-11-01", "close": "40000.00"},
+      {"date": "2026-11-02", "close": "40061.07"},
+      {"date": "2026-11-03", "close": "76500.00"}
+    ],
+    "plan": {
+      "quote_currency": "JPY",
+      "base_amount": "30000",
+      "cadence": "weekly",
+      "band_actions": [
+        {"from": "0.00", "to": "0.30", "side": "buy", "multiplier": "2.0"},
+        {"from": "0.30", "to": "0.50", "side": "buy", "multiplier": "1.0"},
+        {"from": "0.50", "to": "0.70", "side": "hold"},
+        {"from": "0.70", "to": "0.85", "side": "sell", "fraction": "0.05"},
+        {"from": "0.85", "to": "1.00", "side": "sell", "fraction": "0.10"}
+      ],
+      "buy_caps": {"per_period": "90000", "rolling_30d": "200000", "min_order": "100000"},
+      "sell_rules": {"max_fraction_per_period": "0.10", "min_holding": "0.20", "min_quantity": "0.0001"}
+    },
+    "holdings": "0.50000000",
+    "ledger": [
+      {"date": "2026-10-27", "side": "buy", "amount": "30000"}
+    ]
+  },
+  "expected": {
+    "status": "error",
+    "error": {
+      "code": "CAP_INVALID",
+      "detail": {"reason": "min_order_above_cap", "path": "plan.buy_caps.min_order"}
+    }
+  }
+}

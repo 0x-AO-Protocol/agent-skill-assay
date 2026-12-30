@@ -1,0 +1,49 @@
+{
+  "status": "completed",
+  "asset": "BTC",
+  "model_id": "log_trend_v1",
+  "model_confidence": "high",
+  "model_valid_until": "2028-03-28",
+  "as_of": "2027-06-16",
+  "price_date": "2027-06-16",
+  "price": "150000.00",
+  "risk_score": "0.9621",
+  "plan_type": "cycle_take_profit",
+  "side": "sell",
+  "round": {
+    "phase": "selling",
+    "progress": "sale 3 of 10",
+    "rules_applied": ["MIN_DAYS_BETWEEN_SALES_MET", "BASE_BUY_PAUSED"],
+    "host_adds_sale_proceeds": true
+  },
+  "proposed_sell_quantity": "0.03000000",
+  "base_amount_paused": "30000",
+  "next_cycle_state": {
+    "round_epoch": 4,
+    "phase": "selling",
+    "reference_holding": "0.60000000",
+    "sales_done": 3,
+    "last_sale_date": "2027-06-16",
+    "buyback_total": "1980000",
+    "buyback_waiting": "1980000",
+    "buybacks_done": 0
+  },
+  "risk_ladder": [
+    {"risk": "0.15", "price": "78507.74"},
+    {"risk": "0.85", "price": "137177.43"}
+  ],
+  "reference_values": {
+    "ma1400_log_deviation": "1.0150",
+    "position": "0.4741",
+    "label": "Reference value. Not used for the risk value or for any buy or sale."
+  },
+  "explanation": [
+    "Risk 0.9621 on 2027-06-16: cycle take-profit plan, phase selling.",
+    "Proposed sale: 0.03000000 BTC.",
+    "Take-profit sale 3 of 10; the base buy of 30000 JPY is paused for the buy-back.",
+    "This is a proposal. The user decides; nothing is executed."
+  ],
+  "caveats": ["SELL_SIGNAL_HIGH_RISK", "TAX_NOT_ASSESSED"],
+  "proposal_digest": "98f55c16e2112cef6631efd1f701efae84c9d735f4e5ab6cd88ebc90577cd54d",
+  "approval_state": "awaiting_user_approval"
+}

@@ -1,0 +1,23 @@
+{
+    "name": "Risk Band DCA Planner",
+    "description": "Propose each period's BTC buy, hold or sale from a published risk model and the user's own plan, for the user to approve and execute.",
+    "issuer": {
+        "name": "Masa",
+        "email": "masa88keith@gmail.com",
+        "github": "mrmasa88",
+        "org": "AO"
+    },
+    "icon": "chart",
+    "color": "#0f766e",
+    "ui_schema": {
+        "type": "card",
+        "fields": [
+            {"key": "risk_score", "label": "Risk value"},
+            {"key": "price_date", "label": "Close date"},
+            {"key": "band", "label": "Band"},
+            {"key": "side", "label": "Side"},
+            {"key": "proposed_amount", "label": "Proposed buy"},
+            {"key": "approval_state", "label": "Approval"}
+        ]
+    }
+}

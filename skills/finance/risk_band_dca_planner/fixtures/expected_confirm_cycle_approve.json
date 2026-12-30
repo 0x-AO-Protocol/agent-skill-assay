@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "approval_state": "approved_for_manual_execution",
+  "side": "sell",
+  "approval_ref": "u-2027-06-16",
+  "proposal_digest": "98f55c16e2112cef6631efd1f701efae84c9d735f4e5ab6cd88ebc90577cd54d",
+  "proposed_sell_quantity": "0.03000000",
+  "user_override": false
+}

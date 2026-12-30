@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "describe_model result",
+  "description": "The keys of a completed describe_model result and their JSON types.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "const": "completed"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "method": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "BTC": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "c0": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "c1": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "c2": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "t_1": {
+              "type": "integer"
+            },
+            "r_1": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "t_n": {
+              "type": "integer"
+            },
+            "r_n": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "lower_bound": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "form": {
+                      "const": "power"
+                    },
+                    "a": {
+                      "type": "string",
+                      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                    },
+                    "b": {
+                      "type": "string",
+                      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                    }
+                  },
+                  "required": [
+                    "form",
+                    "a",
+                    "b"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "form": {
+                      "const": "constant"
+                    },
+                    "m": {
+                      "type": "string",
+                      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                    }
+                  },
+                  "required": [
+                    "form",
+                    "m"
+                  ]
+                }
+              ]
+            },
+            "lo": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "hi": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "valid_until": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "confidence": {
+              "type": "string",
+              "description": "For BTC, high is a fixed label of this model. It is independent of the request. It gives no probability of profit, prediction of performance or assurance about a buy or sale."
+            },
+            "min_history_days": {
+              "type": "integer"
+            },
+            "quantity_decimals": {
+              "type": "integer"
+            },
+            "counted_tops": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  },
+                  "confirmed_on": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  }
+                },
+                "required": [
+                  "date",
+                  "confirmed_on"
+                ]
+              }
+            },
+            "counted_bottoms": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  },
+                  "confirmed_on": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  }
+                },
+                "required": [
+                  "date",
+                  "confirmed_on"
+                ]
+              }
+            },
+            "halvings": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              }
+            },
+            "next_halving_estimate": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            }
+          },
+          "required": [
+            "c0",
+            "c1",
+            "c2",
+            "t_1",
+            "r_1",
+            "t_n",
+            "r_n",
+            "lower_bound",
+            "lo",
+            "hi",
+            "valid_until",
+            "confidence",
+            "min_history_days",
+            "quantity_decimals",
+            "counted_tops",
+            "counted_bottoms",
+            "halvings",
+            "next_halving_estimate"
+          ]
+        }
+      },
+      "required": [
+        "BTC"
+      ]
+    },
+    "band_table_bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bands_min": {
+          "type": "integer"
+        },
+        "bands_max": {
+          "type": "integer"
+        },
+        "edge_decimals": {
+          "type": "integer"
+        },
+        "multiplier_max": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "sell_fraction_max": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        }
+      },
+      "required": [
+        "bands_min",
+        "bands_max",
+        "edge_decimals",
+        "multiplier_max",
+        "sell_fraction_max"
+      ]
+    },
+    "plan_bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "take_profit": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "edge_decimals": {
+              "type": "integer"
+            },
+            "parts_min": {
+              "type": "integer"
+            },
+            "parts_max": {
+              "type": "integer"
+            },
+            "min_days_between_sales_max": {
+              "type": "integer"
+            },
+            "deadline_weeks_before_halving_max": {
+              "type": "integer"
+            },
+            "fraction_max": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            }
+          },
+          "required": [
+            "edge_decimals",
+            "fraction_max",
+            "parts_min",
+            "parts_max",
+            "min_days_between_sales_max",
+            "deadline_weeks_before_halving_max"
+          ]
+        }
+      },
+      "required": [
+        "take_profit"
+      ]
+    },
+    "staleness_days": {
+      "type": "integer"
+    },
+    "risk_score_decimals": {
+      "type": "integer"
+    },
+    "research_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ]
+    }
+  },
+  "required": [
+    "status",
+    "model_id",
+    "method",
+    "assets",
+    "band_table_bounds",
+    "plan_bounds",
+    "staleness_days",
+    "risk_score_decimals",
+    "research_record"
+  ]
+}

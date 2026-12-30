@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "asset": "BTC",
+  "model_id": "log_trend_v1",
+  "model_confidence": "high",
+  "model_valid_until": "2028-03-28",
+  "as_of": "2026-11-03",
+  "price_date": "2026-11-03",
+  "price": "130000.00",
+  "risk_score": "0.8832",
+  "plan_type": "band_table",
+  "band": "0.85-1.00",
+  "side": "sell",
+  "sell_fraction": "0.10",
+  "holdings": "0.50000000",
+  "proposed_sell_quantity": "0.05000000",
+  "sell_rules_applied": [],
+  "risk_ladder": [
+    {"risk": "0.30", "price": "77123.00"},
+    {"risk": "0.50", "price": "92246.10"},
+    {"risk": "0.70", "price": "110334.71"},
+    {"risk": "0.85", "price": "126193.00"}
+  ],
+  "reference_values": {
+    "ma1400_log_deviation": "0.8722",
+    "position": "0.4267",
+    "label": "Reference value. Not used for the risk value or for any buy or sale."
+  },
+  "explanation": [
+    "Risk 0.8832 on 2026-11-03 falls in band 0.85-1.00: sell, fraction 0.10.",
+    "Proposed sale: 0.05000000 BTC.",
+    "This is a proposal. The user decides; nothing is executed."
+  ],
+  "caveats": ["SELL_SIGNAL_HIGH_RISK", "TAX_NOT_ASSESSED"],
+  "proposal_digest": "10849519ca736148359c37a32a763f524e4c1f0e511afd303748a565ec486149",
+  "approval_state": "awaiting_user_approval"
+}

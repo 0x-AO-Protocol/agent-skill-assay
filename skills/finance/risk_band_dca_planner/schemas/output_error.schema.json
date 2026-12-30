@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "error envelope",
+  "description": "The error envelope of every action: a code of the closed registry with a detail of a reason and, where it applies, a JSON path; or the fault code INTERNAL_ERROR, whose detail holds reason and exception only.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "const": "error"
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_REQUEST",
+                "UNKNOWN_MODEL",
+                "UNSUPPORTED_ASSET",
+                "MODEL_EXPIRED",
+                "PLAN_PARAMETERS_INVALID",
+                "BAND_TABLE_INVALID",
+                "CAP_INVALID",
+                "HOLDINGS_INVALID",
+                "LEDGER_INVALID",
+                "CYCLE_STATE_INVALID",
+                "PRICE_GAP",
+                "STALE_PRICE_DATA",
+                "INSUFFICIENT_HISTORY",
+                "APPROVAL_INCOMPLETE",
+                "APPROVAL_DIGEST_MISMATCH"
+              ]
+            },
+            "detail": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reason"
+              ]
+            }
+          },
+          "required": [
+            "code",
+            "detail"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "const": "INTERNAL_ERROR"
+            },
+            "detail": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "const": "internal_error"
+                },
+                "exception": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reason",
+                "exception"
+              ]
+            }
+          },
+          "required": [
+            "code",
+            "detail"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "status",
+    "error"
+  ]
+}

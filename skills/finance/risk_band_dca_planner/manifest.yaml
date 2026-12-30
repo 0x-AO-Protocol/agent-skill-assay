@@ -1,0 +1,154 @@
+name: finance/risk_band_dca_planner
+version: 0.1.0
+description: >
+  Proposes one period's dollar-cost-averaging move for BTC from a published,
+  versioned risk model and the user's own plan, and never executes it.
+  describe_model returns the model's published parameters. propose computes the
+  risk value of the last of the host's USD daily closes and either maps it to a
+  band of the user's band table, sizing a buy, a hold or a sale under the user's
+  caps and rules, or advances a cycle take-profit round from the state the host
+  passes; it returns a risk ladder, a reference value, caveat codes,
+  fixed-template explanation lines and a digest, and every proposal waits for the
+  user's approval. confirm recomputes the proposal and returns an approval or
+  rejection record bound to its digest. backtest simulates either plan against
+  plain DCA over past closes: a historical simulation, not a forecast. Decimal
+  arithmetic in one private context; no model call, no network, no clock and no
+  file access; a request that breaks the contract returns a code from a closed
+  registry.
+short_description: "Propose each period's BTC buy, hold or sale from a published risk model and the user's own plan, for the user to approve and execute."
+issuer:
+  name: Masa
+  email: masa88keith@gmail.com
+  github: mrmasa88
+  org: AO
+trust_tier: L0
+origin: ao_defined
+provenance:
+  anchor: repository
+  content_sha256: "b11fe19e700ff88530bd71ff1072b2747a923dd2713ab685011674d3b946e9f7"
+  authored_on: "2026-11-26"
+economic_effect:
+  claim: "Performs the task in deterministic code instead of LLM generation, reducing LLM token consumption."
+  baseline_task: "The same task performed by an LLM agent without this skill (prompt-only)."
+  metric: "LLM tokens (input + output) per task run."
+  method: "Run the skill's reference fixtures through (a) the baseline agent and (b) the same agent calling the skill; publish the median tokens per run for both and the reduction."
+norm_version: norms-1.0.0
+category: finance
+parameters:
+  type: object
+  properties:
+    action:
+      type: string
+      enum: [describe_model, propose, confirm, backtest]
+      description: "describe_model returns the model's published parameters; propose returns one period's proposal; confirm returns the approval or rejection record of a proposal; backtest simulates a plan against plain DCA over past closes."
+    model_id:
+      type: string
+      description: "Optional. The shipped model; the default is log_trend_v1."
+    asset:
+      type: string
+      description: "propose, confirm and backtest: BTC, the asset of log_trend_v1."
+    as_of:
+      type: string
+      description: "propose and confirm: the run date, YYYY-MM-DD; no clock is read."
+    prices:
+      type: array
+      description: "propose, confirm and backtest: USD closes as objects with date (YYYY-MM-DD) and close (a decimal string), dates strictly increasing. propose and confirm need at least 1400 consecutive daily closes, the last dated as_of or the day before; backtest takes closes at most 14 days apart that cover start to end."
+    plan:
+      type: object
+      description: "propose, confirm and backtest: type (band_table, the default, or cycle_take_profit), quote_currency, base_amount and cadence; band_actions, and optionally buy_caps and sell_rules, for a band table; take_profit for the cycle plan, where parts, min_days_between_sales and deadline_weeks_before_halving are each a JSON integer written without a fraction or an exponent. Amounts and ratios are decimal strings."
+    holdings:
+      type: string
+      description: "propose and confirm: the BTC held, a decimal string; optional for a band table, required for the cycle plan."
+    ledger:
+      type: array
+      description: "propose and confirm, band table only: the buys (date, side buy, amount) and sales (date, side sell, quantity) as the user executed them; the buys of the 30 days ending on as_of count against rolling_30d."
+    cycle_state:
+      type: object
+      description: "propose and confirm, cycle plan only: the round as the user executed it; round_epoch, sales_done and buybacks_done are each a JSON integer written without a fraction or an exponent. Pass back next_cycle_state, with the executed sale's proceeds added to buyback_total and buyback_waiting."
+    approval:
+      type: object
+      description: "confirm: decision (approve or reject), approval_ref and approved_proposal_digest; optionally user_amount on a buy or user_quantity on a sale, never on a reject."
+    start:
+      type: string
+      description: "backtest: the first date of the simulation, YYYY-MM-DD."
+    end:
+      type: string
+      description: "backtest: the last date of the simulation, YYYY-MM-DD."
+    model_schedule:
+      type: string
+      description: "backtest, optional: log_trend_v1_walk_forward, the walk-forward models."
+  required: [action]
+  additionalProperties: false
+outputs:
+  status:
+    type: string
+    description: >
+      completed for a result. error for an error envelope: a code from the closed
+      registry with a reason and, where it applies, the JSON path of the value,
+      or the fault code INTERNAL_ERROR, whose detail holds reason and exception
+      only.
+  risk_score:
+    type: string
+    description: "propose: the risk value of the last close on its date, 4 decimals, from 0.0000 to 1.0000."
+  band:
+    type: string
+    description: "propose, band table: the band that holds the risk value, as from-to with the user's edges as written."
+  side:
+    type: string
+    description: "propose and confirm: buy, hold or sell; confirm keeps the side of the proposal."
+  proposed_amount:
+    type: string
+    description: "propose and confirm, a buy: the amount in the quote currency, rounded down to its minor unit."
+  proposed_sell_quantity:
+    type: string
+    description: "propose and confirm, a sale: the BTC quantity with 8 decimals, rounded down, or null for a sell signal without holdings."
+  round:
+    type: object
+    description: "propose, cycle plan: the phase, the progress text, the rule codes in step order and host_adds_sale_proceeds."
+  next_cycle_state:
+    type: object
+    description: "propose, cycle plan: the state after the period if the user executes the proposal as proposed."
+  risk_ladder:
+    type: array
+    description: "propose: one entry per internal edge of the band table (each from except 0), ascending, or at buy_threshold and sell_threshold for the cycle plan: the edge as written and the price at which the risk value on the close's date, before it is rounded, reaches it, rounded up to 0.01."
+  reference_values:
+    type: object
+    description: "propose: a second measure of where the price stands, labelled as not used for any band, side or amount."
+  explanation:
+    type: array
+    description: "propose: lines built from fixed templates with figures, dates, codes, the phase of the round and the request's own edges, ratios, currency, base amount and number of parts; the last line says that the user decides."
+  caveats:
+    type: array
+    description: "propose: caveat codes from a closed list, in its order."
+  proposal_digest:
+    type: string
+    description: "propose and confirm: the SHA-256 of the canonical JSON of the proposal without its digest and approval state."
+  approval_state:
+    type: string
+    description: "propose: always awaiting_user_approval. confirm: approved_for_manual_execution or rejected."
+  user_override:
+    type: boolean
+    description: "confirm: true when a user value is given and the proposed figure is null or a different number."
+  assets:
+    type: object
+    description: "describe_model: the model's constants and published parameters for each asset."
+  plan:
+    type: object
+    description: "backtest: the measures of the plan, cash_limited (the number of decision dates on which the cash cut a buy), and the band counts or the rounds."
+  plain_dca:
+    type: object
+    description: "backtest: the measures of plain DCA, which buys the deposit on each decision date."
+  periods:
+    type: integer
+    description: "backtest: the number of decision dates, a JSON integer written without a fraction or an exponent."
+  labels:
+    type: array
+    description: "backtest: fixed codes that describe the simulation."
+constitution: |
+  1. Reads only the request: the closes, the holdings, the ledger and the round state arrive in it; it fetches nothing and reads no file.
+  2. Executes, places and transmits nothing: every proposal waits for the user's approval, and an approval record binds to the exact proposal.
+  3. Computes in decimal arithmetic in one private context, with no model call, network, clock or environment; the run date is an input.
+  4. Fails closed: a request that breaks the contract returns a code from a closed registry, an unexpected fault returns INTERNAL_ERROR, and nothing is raised to the host.
+presentation:
+  icon: chart
+  color: "#0f766e"

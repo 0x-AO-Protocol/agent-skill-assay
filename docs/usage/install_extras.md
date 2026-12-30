@@ -26,7 +26,7 @@ dependency.
 | `creative` | `creative/diagram_renderer` | *(none today)* |
 | `customer_support` | `customer_support/after_sales_resolution_drafter`, `customer_support/customer_inquiry_triage_reply_drafter` | *(none today)* |
 | `dev_tools` | `dev_tools/upgrade_gate` | *(none today)* |
-| `finance` | `finance/approved_financial_model_runner`, `finance/closing_statement_draft_package_assembler`, `finance/confirmed_terms_quote_builder`, `finance/decision_risk_findings_draft_compiler`, `finance/forecast_output_conclusion_drafter`, `finance/investment_candidate_screening_shortlist`, `finance/period_close`, `finance/policy_bound_purchase_staging`, `finance/risk_position_board_report_drafter`, `finance/service_configuration_cost_sheet`, `finance/taxpayer_position_assessment_builder` | *(none today)* |
+| `finance` | `finance/approved_financial_model_runner`, `finance/closing_statement_draft_package_assembler`, `finance/confirmed_terms_quote_builder`, `finance/decision_risk_findings_draft_compiler`, `finance/forecast_output_conclusion_drafter`, `finance/investment_candidate_screening_shortlist`, `finance/period_close`, `finance/policy_bound_purchase_staging`, `finance/risk_band_dca_planner`, `finance/risk_position_board_report_drafter`, `finance/service_configuration_cost_sheet`, `finance/taxpayer_position_assessment_builder` | *(none today)* |
 | `monitoring` | `monitoring/business_diagnostic`, `monitoring/kpi_gate` | *(none today)* |
 | `office` | `office/account_line_activity_posting_and_gap_monitor`, `office/docx_renderer`, `office/outreach_manager`, `office/scheduled_literature_sample_dispatch`, `office/underwriting_condition_reply_tracker` | *(none today)* |
 | `optimization` | `optimization/service_option_fit_value_comparison` | *(none today)* |
@@ -55,6 +55,7 @@ dependency.
 | `finance_investment_candidate_screening_shortlist` | `finance/investment_candidate_screening_shortlist` | *(none today)* |
 | `finance_period_close` | `finance/period_close` | *(none today)* |
 | `finance_policy_bound_purchase_staging` | `finance/policy_bound_purchase_staging` | *(none today)* |
+| `finance_risk_band_dca_planner` | `finance/risk_band_dca_planner` | *(none today)* |
 | `finance_risk_position_board_report_drafter` | `finance/risk_position_board_report_drafter` | *(none today)* |
 | `finance_service_configuration_cost_sheet` | `finance/service_configuration_cost_sheet` | *(none today)* |
 | `finance_taxpayer_position_assessment_builder` | `finance/taxpayer_position_assessment_builder` | *(none today)* |

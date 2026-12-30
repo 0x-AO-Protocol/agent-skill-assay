@@ -6,6 +6,12 @@ The project uses Semantic Versioning. The public fork release line starts at v0.
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-30
+
+### Added
+
+- `finance/risk_band_dca_planner`: Proposes one period's dollar-cost-averaging move for BTC from a published, versioned risk model and the user's own plan, and never executes it. describe_model returns the model's published parameters. propose computes the risk value of the last of the host's USD daily closes and either maps it to a band of the user's band table, sizing a buy, a hold or a sale under the user's caps and rules, or advances a cycle take-profit round from the state the host passes; it returns a risk ladder, a reference value, caveat codes, fixed-template explanation lines and a digest, and every proposal waits for the user's approval. confirm recomputes the proposal and returns an approval or rejection record bound to its digest. backtest simulates either plan against plain DCA over past closes: a historical simulation, not a forecast. Decimal arithmetic in one private context; no model call, no network, no clock and no file access; a request that breaks the contract returns a code from a closed registry.
+
 ## [0.1.9] - 2026-12-24
 
 ### Added

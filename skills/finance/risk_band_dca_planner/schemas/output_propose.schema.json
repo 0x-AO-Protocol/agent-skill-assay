@@ -1,0 +1,446 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "propose result",
+  "description": "The keys of a completed propose result and their JSON types, for each plan type.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "completed"
+        },
+        "asset": {
+          "const": "BTC"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "model_confidence": {
+          "enum": [
+            "high"
+          ],
+          "description": "For BTC, high is a fixed label of this model. It is independent of the request. It gives no probability of profit, prediction of performance or assurance about a buy or sale."
+        },
+        "model_valid_until": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "as_of": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "price_date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "price": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "risk_score": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{4}$"
+        },
+        "side": {
+          "enum": [
+            "buy",
+            "hold",
+            "sell"
+          ]
+        },
+        "risk_ladder": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "risk": {
+                "type": "string",
+                "pattern": "^(0|1)(\\.[0-9]{1,4})?$"
+              },
+              "price": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              }
+            },
+            "required": [
+              "risk",
+              "price"
+            ]
+          }
+        },
+        "reference_values": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ma1400_log_deviation": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{4}$"
+            },
+            "position": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{4}$"
+            },
+            "label": {
+              "const": "Reference value. Not used for the risk value or for any buy or sale."
+            }
+          },
+          "required": [
+            "ma1400_log_deviation",
+            "position",
+            "label"
+          ]
+        },
+        "explanation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "caveats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]+$"
+          }
+        },
+        "proposal_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "approval_state": {
+          "const": "awaiting_user_approval"
+        },
+        "plan_type": {
+          "const": "band_table"
+        },
+        "band": {
+          "type": "string"
+        },
+        "multiplier": {
+          "type": "string"
+        },
+        "base_amount": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "proposed_amount": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "buy_caps_applied": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]+$"
+          }
+        },
+        "sell_fraction": {
+          "type": "string"
+        },
+        "holdings": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "proposed_sell_quantity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sell_rules_applied": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]+$"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "asset",
+        "model_id",
+        "model_confidence",
+        "model_valid_until",
+        "as_of",
+        "price_date",
+        "price",
+        "risk_score",
+        "plan_type",
+        "side",
+        "risk_ladder",
+        "reference_values",
+        "explanation",
+        "caveats",
+        "proposal_digest",
+        "approval_state",
+        "band"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "completed"
+        },
+        "asset": {
+          "const": "BTC"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "model_confidence": {
+          "enum": [
+            "high"
+          ],
+          "description": "For BTC, high is a fixed label of this model. It is independent of the request. It gives no probability of profit, prediction of performance or assurance about a buy or sale."
+        },
+        "model_valid_until": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "as_of": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "price_date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "price": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "risk_score": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{4}$"
+        },
+        "side": {
+          "enum": [
+            "buy",
+            "hold",
+            "sell"
+          ]
+        },
+        "risk_ladder": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "risk": {
+                "type": "string",
+                "pattern": "^(0|1)(\\.[0-9]{1,4})?$"
+              },
+              "price": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              }
+            },
+            "required": [
+              "risk",
+              "price"
+            ]
+          }
+        },
+        "reference_values": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ma1400_log_deviation": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{4}$"
+            },
+            "position": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{4}$"
+            },
+            "label": {
+              "const": "Reference value. Not used for the risk value or for any buy or sale."
+            }
+          },
+          "required": [
+            "ma1400_log_deviation",
+            "position",
+            "label"
+          ]
+        },
+        "explanation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "caveats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]+$"
+          }
+        },
+        "proposal_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "approval_state": {
+          "const": "awaiting_user_approval"
+        },
+        "plan_type": {
+          "const": "cycle_take_profit"
+        },
+        "round": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "phase": {
+              "enum": [
+                "idle",
+                "selling",
+                "buying_back",
+                "done"
+              ]
+            },
+            "progress": {
+              "type": "string"
+            },
+            "rules_applied": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z0-9_]+$"
+              }
+            },
+            "host_adds_sale_proceeds": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "phase",
+            "progress",
+            "rules_applied",
+            "host_adds_sale_proceeds"
+          ]
+        },
+        "proposed_amount": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "base_amount": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "buyback_amount": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "proposed_sell_quantity": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+        },
+        "base_amount_paused": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "next_cycle_state": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "round_epoch": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "phase": {
+              "enum": [
+                "idle",
+                "selling",
+                "buying_back",
+                "done"
+              ]
+            },
+            "reference_holding": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{8}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sales_done": {
+              "type": "integer"
+            },
+            "last_sale_date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "buyback_total": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "buyback_waiting": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "buybacks_done": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "round_epoch",
+            "phase",
+            "reference_holding",
+            "sales_done",
+            "last_sale_date",
+            "buyback_total",
+            "buyback_waiting",
+            "buybacks_done"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "asset",
+        "model_id",
+        "model_confidence",
+        "model_valid_until",
+        "as_of",
+        "price_date",
+        "price",
+        "risk_score",
+        "plan_type",
+        "side",
+        "risk_ladder",
+        "reference_values",
+        "explanation",
+        "caveats",
+        "proposal_digest",
+        "approval_state",
+        "round",
+        "next_cycle_state"
+      ]
+    }
+  ]
+}
